@@ -1,6 +1,5 @@
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
-import {DomSanitizer, SafeHtml} from '@angular/platform-browser';
 import {LoadingSpinnerComponent} from "../loading-spinner/loading-spinner.component";
 import {AuthService} from "../../services/auth.service";
 
@@ -20,20 +19,19 @@ export class GlossaryLookupComponent implements OnInit {
   @Input() codeSystem: string
   @Input() snippetLength: number = -1
 
-  description: SafeHtml = ""
+  description = ""
   url: string = ""
   source: string = ""
   loading: boolean = true
 
-  constructor(private fastenApi: FastenApiService, private sanitized: DomSanitizer) { }
+  constructor(private fastenApi: FastenApiService) { }
 
   ngOnInit(): void {
     this.fastenApi.getGlossarySearchByCode(this.code, this.codeSystem).subscribe(result => {
       this.loading = false
       this.url  = result?.url
       this.source = result?.publisher
-      this.description = this.sanitized.bypassSecurityTrustHtml(result?.description)
-      // this.description = result.description
+      this.description = result?.description ?? ""
     }, error => {
       this.loading = false
     })

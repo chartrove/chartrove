@@ -21,7 +21,7 @@
     </small>
     @if (sourceInfo?.searchHighlights?.length > 0) {
       <br/>
-      <small class="tx-gray-700"><strong>Also: </strong><span [innerHTML]="sourceInfo?.searchHighlights.join(', ') | safeHtml:'html'"></span></small>
+      <small class="tx-gray-700"><strong>Also: </strong><span [innerHTML]="sourceInfo?.searchHighlights.join(', ')"></span></small>
     }
 
   </div>
