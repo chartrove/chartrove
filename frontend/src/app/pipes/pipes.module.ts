@@ -9,7 +9,6 @@ import { DatasetLatestEntryPipe } from './dataset-latest-entry.pipe';
 import { HumanNamePipe } from './human-name.pipe';
 import { ReferenceUriPipe } from './reference-uri.pipe';
 import { FastenDisplayModelPipe } from './fasten-display-model.pipe';
-import { SafeHtmlPipe } from './safe-html.pipe';
 
 @NgModule({
   declarations: [
@@ -21,7 +20,6 @@ import { SafeHtmlPipe } from './safe-html.pipe';
     HumanNamePipe,
     ReferenceUriPipe,
     FastenDisplayModelPipe,
-    SafeHtmlPipe,
   ],
   imports: [
 
@@ -33,8 +31,7 @@ import { SafeHtmlPipe } from './safe-html.pipe';
     DatasetLatestEntryPipe,
     HumanNamePipe,
     ReferenceUriPipe,
-    FastenDisplayModelPipe,
-    SafeHtmlPipe
+    FastenDisplayModelPipe
   ]
 })
 export class PipesModule {}
