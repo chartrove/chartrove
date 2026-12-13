@@ -4,16 +4,20 @@ Chartrove's production acceptance is outstanding. This page indexes acceptance e
 November 2026 ownership and consolidation history. The canonical architecture, bounded first
 milestone and restart authorization are in [#510](https://github.com/chartrove/chartrove/issues/510).
 
-## Current maintenance boundary (2026-12-08)
+## Current maintenance boundary (2026-12-12)
 
-One Chartrove agent retains responsibility for documentation reconciliation and the existing
-[HTML sanitization PR #512](https://github.com/chartrove/chartrove/pull/512). General implementation
-remains suspended. On head `7d812926726d02049afeae6806a8ac7b202094f5`, Backend, Frontend and four
-CodeQL checks completed successfully. The required [hosted Desktop job](https://github.com/chartrove/chartrove/actions/runs/47417134075/job/145335724361)
-was cancelled before runner assignment. Preserve the completed evidence and current runner ownership.
-Once matching hosted macOS ARM64 capacity is confirmed, qualify Desktop at the same head and
-verify the current protection checks. Prior Go projection and host experiments remain suspended.
-The acceptance gates and dated receipts below remain the evidence for the future contract.
+One Chartrove maintainer retains responsibility for documentation reconciliation and bounded
+security maintenance. General implementation and the earlier Go projection and host experiments
+remain suspended under [#510](https://github.com/chartrove/chartrove/issues/510).
+
+[HTML sanitization PR #512](https://github.com/chartrove/chartrove/pull/512) merged into `main` on
+December 11, 2026 at `85cbdc7711751cc62da42502e2efce66d3fa2b29`. The [hosted macOS ARM64 Desktop retry](https://github.com/chartrove/chartrove/actions/runs/47417134075/job/150090572579)
+passed at reviewed head `7d812926726d02049afeae6806a8ac7b202094f5`. Backend, Frontend and four
+CodeQL checks retained their original passing results.
+
+The [initial Desktop attempt](https://github.com/chartrove/chartrove/actions/runs/47417134075/job/145335724361)
+was cancelled before runner assignment. Production acceptance, native GUI adoption, independent
+recovery and live operational validation remain outstanding under the gates below.
 
 ## User-directed repository consolidation (2026-11-10)
 
