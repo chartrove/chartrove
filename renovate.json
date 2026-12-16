@@ -8,6 +8,10 @@
   "prConcurrentLimit": 2,
   "prHourlyLimit": 1,
   "automerge": false,
+  "rebaseWhen": "conflicted",
+  "pin": {
+    "rebaseWhen": "conflicted"
+  },
   "packageRules": [
     {
       "description": "The desktop backend and provider original-module versions are overridden by intentional local/provenance replacements; review replacements explicitly.",
