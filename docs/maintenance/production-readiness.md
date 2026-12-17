@@ -1,8 +1,23 @@
 # Production readiness
 
-Chartrove is not yet certified for production use. This is the active implementation plan and evidence
-index for the autonomous Pi ownership assignment of 2026-11-09 (UTC). Historical checkpoint documents
-remain evidence, not current acceptance or authorization. Only this repository is in scope.
+Chartrove's production acceptance is outstanding. This page indexes acceptance evidence and the
+November 2026 ownership and consolidation history. The canonical architecture, bounded first
+milestone and restart authorization are in [#510](https://github.com/chartrove/chartrove/issues/510).
+
+## Current maintenance boundary (2026-12-12)
+
+One Chartrove maintainer retains responsibility for documentation reconciliation and bounded
+security maintenance. General implementation and the earlier Go projection and host experiments
+remain suspended under [#510](https://github.com/chartrove/chartrove/issues/510).
+
+[HTML sanitization PR #512](https://github.com/chartrove/chartrove/pull/512) merged into `main` on
+December 11, 2026 at `85cbdc7711751cc62da42502e2efce66d3fa2b29`. The [hosted macOS ARM64 Desktop retry](https://github.com/chartrove/chartrove/actions/runs/47417134075/job/150090572579)
+passed at reviewed head `7d812926726d02049afeae6806a8ac7b202094f5`. Backend, Frontend and four
+CodeQL checks retained their original passing results.
+
+The [initial Desktop attempt](https://github.com/chartrove/chartrove/actions/runs/47417134075/job/145335724361)
+was cancelled before runner assignment. Production acceptance, native GUI adoption, independent
+recovery and live operational validation remain outstanding under the gates below.
 
 ## User-directed repository consolidation (2026-11-10)
 
@@ -27,9 +42,9 @@ protected consolidation review/check run. This is integration, not a release or 
 - Five historical `migration/upstream-pr-*` heads contain unmerged changes. Their deletion needs
   an explicit disposition; do not silently activate old chat/OCR features to make branches disappear.
 
-## Ownership and execution
+## November 2026 ownership and execution record
 
-- Exclusive writer: the current Pi session; do not restart prior Codex work or create other coding agents.
+- Exclusive writer at that checkpoint was the Pi session. Current ownership follows the maintenance boundary above.
 - Canonical repository: `chartrove/chartrove`; default branch: `main`.
 - Canonical checkout after reclamation: `/Users/osama/Code/chartrove/chartrove`.
 - Use only the primary checkout, switching task branches there. Do not create linked worktrees.
@@ -37,7 +52,7 @@ protected consolidation review/check run. This is integration, not a release or 
 - No live deployment, real medical records, clinical authorization, production identity changes or sensitive
   credentials are authorized. Synthetic isolated acceptance is distinct from live operation.
 
-## Ordered implementation plan
+## November 2026 implementation sequence
 
 1. Reclaim the repository: inspect all worktrees, branches, stashes and prior closeout; establish no competing
    writer; preserve ignored files and unique history; remove obsolete worktrees normally; relocate the primary

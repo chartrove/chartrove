@@ -2,6 +2,8 @@
 
 Chartrove is an independent fork of Fasten Onprem. This host foundation adds public SMART authorization without using Lighthouse, Fasten's client registrations, or bundled provider definitions. It does not change Fasten attribution or existing storage.
 
+[The Rust plan](https://github.com/chartrove/chartrove/issues/510) retains independently owned SMART-on-FHIR as a core objective. The first encrypted synthetic slice runs without provider registration. [The Epic qualification strategy](https://github.com/chartrove/chartrove/issues/430) starts with packaged native macOS on Apple Silicon and then covers the container target. The boundaries below describe the existing Go/Wails reference and its acceptance evidence.
+
 ## Supported boundary
 
 - Go owns discovery, S256 PKCE, authorization state, token exchange, and Patient retrieval.
@@ -69,16 +71,14 @@ All methods require the trusted main application window. Authentication windows 
 
 ## Validation and remaining work
 
-The first clinical qualification target is the packaged native Apple Silicon
-desktop app; container qualification follows separately. The internal
-[bounded Observation reader](../docs/maintenance/direct-smart-observation-reader.md)
-now has an identity-scoped native bridge, while the Sources UI remains Patient-only.
-The [atomic store](../docs/maintenance/clinical-snapshot-persistence.md) and
-[owner-confirmed API](../docs/maintenance/clinical-snapshot-api.md) have separate evidence;
-the clinical receiving-profile confirmation/import UI and whole-flow acceptance remain source work.
-Patient-only preview/import is not clinical acceptance, and Authentik acceptance
-in issue #425 is a separate authentication/recovery exercise. No live provider
-registration, account access, consent, installation or deployment is implied.
+The [bounded Observation reader](../docs/maintenance/direct-smart-observation-reader.md)
+has an identity-scoped native bridge. The [clinical Sources UI](../docs/maintenance/clinical-import-ui.md)
+adds bounded Patient/Observation preview and explicit receiving-profile confirmation. The
+[atomic store](../docs/maintenance/clinical-snapshot-persistence.md) and
+[owner-confirmed API](../docs/maintenance/clinical-snapshot-api.md) have separate source evidence.
+Packaged native clinical import, restart, changed repeat import and authorized provider operation
+remain acceptance gates. [Authentik authentication and recovery](https://github.com/chartrove/chartrove/issues/425)
+have a separate qualification path.
 
 For interactive native UI testing without a provider account, use `--smart-ui-test --unencrypted --data-dir <fresh-empty-directory>`. This mode refuses an omitted or nonempty data directory, a provider configuration, or simultaneous smoke mode before opening storage. It supplies three clearly labeled synthetic providers with a private local TLS trust root and a controlled authorization driver. Two providers deliberately share a Patient ID; the third delays authorization for cancellation testing. The driver can contact only that fixture and its exact minted callback URLs. This mode does not open the system browser or validate a live Epic registration. Normal startup does not enable these providers or change system trust settings.
 

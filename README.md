@@ -8,7 +8,7 @@ Chartrove is a separate project from Fasten Health and Fasten Connect. The origi
 
 ## Project status
 
-This is a development preview. The macOS desktop host is being revived around the existing Go backend and Angular frontend. Local builds are ad hoc signed and not notarized. No production-ready Chartrove desktop release or container image is being advertised here.
+Chartrove is a development preview. The existing macOS desktop uses a Go backend and Angular frontend. Local builds are ad hoc signed and lack notarization. General implementation is suspended. The [Rust reimplementation decision and restart plan](https://github.com/chartrove/chartrove/issues/510) records the approved direction and the gates for restarting development.
 
 - Import FHIR bundles and organize records, timelines, conditions, labs, and practitioners.
 - Keep desktop records in a local database, or run the backend on your own server.

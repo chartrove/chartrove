@@ -1,10 +1,10 @@
 # Optional agent interoperability for Chartrove — MCP direction
 
-**Status:** proposed architecture, **not implemented, approved for external PHI disclosure, or assigned to the active Codex source task**. 2026-11-05 snapshot. Related existing issue: [#419](https://github.com/karamhouse/chartrove/issues/419). Leave its active optional search-mode work and issue body undisturbed.
+**Status** · Proposed API/MCP contract originating in the November 5, 2026 snapshot. The December 8 ownership boundary is recorded in [#510](https://github.com/chartrove/chartrove/issues/510). [#419](https://github.com/chartrove/chartrove/issues/419) tracks unresolved retrieval and agent interoperability work. Implementation and external clinical disclosure require separate authorization.
 
 ## Decision
 
-Let **Chartrove own clinical records, encrypted persistence, search semantics, patient/source authorization and evidence provenance**. Let **the user's chosen agent harness/model own language understanding and conversational presentation**. Offer a small, optional, standards-based Model Context Protocol (MCP) adapter rather than building a dedicated Elasticsearch/Typesense/vector/RAG/model-serving stack inside Chartrove.
+**Chartrove owns clinical records, FHIR fidelity, import/export, encrypted persistence, search semantics, patient identity, source authorization and evidence provenance.** Chartrove works independently of Awni. **Awni owns its conversation, memory, model orchestration and general intelligence.** A separately authorized Awni client may use an existing scoped API or a small, optional Model Context Protocol (MCP) adapter. Chartrove remains the only authority for clinical records and access.
 
 A compatible local or remote agent may query only records and contexts for which the authenticated native user holds explicit rights. The adapter does not have independent access to raw databases, encryption keys, provider tokens, OAuth registration secrets, or other users' records.
 
@@ -46,9 +46,9 @@ Tool names and schemas above are a **design proposal**. They are not claims of e
 
 ## Staged acceptance
 
-**A. Contract-only (now):** Review this plan, map each tool to a real Chartrove authorization-aware read API, and publish a synthetic fixture specification. No new code owner/worktree, model service, deployment or permission change.
+**A. Contract review after authorization.** Map a bounded metadata search and one selected evidence read to real Chartrove authorization-aware APIs. Specify the synthetic privacy and lifecycle controls for those two operations.
 
-**B. Local prototype (after current source assignment):** One small adapter, no database dependency or model deployment, synthetic inputs only, end-to-end native permissions and provenance tests, clear tool/output-size caps and deterministic negative tests. Default-off installation.
+**B. Local prototype after separate approval.** Use one small, default-off adapter and synthetic inputs. Verify native permissions, provenance, size caps and denial cases through the core.
 
 **C. Opt-in harness validation:** Exercise a chosen MCP-capable local client on disposable synthetic records; compare local vs cloud model disclosure controls without uploading PHI. Document integration instructions independently of a particular harness (Codex/Pi/Hermes/Cline/etc).
 
@@ -56,6 +56,4 @@ Tool names and schemas above are a **design proposal**. They are not claims of e
 
 ## Explicit non-goals
 
-No bundled LLM, default vector embeddings, managed AI index, full-stack RAG, autonomous clinical recommendation engine, unrestricted FHIR write API, Medplum deployment, external EHR onboarding, or Rust rewrite. A future Rust migration can implement the same audited wire/tool contracts after a functioning production release.
-
-**Coordination:** This proposal lives only in a documentation branch. The existing Chartrove sole-writer Codex session is completing `task/explicit-search-modes`. Do not interrupt that work, modify its branch, reassign #419 source work, or infer approval to run production/real-patient tests.
+The first authorized integration would be a bounded read-only contract. Chartrove has no responsibility for model serving, conversation persistence, parallel record storage, RAG infrastructure or autonomous clinical recommendations. The sole Chartrove agent retains ownership. The first Rust slice is independent of this proposal.
