@@ -46,8 +46,10 @@ work; closed historical proposals do not imply unimplemented features exist.
 The canonical primary checkout is `/Users/osama/Code/chartrove/chartrove`, with origin
 `https://github.com/chartrove/chartrove.git`. The autonomous repository owner uses this
 primary checkout only; do not create linked worktrees or resume prior stopped agents.
-The [readiness plan](docs/maintenance/production-readiness.md) records active ownership,
-acceptance gates and evidence. Dated historical records retain their original URLs.
+General implementation is suspended under the [canonical restart plan](https://github.com/chartrove/chartrove/issues/510).
+The [readiness record](docs/maintenance/production-readiness.md) indexes current
+maintenance responsibilities, outstanding acceptance gates and historical evidence.
+Dated historical records retain their original URLs.
 
 | Path | Purpose |
 | --- | --- |

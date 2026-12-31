@@ -2,6 +2,8 @@
 
 **Snapshot:** 2026-11-05; Chartrove main `9ef8cad98bd7bde91e3a085161b7e1d4cea81cb4`. This document is intentionally separate from the sole Chartrove source writer's active search-mode assignment. No patient data, provider credentials, production access, or live-provider tests were used.
 
+**Current decision (2026-12-08).** [#510](https://github.com/chartrove/chartrove/issues/510) preserves independently owned SMART-on-FHIR as a core product objective. Provider registration is outside the first encrypted synthetic slice. [#430](https://github.com/chartrove/chartrove/issues/430) retains the qualification order for Epic: packaged native macOS Apple Silicon first, then the container target. The Rust design retires Lighthouse and inherited commercial services while preserving existing source identities, clinical records, provenance and attribution. The roadmap and issue counts below are the dated evidence.
+
 ## Purpose
 
 Replace an unmanageable set of inherited Fasten Onprem provider requests and historical connection reports with a **traceable provider/payer coverage program**, without confusing legacy Lighthouse listing with functional Chartrove connectivity. Prioritize the maintainers' own household's providers in a private selection, then reusable EHR integrations and community requests.
@@ -71,4 +73,4 @@ Keep payer access separate from EHR access, with explicit support for claims/EOB
 
 ## Responsibility boundaries
 
-This PR is GitHub planning only. The existing Codex/Rex Chartrove session remains sole source-code writer, currently on optional search modes under [#419](https://github.com/karamhouse/chartrove/issues/419). Do not run new source agents, touch its worktrees, alter `healthit.yaml`, change GitOps/deployments, fetch personal health records, or initiate provider registrations. Live Authentik acceptance is independently gated by [#425](https://github.com/karamhouse/chartrove/issues/425).
+The sole Chartrove agent retains planning responsibility under [#510](https://github.com/chartrove/chartrove/issues/510). Provider implementation, registration and live operation require separate approval. Keep the provider qualification in [#430](https://github.com/chartrove/chartrove/issues/430) and operational Authentik acceptance in [#425](https://github.com/chartrove/chartrove/issues/425).
