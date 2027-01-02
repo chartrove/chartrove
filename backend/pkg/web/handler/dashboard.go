@@ -29,64 +29,33 @@ func GetDashboard(c *gin.Context) {
 	appConfig := c.MustGet(pkg.ContextKeyTypeConfig).(config.Interface)
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
-	var dirEntries []fs.DirEntry
-	var err error
-
-	//load settings from dashboard
-	logger.Infof("Loading User Settings..")
-	userSettings, err := databaseRepo.LoadUserSettings(middleware.AuthenticatedRequestContext(c))
+	ctx := middleware.AuthenticatedRequestContext(c)
+	settings, err := databaseRepo.LoadUserSettings(ctx)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
 		return
 	}
-	logger.Debugf("User Settings: %v", userSettings)
-
-	//get current user
-	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
+	user, err := databaseRepo.GetCurrentUser(ctx)
 	if err != nil {
 		logger.Errorf("Error getting current user: %v", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
 		return
 	}
-
-	var dashboards []map[string]interface{}
-
-	if userSettings.DashboardLocations != nil && len(userSettings.DashboardLocations) > 0 {
-		logger.Infof("Loading dashboard(s) from %v", userSettings.DashboardLocations)
-
-		// initialize the cache directory
-		cacheDir, err := getCacheDir(appConfig, currentUser.ID.String())
-		if err != nil {
-			logger.Errorf("Error creating cache directory: %v", err)
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
-			return
-		}
-
-		dirEntries, err = os.ReadDir(cacheDir)
+	var files fs.FS = dashboardFS
+	dir := "dashboard"
+	if len(settings.DashboardLocations) > 0 {
+		cache, err := getCacheDir(appConfig, user.ID.String())
 		if err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
 			return
 		}
-
-		dashboards, err = getDashboardFromDir(cacheDir, dirEntries, os.ReadFile)
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
-			return
-		}
-	} else {
-		dirEntries, err = dashboardFS.ReadDir("dashboard")
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
-			return
-		}
-
-		dashboards, err = getDashboardFromDir("dashboard", dirEntries, dashboardFS.ReadFile)
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
-			return
-		}
+		files, dir = os.DirFS(cache), "."
 	}
-
+	dashboards, err := getDashboardFromDir(files, dir)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": err.Error()})
+		return
+	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": dashboards})
 }
 
@@ -96,8 +65,7 @@ func AddDashboardLocation(c *gin.Context) {
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
 	var dashboardLocation map[string]string
-	if err := c.ShouldBindJSON(&dashboardLocation); err != nil {
-		logger.Errorln("An error occurred while parsing new dashboard location", err)
+	if err := c.ShouldBindJSON(&dashboardLocation); err != nil || strings.TrimSpace(dashboardLocation["location"]) == "" {
 		c.JSON(http.StatusBadRequest, gin.H{"success": false})
 		return
 	}
@@ -112,8 +80,6 @@ func AddDashboardLocation(c *gin.Context) {
 
 	//override locations with new locations
 	userSettings.DashboardLocations = append(userSettings.DashboardLocations, dashboardLocation["location"])
-
-	logger.Debugf("User Settings: %v", userSettings)
 
 	//get current user
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
@@ -217,33 +183,15 @@ func cacheCustomDashboard(logger *logrus.Entry, githubClient *github.Client, cac
 	}
 	logger.Debugf("Got Gist %v, files: %d", gist.GetID(), len(gist.GetFiles()))
 
-	//check if gist has more than 1 file
-	var dashboardJsonFile github.GistFile
-	if len(gist.Files) == 0 {
-		return "", fmt.Errorf("gist has no files: %v", remoteDashboardLocation)
-	}
-	if len(gist.Files) > 1 {
-		//find the dashboard.json file
-		if gistFile, ok := gist.Files["dashboard.json"]; ok {
-			dashboardJsonFile = gistFile
-		} else {
-			return "", fmt.Errorf("dashboard location gist has more than 1 file and no dashboard.json: %v", remoteDashboardLocation)
-		}
-	} else {
-		//only 1 file, use it
-		for _, gistFile := range gist.Files {
-			dashboardJsonFile = gistFile
-
-			if contentType := gistFile.GetType(); contentType != "application/json" {
-				logger.Warnf("ContentType is not detected as JSON: %v", remoteDashboardLocation)
-			}
-		}
+	content, err := dashboardContent(gist.Files)
+	if err != nil {
+		return "", err
 	}
 
 	//ensure that the file is valid json
 	logger.Debugf("validating dashboard gist json")
 	var dashboardJson map[string]interface{}
-	err = json.Unmarshal([]byte(dashboardJsonFile.GetContent()), &dashboardJson)
+	err = json.Unmarshal([]byte(content), &dashboardJson)
 	if err != nil {
 		return "", fmt.Errorf("error unmarshalling dashboard configuration (invalid JSON?): %v", err)
 	}
@@ -274,7 +222,27 @@ func cacheCustomDashboard(logger *logrus.Entry, githubClient *github.Client, cac
 	return absCacheFileLocation, nil
 }
 
-func getDashboardFromDir(parentDir string, dirEntries []fs.DirEntry, fsReadFile func(name string) ([]byte, error)) ([]map[string]interface{}, error) {
+func dashboardContent(files map[github.GistFilename]github.GistFile) (string, error) {
+	if len(files) == 0 {
+		return "", fmt.Errorf("gist has no files")
+	}
+	if len(files) == 1 {
+		for _, file := range files {
+			return file.GetContent(), nil
+		}
+	}
+	file, ok := files["dashboard.json"]
+	if !ok {
+		return "", fmt.Errorf("multi-file gist requires dashboard.json")
+	}
+	return file.GetContent(), nil
+}
+
+func getDashboardFromDir(files fs.FS, parentDir string) ([]map[string]interface{}, error) {
+	dirEntries, err := fs.ReadDir(files, parentDir)
+	if err != nil {
+		return nil, err
+	}
 	dashboards := []map[string]interface{}{}
 
 	for _, file := range dirEntries {
@@ -284,7 +252,7 @@ func getDashboardFromDir(parentDir string, dirEntries []fs.DirEntry, fsReadFile 
 
 		//unmarshal file into map
 		//have to use path (not filepath.Join) because of  https://github.com/golang/go/issues/45230
-		embeddedFile, err := fsReadFile(path.Join(parentDir, file.Name()))
+		embeddedFile, err := fs.ReadFile(files, path.Join(parentDir, file.Name()))
 		if err != nil {
 			return nil, err
 		}

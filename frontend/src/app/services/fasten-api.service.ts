@@ -1,5 +1,5 @@
 import {Inject, Injectable} from '@angular/core';
-import { Practitioner } from 'src/app/models/fasten/practitioner';
+import { Favorite, Practitioner } from 'src/app/models/fasten/practitioner';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import {defer, Observable, of, throwError, timer} from 'rxjs';
 import { Router } from '@angular/router';
@@ -28,7 +28,6 @@ import {
 } from 'fhir/r4';
 import {FormRequestHealthSystem} from '../models/fasten/form-request-health-system';
 import { UpdateResourcePayload } from '../models/fasten/resource_update';
-import { Favorite } from '../pages/practitioner-list/practitioner-list.component';
 import {SmartImportOrigin, SmartSnapshotImportResult, isSmartSnapshotImportResult} from '../models/direct-smart';
 
 function encryptionSuccess(response: unknown): response is {readonly success: true; readonly data?: unknown} {
