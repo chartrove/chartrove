@@ -1,4 +1,4 @@
-<p role="status">{{ status() }}</p>
+<p><output>{{ status() }}</output></p>
 @if (pages() > 1) {
   <nav aria-label="PDF pages">
     <button type="button" (click)="showPage(page() - 1)" [disabled]="page() <= 1">Previous</button>

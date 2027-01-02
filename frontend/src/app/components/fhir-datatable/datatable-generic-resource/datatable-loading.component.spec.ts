@@ -75,7 +75,7 @@ for (const example of cases) {
 
     it('shows busy feedback instead of an empty result while the HTTP response is pending', () => {
       const view = fixture.nativeElement as HTMLElement;
-      expect(view.querySelector('[role="status"]')?.textContent).toContain('Loading');
+      expect(view.querySelector('output')?.textContent).toContain('Loading');
       expect(view.querySelector('ngx-datatable')?.getAttribute('aria-busy')).toBe('true');
       expect(view.textContent).not.toContain('No data to display');
     });
@@ -86,7 +86,7 @@ for (const example of cases) {
       await fixture.whenStable();
       fixture.detectChanges();
       const view = fixture.nativeElement as HTMLElement;
-      expect(view.querySelector('[role="status"]')).toBeNull();
+      expect(view.querySelector('output')).toBeNull();
       expect(view.querySelector('ngx-datatable')?.getAttribute('aria-busy')).toBe('false');
       expect(view.textContent).toContain('No data to display');
     });
@@ -97,7 +97,7 @@ for (const example of cases) {
       await fixture.whenStable();
       fixture.detectChanges();
       const view = fixture.nativeElement as HTMLElement;
-      expect(view.querySelector('[role="status"]')).toBeNull();
+      expect(view.querySelector('output')).toBeNull();
       expect(view.textContent).toContain(example.loaded);
       expect(view.querySelector('ngx-datatable')?.getAttribute('aria-busy')).toBe('false');
     });
@@ -108,7 +108,7 @@ for (const example of cases) {
       fixture.detectChanges();
       const view = fixture.nativeElement as HTMLElement;
       expect(view.querySelector('[role="alert"]')?.textContent).toContain('resources');
-      expect(view.querySelector('[role="status"]')).toBeNull();
+      expect(view.querySelector('output')).toBeNull();
       expect(view.querySelector('ngx-datatable')?.getAttribute('aria-busy')).toBe('false');
       expect(view.textContent).not.toContain('No data to display');
       expect(view.textContent).not.toContain('SYNTHETIC_PAYLOAD_SHOULD_NOT_BE_SHOWN');
@@ -130,7 +130,7 @@ for (const example of cases) {
       fixture.detectChanges();
       expect(view.textContent).toContain(example.recovered);
       expect(view.querySelector('[role="alert"]')).toBeNull();
-      expect(view.querySelector('[role="status"]')).toBeNull();
+      expect(view.querySelector('output')).toBeNull();
     }));
 
     it('cancels superseded paging requests so a late response cannot replace the current page', async () => {
@@ -148,7 +148,7 @@ for (const example of cases) {
       const view = fixture.nativeElement as HTMLElement;
       expect(view.textContent).toContain(example.latest);
       expect(view.textContent).not.toContain(example.stale);
-      expect(view.querySelector('[role="status"]')).toBeNull();
+      expect(view.querySelector('output')).toBeNull();
     });
 
     it('aborts the pending HTTP request when its table is destroyed', () => {

@@ -542,7 +542,7 @@
   <button type="submit" class="btn btn-indigo" [disabled]="submitWizardLoading || form.invalid" [attr.aria-busy]="submitWizardLoading">
     @if (submitWizardLoading) {
       <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-      <span role="status">Saving record…</span>
+      <output>Saving record…</output>
     } @else {
       Save
     }

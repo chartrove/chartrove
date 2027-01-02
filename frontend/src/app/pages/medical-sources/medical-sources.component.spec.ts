@@ -116,7 +116,7 @@ describe('MedicalSourcesComponent', () => {
     'synthetic.json', { type: 'application/json' });
   const isManualImport = request => request.url.endsWith('/secure/source/manual');
   const isConversion = request => request.url.startsWith('https://api.platform.fastenhealth.com/v1/app/convert/ccda/to/fhir');
-  const uploadStatus = () => fixture.nativeElement.querySelector('ngx-dropzone').parentElement.querySelector('[role="status"]');
+  const uploadStatus = () => fixture.nativeElement.querySelector('ngx-dropzone').parentElement.querySelector('output');
 
   it('shows pending upload status until the synthetic import response completes', async () => {
     const file = syntheticBundle();

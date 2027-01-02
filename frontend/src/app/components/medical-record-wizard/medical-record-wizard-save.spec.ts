@@ -63,7 +63,7 @@ describe('Medical record save lifecycle', () => {
     expect(requests).toHaveSize(1);
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector<HTMLButtonElement>('button[type="submit"]').disabled).toBeTrue();
-    expect(root.querySelector('[role="status"]')?.textContent).toContain('Saving');
+    expect(root.querySelector('output')?.textContent).toContain('Saving');
     for (const request of requests) request.flush({ success: true, data: {} });
     expect(close).toHaveBeenCalledTimes(1);
   });

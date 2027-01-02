@@ -7,7 +7,7 @@
   </div>
   <div class="card-body d-flex flex-column">
     @if (loading) {
-      <div role="status" aria-label="Loading chart"><loading-widget></loading-widget></div>
+      <div><output aria-label="Loading chart"><loading-widget></loading-widget></output></div>
     } @else if (loadError) {
       <p role="alert">Unable to load chart data.</p>
     } @else if (!widgetConfig?.queries?.length) {
