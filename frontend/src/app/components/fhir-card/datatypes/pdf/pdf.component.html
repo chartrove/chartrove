@@ -1,10 +1,11 @@
-<div>
-  <embed
-    [src]="safeUrl"
-    type="{{displayModel?.content_type}}"
-    [style]="{
-      width: '100%',
-      height: height + 'px'
-    }"
-  />
+<p role="status">{{ status() }}</p>
+@if (pages() > 1) {
+  <nav aria-label="PDF pages">
+    <button type="button" (click)="showPage(page() - 1)" [disabled]="page() <= 1">Previous</button>
+    Page {{ page() }} of {{ pages() }}
+    <button type="button" (click)="showPage(page() + 1)" [disabled]="page() >= pages()">Next</button>
+  </nav>
+}
+<div class="overflow-auto" style="max-height: 600px">
+  <canvas #preview class="img-fluid" [hidden]="!!status()" [attr.aria-label]="'PDF page ' + page()"></canvas>
 </div>

@@ -16,6 +16,17 @@ export function localOCRAsset(path: string, base = document.baseURI): string {
   return url.href;
 }
 
+export function loadLocalPDF(pdf: typeof import('pdfjs-dist'), data: Uint8Array): PDFDocumentLoadingTask {
+  pdf.GlobalWorkerOptions.workerSrc = localOCRAsset('pdfjs/pdf.worker.min.mjs');
+  return pdf.getDocument({
+    data,
+    cMapUrl:localOCRAsset('pdfjs/cmaps/'),cMapPacked:true,standardFontDataUrl:localOCRAsset('pdfjs/fonts/'),
+    wasmUrl:localOCRAsset('pdfjs/wasm/'),iccUrl:localOCRAsset('pdfjs/iccs/'),
+    useWorkerFetch:true,stopAtErrors:true,maxImageSize:OCR_MAX_INPUT_PIXELS,canvasMaxAreaInBytes:OCR_MAX_PIXELS*4,
+    disableAutoFetch:true,disableStream:true,disableRange:true,enableXfa:false,verbosity:0
+  });
+}
+
 function checkPixels(width: number, height: number, limit = OCR_MAX_PIXELS): void {
   if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 1 || height < 1 || width > 16384 || height > 16384 || width * height > limit) throw new Error('Image dimensions exceed the local processing limit');
 }
@@ -111,14 +122,7 @@ export class LocalDocumentOCRService {
       if (String.fromCharCode(...header.slice(0,5)) === '%PDF-') {
         mediaType = 'application/pdf';
         const pdf = await abortable(import('pdfjs-dist'),controller.signal);
-        pdf.GlobalWorkerOptions.workerSrc = localOCRAsset('pdfjs/pdf.worker.min.mjs');
-        loading = pdf.getDocument({
-          data:new Uint8Array(await abortable(file.arrayBuffer(),controller.signal)),
-          cMapUrl:localOCRAsset('pdfjs/cmaps/'),cMapPacked:true,standardFontDataUrl:localOCRAsset('pdfjs/fonts/'),
-          wasmUrl:localOCRAsset('pdfjs/wasm/'),iccUrl:localOCRAsset('pdfjs/iccs/'),
-          useWorkerFetch:true,stopAtErrors:true,maxImageSize:OCR_MAX_INPUT_PIXELS,canvasMaxAreaInBytes:OCR_MAX_PIXELS*4,
-          disableAutoFetch:true,disableStream:true,disableRange:true,enableXfa:false,verbosity:0
-        });
+        loading = loadLocalPDF(pdf, new Uint8Array(await abortable(file.arrayBuffer(),controller.signal)));
         const document = await abortable(loading.promise,controller.signal);
         if (document.numPages < 1 || document.numPages > OCR_MAX_PAGES) throw new Error('PDFs must have at most 10 pages');
         for (let pageNumber=1; pageNumber<=document.numPages; pageNumber++) {

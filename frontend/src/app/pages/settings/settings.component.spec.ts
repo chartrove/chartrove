@@ -103,6 +103,7 @@ describe('Settings companion credential privacy', () => {
     expect(component.step).toBe('showQR');
     expect(component.qrCodeData).toContain(credential);
     expect(qr).toHaveBeenCalled();
+    expect(component.qrCodeUrl).toBe('data:image/png;base64,synthetic');
     expect(JSON.stringify(consoleSpies.flatMap(spy => spy.calls.allArgs()))).not.toContain(credential);
   }));
 

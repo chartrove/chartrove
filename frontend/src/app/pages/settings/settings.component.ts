@@ -1,6 +1,5 @@
 import {HttpClient} from '@angular/common/http';
 import {ChangeDetectionStrategy, Component, DoCheck, Inject, OnDestroy, OnInit, TemplateRef} from '@angular/core';
-import {DomSanitizer, SafeUrl} from '@angular/platform-browser';
 import {NgbModal, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import QRCode from 'qrcode';
 import {fromEvent, Subject} from 'rxjs';
@@ -50,7 +49,7 @@ const pairingUncertain = 'Could not prepare the device connection. Review saved 
 export class SettingsComponent implements OnInit, OnDestroy, DoCheck {
   readonly localDocumentImport = !environment.environment_desktop && !environment.environment_cloud;
   tokens: DeviceTokenView[] = [];
-  qrCodeUrl: SafeUrl | null = null;
+  qrCodeUrl: string | null = null;
   qrCodeData = '';
   isLoading = false;
   hasError = false;
@@ -80,7 +79,6 @@ export class SettingsComponent implements OnInit, OnDestroy, DoCheck {
 
   constructor(
     @Inject(HTTP_CLIENT_TOKEN) private http: HttpClient,
-    private sanitizer: DomSanitizer,
     private modalService: NgbModal,
     private auth: AuthService,
   ) {}
@@ -292,7 +290,7 @@ export class SettingsComponent implements OnInit, OnDestroy, DoCheck {
           this.setError(pairingUncertain);
           return;
         }
-        this.qrCodeUrl = this.sanitizer.bypassSecurityTrustUrl(url);
+        this.qrCodeUrl = url;
       }).catch(() => {
         if (!this.currentPairing(generation)) return;
         this.clearCredential();
