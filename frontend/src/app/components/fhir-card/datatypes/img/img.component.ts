@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
 
 
@@ -8,12 +8,6 @@ import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
     templateUrl: './img.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ImgComponent implements OnInit {
+export class ImgComponent {
   @Input() displayModel: BinaryModel
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
 }

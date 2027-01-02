@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {
   LighthouseSourceSearchAggregation,
 } from '../../models/lighthouse/lighthouse-source-search';
@@ -10,7 +10,7 @@ import {MedicalSourcesFilterService} from '../../services/medical-sources-filter
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class MedicalSourcesFilterComponent implements OnInit {
+export class MedicalSourcesFilterComponent {
 
   @Input() categories: LighthouseSourceSearchAggregation = {buckets: [], sum_other_doc_count: 0}
   @Input() platformTypes: LighthouseSourceSearchAggregation = {buckets: [], sum_other_doc_count: 0}
@@ -19,9 +19,6 @@ export class MedicalSourcesFilterComponent implements OnInit {
     public filterService: MedicalSourcesFilterService,
   ) { }
 
-  ngOnInit(): void {
-
-  }
 
   categorySelected(category: string){
     this.filterService.filterForm.patchValue({'categories': {[category]: true}})
@@ -33,5 +30,4 @@ export class MedicalSourcesFilterComponent implements OnInit {
   bucketDocCount(aggregationData: LighthouseSourceSearchAggregation, key): number {
     return aggregationData?.buckets?.find(bucket => bucket.key === key)?.doc_count
   }
-
 }

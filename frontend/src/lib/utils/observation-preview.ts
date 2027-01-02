@@ -51,7 +51,7 @@ export function exactObservationPreview(raw: string): ExactObservationPreview | 
     const text = (path: string[]): string | null => {
       const candidate = at(path);
       if (!candidate) return null;
-      if (candidate.type !== 'string' || typeof candidate.value !== 'string' || candidate.value.length > 256) throw new Error();
+      if (candidate.type !== 'string' || typeof candidate.value !== 'string' || candidate.value.length > 256) throw new Error('Invalid observation preview string');
       return candidate.value;
     };
     const effectiveChoices = (root.children || []).map(property => property.children?.[0]?.value as unknown)

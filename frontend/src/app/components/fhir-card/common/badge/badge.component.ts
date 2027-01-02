@@ -1,17 +1,14 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 @Component({
   standalone: true,
   selector: 'fhir-ui-badge',
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class BadgeComponent implements OnInit {
+export class BadgeComponent {
   @Input() status: string = ""
 
-  constructor() { }
 
-  ngOnInit(): void {
-  }
 
   getBadgeStatusColor(status): string {
     let lookup = {
@@ -113,5 +110,4 @@ export class BadgeComponent implements OnInit {
     };
     return lookup[status] || 'text-bg-secondary'
   }
-
 }

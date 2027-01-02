@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { NgbCollapseModule } from '@ng-bootstrap/ng-bootstrap';
 import { PatientModel } from '../../../../../lib/models/resources/patient-model';
@@ -15,7 +15,7 @@ import { FhirCardComponentInterface } from '../../fhir-card/fhir-card-component-
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./patient.component.scss']
 })
-export class PatientComponent implements OnInit, FhirCardComponentInterface {
+export class PatientComponent implements FhirCardComponentInterface {
   @Input() displayModel: PatientModel;
   @Input() showDetails: boolean = true;
   @Input() isCollapsed: boolean = false;
@@ -35,11 +35,8 @@ export class PatientComponent implements OnInit, FhirCardComponentInterface {
     }
   }
 
-  ngOnInit(): void {
-  }
 
   markForCheck(){
     this.changeRef.markForCheck()
   }
-
 }

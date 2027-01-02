@@ -146,11 +146,11 @@ export class DashboardWidgetComponent<TType extends ChartType = ChartType> imple
     let selectPathFilters: { [name:string]: string } = query.select.reduce((selectAliasMap, selectPathFilter): { [name:string]: string } => {
       let alias = selectPathFilter
       let selectPath = selectPathFilter
-      if(selectPathFilter.indexOf(" as ") > -1){
+      if(selectPathFilter.includes(" as ")){
         let selectPathFilterParts = selectPathFilter.split(" as ")
         selectPath = selectPathFilterParts[0] as string
         alias = selectPathFilterParts[1] as string
-      } else if(selectPathFilter.indexOf(" AS ") > -1){
+      } else if(selectPathFilter.includes(" AS ")){
         let selectPathFilterParts = selectPathFilter.split(" AS ")
         selectPath = selectPathFilterParts[0] as string
         alias = selectPathFilterParts[1] as string

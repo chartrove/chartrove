@@ -105,17 +105,17 @@ export class DirectSmartSourcesComponent implements OnInit, OnDestroy {
       if (controller.signal.aborted) { this.clearPreview(); this.status = 'Clinical retrieval cancelled; preview discarded.'; return; }
       if (!this.direct.isCurrentIdentity(connection) || this.connection?.id !== connection.id) { await this.discardStaleIdentity(); return; }
       const bundle: unknown = JSON.parse(raw);
-      if (!isRecord(bundle) || bundle['resourceType'] !== 'Bundle' || bundle['type'] !== 'collection' || !Array.isArray(bundle['entry'])) throw new Error();
+      if (!isRecord(bundle) || bundle['resourceType'] !== 'Bundle' || bundle['type'] !== 'collection' || !Array.isArray(bundle['entry'])) throw new Error('Expected a collection bundle');
       let patient: Patient | undefined;
       let observations = 0;
       for (const entry of bundle['entry']) {
-        if (!isRecord(entry) || !isRecord(entry['resource'])) throw new Error();
+        if (!isRecord(entry) || !isRecord(entry['resource'])) throw new Error('Invalid bundle entry');
         const resource = entry['resource'];
         if (isPreviewPatient(resource) && resource.id === connection.patient_id && !patient) patient = resource;
         else if (resource['resourceType'] === 'Observation') observations++;
-        else throw new Error();
+        else throw new Error('Unexpected resource type');
       }
-      if (!patient || observations > 5000) throw new Error();
+      if (!patient || observations > 5000) throw new Error('Invalid patient or observation count');
       this.patient = patient;
       this.observationCount = observations;
       this.snapshotJSON = raw;

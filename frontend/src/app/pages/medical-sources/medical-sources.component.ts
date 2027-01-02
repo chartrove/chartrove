@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import {Patient} from 'fhir/r4';
 import {EpicSandboxService} from '../../services/epic-sandbox.service';
 import {MedicalSourcesConnectedComponent} from '../../components/medical-sources-connected/medical-sources-connected.component';
@@ -37,7 +37,7 @@ export class SourceListItem {
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class MedicalSourcesComponent implements OnInit, OnDestroy {
+export class MedicalSourcesComponent implements OnDestroy {
   loading: boolean = false
 
   environment_name = environment.environment_name
@@ -96,9 +96,6 @@ export class MedicalSourcesComponent implements OnInit, OnDestroy {
   ) {
   }
 
-  ngOnInit(): void {
-
-  }
 
   async connectEpicSandbox() {
     if (this.sandboxController || this.sandboxImporting) return;
@@ -307,5 +304,4 @@ export class MedicalSourcesComponent implements OnInit, OnDestroy {
       if (this.ccdaWarningModal === modal) this.ccdaWarningModal = undefined;
     });
   }
-
 }
