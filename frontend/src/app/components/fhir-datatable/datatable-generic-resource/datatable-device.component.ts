@@ -4,7 +4,6 @@ import {GenericColumnDefn, DatatableGenericResourceComponent} from './datatable-
 @Component({
     selector: 'fhir-datatable-device',
     templateUrl: './datatable-generic-resource.component.html',
-    styleUrls: ['./datatable-generic-resource.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

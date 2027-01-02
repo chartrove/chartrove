@@ -4,7 +4,6 @@ import { GenericColumnDefn, DatatableGenericResourceComponent } from './datatabl
 @Component({
   selector: 'fhir-datatable-explanation-of-benefit',
   templateUrl: './datatable-generic-resource.component.html',
-  styleUrls: ['./datatable-generic-resource.component.scss']
 })
 export class DatatableExplanationOfBenefitComponent extends DatatableGenericResourceComponent  {
   columnDefinitions: GenericColumnDefn[] = []
