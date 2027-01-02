@@ -18,6 +18,12 @@ import (
 	"time"
 )
 
+const (
+	logLevelKey = "log.level"
+	logFileFlag = "log-file"
+	logFileKey  = "log.file"
+)
+
 var goos string
 var goarch string
 
@@ -89,10 +95,10 @@ func main() {
 						appconfig.Set("variable", c.String("variable"))
 					}
 					if c.Bool("debug") {
-						appconfig.Set("log.level", "DEBUG")
+						appconfig.Set(logLevelKey, "DEBUG")
 					}
-					if c.IsSet("log-file") {
-						appconfig.Set("log.file", c.String("log-file"))
+					if c.IsSet(logFileFlag) {
+						appconfig.Set(logFileKey, c.String(logFileFlag))
 					}
 
 					appLogger, logFile, err := CreateLogger(appconfig)
@@ -132,7 +138,7 @@ func main() {
 						Usage: "The variable used by webserver",
 					},
 					&cli.StringFlag{
-						Name:  "log-file",
+						Name:  logFileFlag,
 						Usage: "Path to file for logging. Leave empty to use STDOUT",
 						Value: "",
 					},
@@ -166,7 +172,7 @@ func main() {
 					}
 
 					if c.Bool("debug") {
-						appconfig.Set("log.level", "DEBUG")
+						appconfig.Set(logLevelKey, "DEBUG")
 					}
 
 					appLogger, logFile, err := CreateLogger(appconfig)
@@ -213,7 +219,7 @@ func CreateLogger(appConfig config.Interface) (*logrus.Entry, *os.File, error) {
 		"type": "web",
 	})
 	//set default log level
-	if level, err := logrus.ParseLevel(appConfig.GetString("log.level")); err == nil {
+	if level, err := logrus.ParseLevel(appConfig.GetString(logLevelKey)); err == nil {
 		logger.Logger.SetLevel(level)
 	} else {
 		logger.Logger.SetLevel(logrus.InfoLevel)
@@ -221,10 +227,10 @@ func CreateLogger(appConfig config.Interface) (*logrus.Entry, *os.File, error) {
 
 	var logFile *os.File
 	var err error
-	if appConfig.IsSet("log.file") && len(appConfig.GetString("log.file")) > 0 {
-		logFile, err = os.OpenFile(appConfig.GetString("log.file"), os.O_CREATE|os.O_WRONLY, 0644)
+	if appConfig.IsSet(logFileKey) && len(appConfig.GetString(logFileKey)) > 0 {
+		logFile, err = os.OpenFile(appConfig.GetString(logFileKey), os.O_CREATE|os.O_WRONLY, 0644)
 		if err != nil {
-			logger.Logger.Errorf("Failed to open log file %s for output: %s", appConfig.GetString("log.file"), err)
+			logger.Logger.Errorf("Failed to open log file %s for output: %s", appConfig.GetString(logFileKey), err)
 			return nil, logFile, err
 		}
 		logger.Logger.SetOutput(io.MultiWriter(os.Stderr, logFile))

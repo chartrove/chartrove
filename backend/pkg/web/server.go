@@ -25,6 +25,11 @@ import (
 	"os"
 )
 
+const (
+	listenBasePathKey = "web.listen.basepath"
+	unsafeLogLabel    = "***UNSAFE***"
+)
+
 type AppEngine struct {
 	Config      config.Interface
 	Logger      *logrus.Entry
@@ -79,7 +84,7 @@ func (ae *AppEngine) Setup() (*gin.RouterGroup, *gin.Engine) {
 	r.Use(middleware.EventBusMiddleware(ae.EventBus))
 	r.Use(gin.Recovery())
 
-	basePath := ae.Config.GetString("web.listen.basepath")
+	basePath := ae.Config.GetString(listenBasePathKey)
 	ae.Logger.Debugf("basepath: %s", basePath)
 
 	base := r.Group(basePath)
@@ -236,17 +241,17 @@ func (ae *AppEngine) Setup() (*gin.RouterGroup, *gin.Engine) {
 
 			if ae.Config.GetBool("web.allow_unsafe_endpoints") {
 				//this endpoint lets us request data directly from the source api
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
 				ae.Logger.Warningf("\"web.allow_unsafe_endpoints\" mode enabled!! This enables developer functionality, including unauthenticated raw api requests")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
-				ae.Logger.Warningln("***UNSAFE***")
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
+				ae.Logger.Warningln(unsafeLogLabel)
 				unsafe := api.Group("/unsafe")
 				{
 					//http://localhost:9090/api/unsafe/testuser1/3508f8cf-6eb9-4e4b-8174-dd69a493a2b4/Patient/smart-1288992
@@ -268,7 +273,7 @@ func (ae *AppEngine) SetupFrontendRouting(base *gin.RouterGroup, router *gin.Eng
 
 	//redirect base url to /web
 	base.GET("/", func(c *gin.Context) {
-		c.Redirect(http.StatusFound, ae.Config.GetString("web.listen.basepath")+"/web")
+		c.Redirect(http.StatusFound, ae.Config.GetString(listenBasePathKey)+"/web")
 	})
 
 	//catch-all, serve index page.
@@ -289,7 +294,7 @@ func (ae *AppEngine) SetupEmbeddedFrontendRouting(embeddedAssetsFS embed.FS, bas
 
 	//redirect base url to /web
 	base.GET("/", func(c *gin.Context) {
-		c.Redirect(http.StatusFound, ae.Config.GetString("web.listen.basepath")+"/web")
+		c.Redirect(http.StatusFound, ae.Config.GetString(listenBasePathKey)+"/web")
 	})
 
 	//catch-all, serve index page.

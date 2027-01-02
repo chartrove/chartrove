@@ -20,6 +20,8 @@ import (
 	"golang.org/x/oauth2"
 )
 
+const oidcClientIDKey = "auth.oidc.client_id"
+
 var ErrOIDC = errors.New("OIDC authentication could not be completed")
 
 type OIDCFlow struct {
@@ -77,7 +79,7 @@ func (m *OIDCManager) Start(ctx context.Context, linkUser uuid.UUID, passwordHas
 	authorizedAt := time.Now().UTC()
 	issuer := m.Config.GetString("auth.oidc.issuer")
 	redirect := m.Config.GetString("auth.oidc.redirect_uri")
-	if !m.Enabled() || !secureOIDCURL(issuer) || !secureOIDCURL(redirect) || strings.TrimSpace(m.Config.GetString("auth.oidc.client_id")) == "" {
+	if !m.Enabled() || !secureOIDCURL(issuer) || !secureOIDCURL(redirect) || strings.TrimSpace(m.Config.GetString(oidcClientIDKey)) == "" {
 		return nil, ErrOIDC
 	}
 	select {
@@ -100,7 +102,7 @@ func (m *OIDCManager) Start(ctx context.Context, linkUser uuid.UUID, passwordHas
 	if p.Claims(&metadata) != nil || !secureOIDCURL(metadata.JWKS) || !secureOIDCURL(p.Endpoint().AuthURL) || !secureOIDCURL(p.Endpoint().TokenURL) {
 		return nil, ErrOIDC
 	}
-	oauth := oauth2.Config{ClientID: m.Config.GetString("auth.oidc.client_id"), ClientSecret: m.Config.GetString("auth.oidc.client_secret"), RedirectURL: redirect, Endpoint: p.Endpoint(), Scopes: []string{oidc.ScopeOpenID}}
+	oauth := oauth2.Config{ClientID: m.Config.GetString(oidcClientIDKey), ClientSecret: m.Config.GetString("auth.oidc.client_secret"), RedirectURL: redirect, Endpoint: p.Endpoint(), Scopes: []string{oidc.ScopeOpenID}}
 	state, secret, nonce, verifier := oauth2.GenerateVerifier(), oauth2.GenerateVerifier(), oauth2.GenerateVerifier(), oauth2.GenerateVerifier()
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -129,7 +131,7 @@ func (m *OIDCManager) Complete(ctx context.Context, state, secret, code string) 
 	}
 	delete(m.flows, state)
 	m.mu.Unlock()
-	if !flow.Expires.After(time.Now()) || flow.OAuth.ClientID != m.Config.GetString("auth.oidc.client_id") || flow.OAuth.RedirectURL != m.Config.GetString("auth.oidc.redirect_uri") {
+	if !flow.Expires.After(time.Now()) || flow.OAuth.ClientID != m.Config.GetString(oidcClientIDKey) || flow.OAuth.RedirectURL != m.Config.GetString("auth.oidc.redirect_uri") {
 		return nil, ErrOIDC
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)

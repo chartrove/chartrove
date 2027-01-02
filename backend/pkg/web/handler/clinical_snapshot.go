@@ -23,6 +23,11 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
+const (
+	noStore            = "no-store"
+	cacheControlHeader = "Cache-Control"
+)
+
 // The secure group supplies real authentication. Expected receiving identity and
 // explicit confirmation prevent a stale preview being imported after account
 // switching; neither is provider authorization or a native-origin attestation.
@@ -30,7 +35,7 @@ func RegisterClinicalSnapshotRoutes(secure gin.IRoutes) {
 	imports := make(chan struct{}, 1)
 	downloads := make(chan struct{}, 2)
 	secure.POST("/source/clinical-snapshot", func(c *gin.Context) {
-		c.Header("Cache-Control", "no-store")
+		c.Header(cacheControlHeader, noStore)
 		db := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 		repo, ok := db.(database.ClinicalSnapshotRepository)
 		if !ok {
@@ -102,7 +107,7 @@ func RegisterClinicalSnapshotRoutes(secure gin.IRoutes) {
 		clinicalSnapshotResponse(c, result, nil)
 	})
 	secure.GET("/source/:sourceId/clinical-snapshots", func(c *gin.Context) {
-		c.Header("Cache-Control", "no-store")
+		c.Header(cacheControlHeader, noStore)
 		repo, source, ok := clinicalSnapshotSource(c)
 		if !ok {
 			return
@@ -125,7 +130,7 @@ func RegisterClinicalSnapshotRoutes(secure gin.IRoutes) {
 		clinicalSnapshotResponse(c, rows, err)
 	})
 	secure.GET("/source/:sourceId/clinical-snapshots/:snapshotId/original", func(c *gin.Context) {
-		c.Header("Cache-Control", "no-store")
+		c.Header(cacheControlHeader, noStore)
 		repo, source, ok := clinicalSnapshotSource(c)
 		if !ok {
 			return

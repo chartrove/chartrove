@@ -14,6 +14,13 @@ import (
 	"github.com/sirupsen/logrus"
 )
 
+const (
+	invalidPayloadMessage   = "invalid request payload"
+	currentUserMessage      = "could not get current user"
+	practitionerOnlyMessage = "only Practitioner resources are supported"
+	currentUserLogPrefix    = "Error getting current user:"
+)
+
 func CreatePractitioner(c *gin.Context) {
 	logger := c.MustGet(pkg.ContextKeyTypeLogger).(*logrus.Entry)
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
@@ -24,7 +31,7 @@ func CreatePractitioner(c *gin.Context) {
 
 	var request CreatePractitionerRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "invalid request payload"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": invalidPayloadMessage})
 		return
 	}
 
@@ -35,7 +42,7 @@ func CreatePractitioner(c *gin.Context) {
 
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "could not get current user"})
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
 		return
 	}
 
@@ -206,21 +213,21 @@ func AddPractitionerToFavorites(c *gin.Context) {
 	var request AddFavoriteRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
 		logger.Errorln("Error binding request:", err)
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "invalid request payload"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": invalidPayloadMessage})
 		return
 	}
 
 	// Validate resource type
 	if request.ResourceType != "Practitioner" {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "only Practitioner resources are supported"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": practitionerOnlyMessage})
 		return
 	}
 
 	// Get current user
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
 	if err != nil {
-		logger.Errorln("Error getting current user:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "could not get current user"})
+		logger.Errorln(currentUserLogPrefix, err)
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
 		return
 	}
 
@@ -275,21 +282,21 @@ func RemovePractitionerFromFavorites(c *gin.Context) {
 	var request RemoveFavoriteRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
 		logger.Errorln("Error binding request:", err)
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "invalid request payload"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": invalidPayloadMessage})
 		return
 	}
 
 	// Validate resource type
 	if request.ResourceType != "Practitioner" {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "only Practitioner resources are supported"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": practitionerOnlyMessage})
 		return
 	}
 
 	// Get current user
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
 	if err != nil {
-		logger.Errorln("Error getting current user:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "could not get current user"})
+		logger.Errorln(currentUserLogPrefix, err)
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
 		return
 	}
 
@@ -324,15 +331,15 @@ func GetUserFavoritePractitioners(c *gin.Context) {
 
 	// Validate resource type
 	if resourceType != "Practitioner" {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "only Practitioner resources are supported"})
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": practitionerOnlyMessage})
 		return
 	}
 
 	// Get current user
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
 	if err != nil {
-		logger.Errorln("Error getting current user:", err)
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "could not get current user"})
+		logger.Errorln(currentUserLogPrefix, err)
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
 		return
 	}
 

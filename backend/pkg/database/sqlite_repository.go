@@ -15,6 +15,8 @@ import (
 	"gorm.io/gorm/logger"
 )
 
+const databaseLocationKey = "database.location"
+
 // uses github.com/mattn/go-sqlite3 driver (warning, uses CGO)
 func newSqliteRepository(appConfig config.Interface, globalLogger logrus.FieldLogger, eventBus event_bus.Interface, validationMode bool) (DatabaseRepository, error) {
 	//backgroundContext := context.Background()
@@ -22,7 +24,7 @@ func newSqliteRepository(appConfig config.Interface, globalLogger logrus.FieldLo
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	// Gorm/SQLite setup
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	globalLogger.Infof("Trying to connect to sqlite db: %s\n", appConfig.GetString("database.location"))
+	globalLogger.Infof("Trying to connect to sqlite db: %s\n", appConfig.GetString(databaseLocationKey))
 
 	// BUSY TIMEOUT SETTING DOCS ---
 	// When a transaction cannot lock the database, because it is already locked by another one,
@@ -71,7 +73,7 @@ func newSqliteRepository(appConfig config.Interface, globalLogger logrus.FieldLo
 
 	pragmaStr := sqlitePragmaString(pragmaOpts)
 
-	dsn := "file:" + appConfig.GetString("database.location") + pragmaStr
+	dsn := "file:" + appConfig.GetString(databaseLocationKey) + pragmaStr
 	database, err := gorm.Open(sqlite.Open(dsn), &gorm.Config{
 		// SQL, driver errors and slow-query traces can contain clinical data
 		// and credentials. Keep automatic ORM output disabled at every app log
@@ -87,7 +89,7 @@ func newSqliteRepository(appConfig config.Interface, globalLogger logrus.FieldLo
 
 		return nil, fmt.Errorf("failed to connect to database! - %w", err)
 	}
-	globalLogger.Infof("Successfully connected to fasten sqlite db: %s\n", appConfig.GetString("database.location"))
+	globalLogger.Infof("Successfully connected to fasten sqlite db: %s\n", appConfig.GetString(databaseLocationKey))
 
 	////verify journal mode
 	//var journalMode []map[string]interface{}

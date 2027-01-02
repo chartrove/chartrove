@@ -18,6 +18,13 @@ import (
 	"github.com/samber/lo"
 )
 
+const (
+	loincSystem          = "http://loinc.org"
+	enteredInError       = "entered-in-error"
+	codeFilter           = "code:code"
+	excludedStatusFilter = "status:not"
+)
+
 // returns IPSBundle and IPSComposition
 func (gr *GormRepository) GetInternationalPatientSummaryExport(ctx context.Context) (*ips.InternationalPatientSummaryExportData, error) {
 	exportData := &ips.InternationalPatientSummaryExportData{}
@@ -93,7 +100,7 @@ func (gr *GormRepository) GetInternationalPatientSummaryExport(ctx context.Conte
 		Type: fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("60591-5"),
 					Display: stringPtr("Patient Summary"),
 				},
@@ -251,7 +258,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			From:   "AllergyIntolerance",
 			Where: map[string]interface{}{
 				"clinicalStatus:not":     []string{"inactive", "resolved"},
-				"verificationStatus:not": []string{"entered-in-error"},
+				"verificationStatus:not": []string{enteredInError},
 			},
 		})
 
@@ -261,7 +268,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			From:   "Condition",
 			Where: map[string]interface{}{
 				"clinicalStatus:not":     []string{"inactive", "resolved"},
-				"verificationStatus:not": []string{"entered-in-error"},
+				"verificationStatus:not": []string{enteredInError},
 			},
 		})
 
@@ -291,7 +298,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 					"category": "LAB",
 				},
 				Aggregations: &models.QueryResourceAggregations{
-					GroupBy: &models.QueryResourceAggregation{Field: "code:code"},
+					GroupBy: &models.QueryResourceAggregation{Field: codeFilter},
 				},
 			},
 			1,
@@ -313,7 +320,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 					"category": "laboratory",
 				},
 				Aggregations: &models.QueryResourceAggregations{
-					GroupBy: &models.QueryResourceAggregation{Field: "code:code"},
+					GroupBy: &models.QueryResourceAggregation{Field: codeFilter},
 				},
 			},
 			1,
@@ -336,7 +343,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 					"category": "vital-signs",
 				},
 				Aggregations: &models.QueryResourceAggregations{
-					GroupBy: &models.QueryResourceAggregation{Field: "code:code"},
+					GroupBy: &models.QueryResourceAggregation{Field: codeFilter},
 				},
 			},
 			3,
@@ -356,8 +363,8 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			Select: nil,
 			From:   "Observation",
 			Where: map[string]interface{}{
-				"category":   "social-history",
-				"status:not": "preliminary",
+				"category":           "social-history",
+				excludedStatusFilter: "preliminary",
 			},
 		})
 
@@ -366,8 +373,8 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			Select: nil,
 			From:   "Observation",
 			Where: map[string]interface{}{
-				"status:not": "preliminary",
-				"code":       "82810-3", //pregnancy status LOINC code
+				excludedStatusFilter: "preliminary",
+				"code":               "82810-3", //pregnancy status LOINC code
 			},
 		})
 
@@ -378,7 +385,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 				Select: nil,
 				From:   "Immunization",
 				Where: map[string]interface{}{
-					"status:not": "entered-in-error",
+					excludedStatusFilter: enteredInError,
 				},
 				Aggregations: &models.QueryResourceAggregations{
 					GroupBy: &models.QueryResourceAggregation{Field: "vaccineCode:code"},
@@ -417,7 +424,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			Select: nil,
 			From:   "Device",
 			Where: map[string]interface{}{
-				"status": "entered-in-error",
+				"status": enteredInError,
 			},
 		})
 
@@ -444,7 +451,7 @@ func (gr *GormRepository) generateIPSSectionQueries(ctx context.Context, section
 			Select: nil,
 			From:   "Procedure",
 			Where: map[string]interface{}{
-				"status:not": []string{"entered-in-error", "not-done"},
+				excludedStatusFilter: []string{enteredInError, "not-done"},
 			},
 		})
 
@@ -512,7 +519,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Medication Summary", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("10160-0"),
 					Display: stringPtr("Medication Summary"),
 				},
@@ -522,7 +529,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Allergies and Intolerances", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("48765-2"),
 					Display: stringPtr("Allergies and Intolerances"),
 				},
@@ -532,7 +539,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Problem List", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("11450-4"),
 					Display: stringPtr("Problem List"),
 				},
@@ -542,7 +549,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Immunizations", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("11369-6"),
 					Display: stringPtr("Immunizations"),
 				},
@@ -552,7 +559,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "History of Procedures", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("47519-4"),
 					Display: stringPtr("History of Procedures"),
 				},
@@ -562,7 +569,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Medical Devices", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("46264-8"),
 					Display: stringPtr("Medical Devices"),
 				},
@@ -572,7 +579,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Diagnostic Results", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("30954-2"),
 					Display: stringPtr("Diagnostic Results"),
 				},
@@ -582,7 +589,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Vital Signs", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("8716-3"),
 					Display: stringPtr("Vital Signs"),
 				},
@@ -592,7 +599,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Past History of Illness", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("11348-0"),
 					Display: stringPtr("History of Illness"),
 				},
@@ -602,7 +609,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Pregnancy History", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("10162-6"),
 					Display: stringPtr("Pregnancy History"),
 				},
@@ -612,7 +619,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Social History", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("29762-2"),
 					Display: stringPtr("Social History"),
 				},
@@ -622,7 +629,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Plan of Care", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("18776-5"),
 					Display: stringPtr("Plan of Care"),
 				},
@@ -632,7 +639,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Functional Status", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("47420-5"),
 					Display: stringPtr("Functional Status"),
 				},
@@ -642,7 +649,7 @@ func generateIPSSectionHeaderInfo(sectionType pkg.IPSSections) (string, fhir401.
 		return "Advance Directives", fhir401.CodeableConcept{
 			Coding: []fhir401.Coding{
 				{
-					System:  stringPtr("http://loinc.org"),
+					System:  stringPtr(loincSystem),
 					Code:    stringPtr("42348-3"),
 					Display: stringPtr("Advance Directives"),
 				},
