@@ -215,7 +215,7 @@
 
       &::after {
         content: '\f3d0';
-        font-family: 'Ionicons';
+        font-family: 'Ionicons', sans-serif;
         font-weight: 400;
         font-size: 12px;
         position: absolute;
@@ -228,7 +228,6 @@
 
   .nav-sub {
     list-style: none;
-    padding: 0;
     display: none;
     padding: 0 0 10px 21px;
     margin: 0 0 0 7px;
@@ -265,7 +264,7 @@
 
       &::after {
         content: '\f3d0';
-        font-family: 'Ionicons';
+        font-family: 'Ionicons', sans-serif;
         font-size: 12px;
         font-weight: 400;
         display: inline-block;

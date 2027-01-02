@@ -34,7 +34,7 @@
 
       &::before {
         font-size: 16px;
-        font-family: 'Ionicons';
+        font-family: 'Ionicons', sans-serif;
         position: absolute;
         top: -2px;
         text-indent: 0;
@@ -113,7 +113,6 @@
     td span,
     td a {
       @include transition($transition-base);
-      padding: 5px;
       color: $body-color;
       padding: 6px 10px;
       display: block;

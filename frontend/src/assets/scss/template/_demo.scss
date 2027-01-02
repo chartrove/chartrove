@@ -117,7 +117,6 @@
     font-weight: 700;
     display: flex;
     line-height: 1;
-    color: #fff;
     margin-bottom: 5px;
     text-indent: -1px;
     color: #fff;
@@ -552,14 +551,14 @@
   width: 200px;
 
   .component-item {
-    label {
+    .section-heading {
       display: block;
       text-transform: uppercase;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .5px;
 
-      ~ label { margin-top: 30px; }
+      ~ .section-heading { margin-top: 30px; }
     }
 
     .nav-link {

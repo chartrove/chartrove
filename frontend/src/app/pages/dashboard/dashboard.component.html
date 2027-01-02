@@ -27,20 +27,21 @@
       </div><!-- az-dashboard-one-title -->
 
       <div class="az-dashboard-nav">
-        <nav class="nav">
+        <nav class="nav" aria-label="Dashboards">
           @for (dashboardConfig of dashboardConfigs; track dashboardConfig; let i = $index) {
-            <a
+            <button type="button"
               class="nav-link"
+              [attr.aria-pressed]="selectedDashboardConfigNdx === i"
               [class.active]="selectedDashboardConfigNdx === i"
               (click)="changeSelectedDashboard(i)"
-            >{{dashboardConfig.title}}</a>
+            >{{dashboardConfig.title}}</button>
           }
         </nav>
 
-        <nav class="nav">
+        <nav class="nav" aria-label="Dashboard actions">
           <a class="nav-link" routerLink="/" ngbTooltip="not yet implemented"><i class="far fa-save"></i> Export</a>
-          <a class="nav-link" (click)="showAddDashboardLocationModal(addDashboard)"><i class="fas fa-plus"></i> Add</a>
-          <a class="nav-link" (click)="showDashboardSettingsModal(dashboardSettings)"><i class="fas fa-sliders-h"></i> Settings</a>
+          <button type="button" class="nav-link" (click)="showAddDashboardLocationModal(addDashboard)"><i class="fas fa-plus"></i> Add</button>
+          <button type="button" class="nav-link" (click)="showDashboardSettingsModal(dashboardSettings)"><i class="fas fa-sliders-h"></i> Settings</button>
           <a class="nav-link"><i class="fas fa-ellipsis"></i></a>
         </nav>
       </div>
