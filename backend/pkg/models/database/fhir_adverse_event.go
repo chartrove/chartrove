@@ -103,129 +103,31 @@ func (s *FhirAdverseEvent) GetSearchParameters() map[string]string {
 }
 func (s *FhirAdverseEvent) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Actuality
-	actualityResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AdverseEvent.actuality')")
-	if err == nil && actualityResult.String() != "undefined" {
-		s.Actuality = []byte(actualityResult.String())
-	}
-	// extracting Category
-	categoryResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AdverseEvent.category')")
-	if err == nil && categoryResult.String() != "undefined" {
-		s.Category = []byte(categoryResult.String())
-	}
-	// extracting Date
-	dateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'AdverseEvent.date')")
-	if err == nil && dateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01-02", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006", dateResult.String()); err == nil {
-			s.Date = &t
-		}
-	}
-	// extracting Event
-	eventResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AdverseEvent.event')")
-	if err == nil && eventResult.String() != "undefined" {
-		s.Event = []byte(eventResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting Location
-	locationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.location')")
-	if err == nil && locationResult.String() != "undefined" {
-		s.Location = []byte(locationResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Recorder
-	recorderResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.recorder')")
-	if err == nil && recorderResult.String() != "undefined" {
-		s.Recorder = []byte(recorderResult.String())
-	}
-	// extracting Resultingcondition
-	resultingconditionResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.resultingCondition')")
-	if err == nil && resultingconditionResult.String() != "undefined" {
-		s.Resultingcondition = []byte(resultingconditionResult.String())
-	}
-	// extracting Seriousness
-	seriousnessResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AdverseEvent.seriousness')")
-	if err == nil && seriousnessResult.String() != "undefined" {
-		s.Seriousness = []byte(seriousnessResult.String())
-	}
-	// extracting Severity
-	severityResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AdverseEvent.severity')")
-	if err == nil && severityResult.String() != "undefined" {
-		s.Severity = []byte(severityResult.String())
-	}
-	// extracting Study
-	studyResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.study')")
-	if err == nil && studyResult.String() != "undefined" {
-		s.Study = []byte(studyResult.String())
-	}
-	// extracting Subject
-	subjectResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.subject')")
-	if err == nil && subjectResult.String() != "undefined" {
-		s.Subject = []byte(subjectResult.String())
-	}
-	// extracting Substance
-	substanceResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'AdverseEvent.suspectEntity.instance')")
-	if err == nil && substanceResult.String() != "undefined" {
-		s.Substance = []byte(substanceResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
+	extractSearchParameter(vm, &s.Actuality, "extractTokenSearchParameters(fhirResource, 'AdverseEvent.actuality')")
+	extractSearchParameter(vm, &s.Category, "extractTokenSearchParameters(fhirResource, 'AdverseEvent.category')")
+	extractSearchParameter(vm, &s.Date, "extractDateSearchParameters(fhirResource, 'AdverseEvent.date')")
+	extractSearchParameter(vm, &s.Event, "extractTokenSearchParameters(fhirResource, 'AdverseEvent.event')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.Location, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.location')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Recorder, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.recorder')")
+	extractSearchParameter(vm, &s.Resultingcondition, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.resultingCondition')")
+	extractSearchParameter(vm, &s.Seriousness, "extractTokenSearchParameters(fhirResource, 'AdverseEvent.seriousness')")
+	extractSearchParameter(vm, &s.Severity, "extractTokenSearchParameters(fhirResource, 'AdverseEvent.severity')")
+	extractSearchParameter(vm, &s.Study, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.study')")
+	extractSearchParameter(vm, &s.Subject, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.subject')")
+	extractSearchParameter(vm, &s.Substance, "extractReferenceSearchParameters(fhirResource, 'AdverseEvent.suspectEntity.instance')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
 	return nil
 }
 

@@ -172,157 +172,35 @@ func (s *FhirImmunization) GetSearchParameters() map[string]string {
 }
 func (s *FhirImmunization) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Date
-	dateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'AllergyIntolerance.recordedDate | CarePlan.period | CareTeam.period | ClinicalImpression.date | Composition.date | Consent.dateTime | DiagnosticReport.effectiveDateTime | DiagnosticReport.effectivePeriod | Encounter.period | EpisodeOfCare.period | FamilyMemberHistory.date | Flag.period | (Immunization.occurrenceDateTime) | List.date | Observation.effectiveDateTime | Observation.effectivePeriod | Observation.effectiveTiming | Observation.effectiveInstant | Procedure.performedDateTime | Procedure.performedPeriod | Procedure.performedString | Procedure.performedAge | Procedure.performedRange | (RiskAssessment.occurrenceDateTime) | SupplyRequest.authoredOn')")
-	if err == nil && dateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01-02", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006", dateResult.String()); err == nil {
-			s.Date = &t
-		}
-	}
-	// extracting DoseNumber
-	doseNumberResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.protocolApplied.doseNumberPositiveInt | Immunization.protocolApplied.doseNumberString')")
-	if err == nil && doseNumberResult.String() != "undefined" {
-		s.DoseNumber = []byte(doseNumberResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.identifier | CarePlan.identifier | CareTeam.identifier | Composition.identifier | Condition.identifier | Consent.identifier | DetectedIssue.identifier | DeviceRequest.identifier | DiagnosticReport.identifier | DocumentManifest.masterIdentifier | DocumentManifest.identifier | DocumentReference.masterIdentifier | DocumentReference.identifier | Encounter.identifier | EpisodeOfCare.identifier | FamilyMemberHistory.identifier | Goal.identifier | ImagingStudy.identifier | Immunization.identifier | List.identifier | MedicationAdministration.identifier | MedicationDispense.identifier | MedicationRequest.identifier | MedicationStatement.identifier | NutritionOrder.identifier | Observation.identifier | Procedure.identifier | RiskAssessment.identifier | ServiceRequest.identifier | SupplyDelivery.identifier | SupplyRequest.identifier | VisionPrescription.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting Location
-	locationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Immunization.location')")
-	if err == nil && locationResult.String() != "undefined" {
-		s.Location = []byte(locationResult.String())
-	}
-	// extracting LotNumber
-	lotNumberResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Immunization.lotNumber')")
-	if err == nil && lotNumberResult.String() != "undefined" {
-		s.LotNumber = []byte(lotNumberResult.String())
-	}
-	// extracting Manufacturer
-	manufacturerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Immunization.manufacturer')")
-	if err == nil && manufacturerResult.String() != "undefined" {
-		s.Manufacturer = []byte(manufacturerResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Performer
-	performerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Immunization.performer.actor')")
-	if err == nil && performerResult.String() != "undefined" {
-		s.Performer = []byte(performerResult.String())
-	}
-	// extracting Reaction
-	reactionResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Immunization.reaction.detail')")
-	if err == nil && reactionResult.String() != "undefined" {
-		s.Reaction = []byte(reactionResult.String())
-	}
-	// extracting ReactionDate
-	reactionDateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Immunization.reaction.date')")
-	if err == nil && reactionDateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, reactionDateResult.String()); err == nil {
-			s.ReactionDate = &t
-		} else if t, err = time.Parse("2006-01-02", reactionDateResult.String()); err == nil {
-			s.ReactionDate = &t
-		} else if t, err = time.Parse("2006-01", reactionDateResult.String()); err == nil {
-			s.ReactionDate = &t
-		} else if t, err = time.Parse("2006", reactionDateResult.String()); err == nil {
-			s.ReactionDate = &t
-		}
-	}
-	// extracting ReasonCode
-	reasonCodeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.reasonCode')")
-	if err == nil && reasonCodeResult.String() != "undefined" {
-		s.ReasonCode = []byte(reasonCodeResult.String())
-	}
-	// extracting ReasonReference
-	reasonReferenceResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Immunization.reasonReference')")
-	if err == nil && reasonReferenceResult.String() != "undefined" {
-		s.ReasonReference = []byte(reasonReferenceResult.String())
-	}
-	// extracting Series
-	seriesResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Immunization.protocolApplied.series')")
-	if err == nil && seriesResult.String() != "undefined" {
-		s.Series = []byte(seriesResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting StatusReason
-	statusReasonResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.statusReason')")
-	if err == nil && statusReasonResult.String() != "undefined" {
-		s.StatusReason = []byte(statusReasonResult.String())
-	}
-	// extracting TargetDisease
-	targetDiseaseResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.protocolApplied.targetDisease')")
-	if err == nil && targetDiseaseResult.String() != "undefined" {
-		s.TargetDisease = []byte(targetDiseaseResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting VaccineCode
-	vaccineCodeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Immunization.vaccineCode')")
-	if err == nil && vaccineCodeResult.String() != "undefined" {
-		s.VaccineCode = []byte(vaccineCodeResult.String())
-	}
+	extractSearchParameter(vm, &s.Date, "extractDateSearchParameters(fhirResource, 'AllergyIntolerance.recordedDate | CarePlan.period | CareTeam.period | ClinicalImpression.date | Composition.date | Consent.dateTime | DiagnosticReport.effectiveDateTime | DiagnosticReport.effectivePeriod | Encounter.period | EpisodeOfCare.period | FamilyMemberHistory.date | Flag.period | (Immunization.occurrenceDateTime) | List.date | Observation.effectiveDateTime | Observation.effectivePeriod | Observation.effectiveTiming | Observation.effectiveInstant | Procedure.performedDateTime | Procedure.performedPeriod | Procedure.performedString | Procedure.performedAge | Procedure.performedRange | (RiskAssessment.occurrenceDateTime) | SupplyRequest.authoredOn')")
+	extractSearchParameter(vm, &s.DoseNumber, "extractTokenSearchParameters(fhirResource, 'Immunization.protocolApplied.doseNumberPositiveInt | Immunization.protocolApplied.doseNumberString')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.identifier | CarePlan.identifier | CareTeam.identifier | Composition.identifier | Condition.identifier | Consent.identifier | DetectedIssue.identifier | DeviceRequest.identifier | DiagnosticReport.identifier | DocumentManifest.masterIdentifier | DocumentManifest.identifier | DocumentReference.masterIdentifier | DocumentReference.identifier | Encounter.identifier | EpisodeOfCare.identifier | FamilyMemberHistory.identifier | Goal.identifier | ImagingStudy.identifier | Immunization.identifier | List.identifier | MedicationAdministration.identifier | MedicationDispense.identifier | MedicationRequest.identifier | MedicationStatement.identifier | NutritionOrder.identifier | Observation.identifier | Procedure.identifier | RiskAssessment.identifier | ServiceRequest.identifier | SupplyDelivery.identifier | SupplyRequest.identifier | VisionPrescription.identifier')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.Location, "extractReferenceSearchParameters(fhirResource, 'Immunization.location')")
+	extractSearchParameter(vm, &s.LotNumber, "extractStringSearchParameters(fhirResource, 'Immunization.lotNumber')")
+	extractSearchParameter(vm, &s.Manufacturer, "extractReferenceSearchParameters(fhirResource, 'Immunization.manufacturer')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Performer, "extractReferenceSearchParameters(fhirResource, 'Immunization.performer.actor')")
+	extractSearchParameter(vm, &s.Reaction, "extractReferenceSearchParameters(fhirResource, 'Immunization.reaction.detail')")
+	extractSearchParameter(vm, &s.ReactionDate, "extractDateSearchParameters(fhirResource, 'Immunization.reaction.date')")
+	extractSearchParameter(vm, &s.ReasonCode, "extractTokenSearchParameters(fhirResource, 'Immunization.reasonCode')")
+	extractSearchParameter(vm, &s.ReasonReference, "extractReferenceSearchParameters(fhirResource, 'Immunization.reasonReference')")
+	extractSearchParameter(vm, &s.Series, "extractStringSearchParameters(fhirResource, 'Immunization.protocolApplied.series')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'Immunization.status')")
+	extractSearchParameter(vm, &s.StatusReason, "extractTokenSearchParameters(fhirResource, 'Immunization.statusReason')")
+	extractSearchParameter(vm, &s.TargetDisease, "extractTokenSearchParameters(fhirResource, 'Immunization.protocolApplied.targetDisease')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.VaccineCode, "extractTokenSearchParameters(fhirResource, 'Immunization.vaccineCode')")
 	return nil
 }
 

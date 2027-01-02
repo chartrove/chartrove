@@ -250,14 +250,7 @@ func main() {
 			//set resourceRaw to ResourceRaw field
 			g.Id("s.ResourceRaw").Op("=").Qual("gorm.io/datatypes", "JSON").Call(jen.Id("resourceRaw"))
 
-			g.Comment("unmarshal the raw resource (bytes) into a map")
-			g.Var().Id("resourceRawMap").Map(jen.String()).Interface()
-			g.Err().Op(":=").Qual("encoding/json", "Unmarshal").Call(jen.Id("resourceRaw"), jen.Op("&").Id("resourceRawMap"))
-			g.If(jen.Err().Op("!=").Nil()).BlockFunc(func(g *jen.Group) {
-				g.Return(jen.Err())
-			})
-
-			g.List(jen.Id("vm"), jen.Id("release"), jen.Id("err")).Op(":=").Id("acquireSearchRuntime").Call(jen.Id("resourceRawMap"))
+			g.List(jen.Id("vm"), jen.Id("release"), jen.Err()).Op(":=").Id("beginSearch").Call(jen.Id("resourceRaw"))
 			g.If(jen.Err().Op("!=").Nil()).BlockFunc(func(e *jen.Group) {
 				e.Return(jen.Err())
 			})
@@ -323,9 +316,9 @@ func main() {
 					fieldInfo.FHIRPathExpression = strings.Join(newFHIRPathExpressionParts, " | ")
 				}
 
-				g.Comment(fmt.Sprintf("extracting %s", fieldName))
-				fieldNameVar := fmt.Sprintf("%sResult", strcase.ToLowerCamel(fieldName))
-				g.List(jen.Id(fieldNameVar), jen.Id("err")).Op(":=").Id("vm").Dot("RunString").CallFunc(func(r *jen.Group) {
+				g.Id("extractSearchParameter").CallFunc(func(r *jen.Group) {
+					r.Id("vm")
+					r.Op("&").Id("s").Dot(fieldName)
 
 					if fieldInfo.FieldType == "string" {
 						//strings are unusual in that they can contain HumanName and Address types, which are not actually simple types
@@ -346,47 +339,6 @@ func main() {
 					} else {
 						r.Lit(fmt.Sprintf("extractCatchallSearchParameters(fhirResource, '%s')", fieldInfo.FHIRPathExpression))
 					}
-				})
-				g.If(jen.Err().Op("==").Nil().Op("&&").Id(fieldNameVar).Dot("String").Call().Op("!=").Lit("undefined")).BlockFunc(func(i *jen.Group) {
-					switch fieldInfo.FieldType {
-					case "token", "special", "quantity", "string", "reference":
-						i.Id("s").Dot(fieldName).Op("=").Index().Byte().Parens(jen.Id(fieldNameVar).Dot("String").Call())
-						break
-					case "number":
-						i.Id("s").Dot(fieldName).Op("=").Id(fieldNameVar).Dot("ToFloat").Call()
-						break
-					case "date":
-						//parse RFC3339 date
-
-						i.If(
-							jen.List(jen.Id("t"), jen.Err()).Op(":=").Qual("time", "Parse").Call(jen.Qual("time", "RFC3339"), jen.Id(fieldNameVar).Dot("String").Call()),
-							jen.Err().Op("==").Nil(),
-						).BlockFunc(func(e *jen.Group) {
-							e.Id("s").Dot(fieldName).Op("=").Op("&").Id("t")
-						}).Else().If(
-							jen.List(jen.Id("t"), jen.Err()).Op("=").Qual("time", "Parse").Call(jen.Lit("2006-01-02"), jen.Id(fieldNameVar).Dot("String").Call()),
-							jen.Err().Op("==").Nil(),
-						).BlockFunc(func(e *jen.Group) {
-							e.Id("s").Dot(fieldName).Op("=").Op("&").Id("t")
-						}).Else().If(
-							jen.List(jen.Id("t"), jen.Err()).Op("=").Qual("time", "Parse").Call(jen.Lit("2006-01"), jen.Id(fieldNameVar).Dot("String").Call()),
-							jen.Err().Op("==").Nil(),
-						).BlockFunc(func(e *jen.Group) {
-							e.Id("s").Dot(fieldName).Op("=").Op("&").Id("t")
-						}).Else().If(
-							jen.List(jen.Id("t"), jen.Err()).Op("=").Qual("time", "Parse").Call(jen.Lit("2006"), jen.Id(fieldNameVar).Dot("String").Call()),
-							jen.Err().Op("==").Nil(),
-						).BlockFunc(func(e *jen.Group) {
-							e.Id("s").Dot(fieldName).Op("=").Op("&").Id("t")
-						})
-					case "uri":
-						i.Id("s").Dot(fieldName).Op("=").Id(fieldNameVar).Dot("String").Call()
-						break
-					default:
-						i.Id("s").Dot(fieldName).Op("=").Id(fieldNameVar).Dot("String").Call()
-						break
-					}
-
 				})
 
 			}

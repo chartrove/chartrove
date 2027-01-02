@@ -91,122 +91,28 @@ func (s *FhirProvenance) GetSearchParameters() map[string]string {
 }
 func (s *FhirProvenance) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Agent
-	agentResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Provenance.agent.who')")
-	if err == nil && agentResult.String() != "undefined" {
-		s.Agent = []byte(agentResult.String())
-	}
-	// extracting AgentRole
-	agentRoleResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Provenance.agent.role')")
-	if err == nil && agentRoleResult.String() != "undefined" {
-		s.AgentRole = []byte(agentRoleResult.String())
-	}
-	// extracting AgentType
-	agentTypeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Provenance.agent.type')")
-	if err == nil && agentTypeResult.String() != "undefined" {
-		s.AgentType = []byte(agentTypeResult.String())
-	}
-	// extracting Entity
-	entityResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Provenance.entity.what')")
-	if err == nil && entityResult.String() != "undefined" {
-		s.Entity = []byte(entityResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting Location
-	locationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Provenance.location')")
-	if err == nil && locationResult.String() != "undefined" {
-		s.Location = []byte(locationResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Recorded
-	recordedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Provenance.recorded')")
-	if err == nil && recordedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, recordedResult.String()); err == nil {
-			s.Recorded = &t
-		} else if t, err = time.Parse("2006-01-02", recordedResult.String()); err == nil {
-			s.Recorded = &t
-		} else if t, err = time.Parse("2006-01", recordedResult.String()); err == nil {
-			s.Recorded = &t
-		} else if t, err = time.Parse("2006", recordedResult.String()); err == nil {
-			s.Recorded = &t
-		}
-	}
-	// extracting SignatureType
-	signatureTypeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Provenance.signature.type')")
-	if err == nil && signatureTypeResult.String() != "undefined" {
-		s.SignatureType = []byte(signatureTypeResult.String())
-	}
-	// extracting Target
-	targetResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Provenance.target')")
-	if err == nil && targetResult.String() != "undefined" {
-		s.Target = []byte(targetResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting When
-	whenResult, err := vm.RunString("extractDateSearchParameters(fhirResource, '(Provenance.occurredDateTime)')")
-	if err == nil && whenResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, whenResult.String()); err == nil {
-			s.When = &t
-		} else if t, err = time.Parse("2006-01-02", whenResult.String()); err == nil {
-			s.When = &t
-		} else if t, err = time.Parse("2006-01", whenResult.String()); err == nil {
-			s.When = &t
-		} else if t, err = time.Parse("2006", whenResult.String()); err == nil {
-			s.When = &t
-		}
-	}
+	extractSearchParameter(vm, &s.Agent, "extractReferenceSearchParameters(fhirResource, 'Provenance.agent.who')")
+	extractSearchParameter(vm, &s.AgentRole, "extractTokenSearchParameters(fhirResource, 'Provenance.agent.role')")
+	extractSearchParameter(vm, &s.AgentType, "extractTokenSearchParameters(fhirResource, 'Provenance.agent.type')")
+	extractSearchParameter(vm, &s.Entity, "extractReferenceSearchParameters(fhirResource, 'Provenance.entity.what')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.Location, "extractReferenceSearchParameters(fhirResource, 'Provenance.location')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Recorded, "extractDateSearchParameters(fhirResource, 'Provenance.recorded')")
+	extractSearchParameter(vm, &s.SignatureType, "extractTokenSearchParameters(fhirResource, 'Provenance.signature.type')")
+	extractSearchParameter(vm, &s.Target, "extractReferenceSearchParameters(fhirResource, 'Provenance.target')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.When, "extractDateSearchParameters(fhirResource, '(Provenance.occurredDateTime)')")
 	return nil
 }
 

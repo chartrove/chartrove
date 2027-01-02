@@ -111,131 +111,33 @@ func (s *FhirLocation) GetSearchParameters() map[string]string {
 }
 func (s *FhirLocation) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Address
-	addressResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.address')")
-	if err == nil && addressResult.String() != "undefined" {
-		s.Address = []byte(addressResult.String())
-	}
-	// extracting AddressCity
-	addressCityResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.address.city')")
-	if err == nil && addressCityResult.String() != "undefined" {
-		s.AddressCity = []byte(addressCityResult.String())
-	}
-	// extracting AddressCountry
-	addressCountryResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.address.country')")
-	if err == nil && addressCountryResult.String() != "undefined" {
-		s.AddressCountry = []byte(addressCountryResult.String())
-	}
-	// extracting AddressPostalcode
-	addressPostalcodeResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.address.postalCode')")
-	if err == nil && addressPostalcodeResult.String() != "undefined" {
-		s.AddressPostalcode = []byte(addressPostalcodeResult.String())
-	}
-	// extracting AddressState
-	addressStateResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.address.state')")
-	if err == nil && addressStateResult.String() != "undefined" {
-		s.AddressState = []byte(addressStateResult.String())
-	}
-	// extracting AddressUse
-	addressUseResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Location.address.use')")
-	if err == nil && addressUseResult.String() != "undefined" {
-		s.AddressUse = []byte(addressUseResult.String())
-	}
-	// extracting Endpoint
-	endpointResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Location.endpoint')")
-	if err == nil && endpointResult.String() != "undefined" {
-		s.Endpoint = []byte(endpointResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Location.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Name
-	nameResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Location.name | Location.alias')")
-	if err == nil && nameResult.String() != "undefined" {
-		s.Name = []byte(nameResult.String())
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting OperationalStatus
-	operationalStatusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Location.operationalStatus')")
-	if err == nil && operationalStatusResult.String() != "undefined" {
-		s.OperationalStatus = []byte(operationalStatusResult.String())
-	}
-	// extracting Organization
-	organizationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Location.managingOrganization')")
-	if err == nil && organizationResult.String() != "undefined" {
-		s.Organization = []byte(organizationResult.String())
-	}
-	// extracting Partof
-	partofResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Location.partOf')")
-	if err == nil && partofResult.String() != "undefined" {
-		s.Partof = []byte(partofResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Location.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting Type
-	typeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Location.type')")
-	if err == nil && typeResult.String() != "undefined" {
-		s.Type = []byte(typeResult.String())
-	}
+	extractSearchParameter(vm, &s.Address, "extractStringSearchParameters(fhirResource, 'Location.address')")
+	extractSearchParameter(vm, &s.AddressCity, "extractStringSearchParameters(fhirResource, 'Location.address.city')")
+	extractSearchParameter(vm, &s.AddressCountry, "extractStringSearchParameters(fhirResource, 'Location.address.country')")
+	extractSearchParameter(vm, &s.AddressPostalcode, "extractStringSearchParameters(fhirResource, 'Location.address.postalCode')")
+	extractSearchParameter(vm, &s.AddressState, "extractStringSearchParameters(fhirResource, 'Location.address.state')")
+	extractSearchParameter(vm, &s.AddressUse, "extractTokenSearchParameters(fhirResource, 'Location.address.use')")
+	extractSearchParameter(vm, &s.Endpoint, "extractReferenceSearchParameters(fhirResource, 'Location.endpoint')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'Location.identifier')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Name, "extractStringSearchParameters(fhirResource, 'Location.name | Location.alias')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.OperationalStatus, "extractTokenSearchParameters(fhirResource, 'Location.operationalStatus')")
+	extractSearchParameter(vm, &s.Organization, "extractReferenceSearchParameters(fhirResource, 'Location.managingOrganization')")
+	extractSearchParameter(vm, &s.Partof, "extractReferenceSearchParameters(fhirResource, 'Location.partOf')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'Location.status')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.Type, "extractTokenSearchParameters(fhirResource, 'Location.type')")
 	return nil
 }
 

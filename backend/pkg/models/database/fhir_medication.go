@@ -116,124 +116,30 @@ func (s *FhirMedication) GetSearchParameters() map[string]string {
 }
 func (s *FhirMedication) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Code
-	codeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.code | AllergyIntolerance.reaction.substance | Condition.code | (DeviceRequest.codeCodeableConcept) | DiagnosticReport.code | FamilyMemberHistory.condition.code | List.code | Medication.code | (MedicationAdministration.medicationCodeableConcept) | (MedicationDispense.medicationCodeableConcept) | (MedicationRequest.medicationCodeableConcept) | (MedicationStatement.medicationCodeableConcept) | Observation.code | Procedure.code | ServiceRequest.code')")
-	if err == nil && codeResult.String() != "undefined" {
-		s.Code = []byte(codeResult.String())
-	}
-	// extracting DosageInstruction
-	dosageInstructionResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Medication.dosageInstruction')")
-	if err == nil && dosageInstructionResult.String() != "undefined" {
-		s.DosageInstruction = []byte(dosageInstructionResult.String())
-	}
-	// extracting ExpirationDate
-	expirationDateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Medication.batch.expirationDate')")
-	if err == nil && expirationDateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, expirationDateResult.String()); err == nil {
-			s.ExpirationDate = &t
-		} else if t, err = time.Parse("2006-01-02", expirationDateResult.String()); err == nil {
-			s.ExpirationDate = &t
-		} else if t, err = time.Parse("2006-01", expirationDateResult.String()); err == nil {
-			s.ExpirationDate = &t
-		} else if t, err = time.Parse("2006", expirationDateResult.String()); err == nil {
-			s.ExpirationDate = &t
-		}
-	}
-	// extracting Form
-	formResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Medication.form')")
-	if err == nil && formResult.String() != "undefined" {
-		s.Form = []byte(formResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Medication.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Ingredient
-	ingredientResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, '(Medication.ingredient.itemReference)')")
-	if err == nil && ingredientResult.String() != "undefined" {
-		s.Ingredient = []byte(ingredientResult.String())
-	}
-	// extracting IngredientCode
-	ingredientCodeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, '(Medication.ingredient.itemCodeableConcept)')")
-	if err == nil && ingredientCodeResult.String() != "undefined" {
-		s.IngredientCode = []byte(ingredientCodeResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting LotNumber
-	lotNumberResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Medication.batch.lotNumber')")
-	if err == nil && lotNumberResult.String() != "undefined" {
-		s.LotNumber = []byte(lotNumberResult.String())
-	}
-	// extracting Manufacturer
-	manufacturerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Medication.manufacturer')")
-	if err == nil && manufacturerResult.String() != "undefined" {
-		s.Manufacturer = []byte(manufacturerResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Route
-	routeResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Medication.dosageInstruction.route')")
-	if err == nil && routeResult.String() != "undefined" {
-		s.Route = []byte(routeResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Medication.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
+	extractSearchParameter(vm, &s.Code, "extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.code | AllergyIntolerance.reaction.substance | Condition.code | (DeviceRequest.codeCodeableConcept) | DiagnosticReport.code | FamilyMemberHistory.condition.code | List.code | Medication.code | (MedicationAdministration.medicationCodeableConcept) | (MedicationDispense.medicationCodeableConcept) | (MedicationRequest.medicationCodeableConcept) | (MedicationStatement.medicationCodeableConcept) | Observation.code | Procedure.code | ServiceRequest.code')")
+	extractSearchParameter(vm, &s.DosageInstruction, "extractStringSearchParameters(fhirResource, 'Medication.dosageInstruction')")
+	extractSearchParameter(vm, &s.ExpirationDate, "extractDateSearchParameters(fhirResource, 'Medication.batch.expirationDate')")
+	extractSearchParameter(vm, &s.Form, "extractTokenSearchParameters(fhirResource, 'Medication.form')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'Medication.identifier')")
+	extractSearchParameter(vm, &s.Ingredient, "extractReferenceSearchParameters(fhirResource, '(Medication.ingredient.itemReference)')")
+	extractSearchParameter(vm, &s.IngredientCode, "extractTokenSearchParameters(fhirResource, '(Medication.ingredient.itemCodeableConcept)')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.LotNumber, "extractTokenSearchParameters(fhirResource, 'Medication.batch.lotNumber')")
+	extractSearchParameter(vm, &s.Manufacturer, "extractReferenceSearchParameters(fhirResource, 'Medication.manufacturer')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Route, "extractStringSearchParameters(fhirResource, 'Medication.dosageInstruction.route')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'Medication.status')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
 	return nil
 }
 
