@@ -28,8 +28,8 @@ describe('NlmClinicalTableSearchService', () => {
 
   it('retains all unfiltered options and limits case-insensitive matches', async () => {
     const rows = await firstValueFrom(service.searchAllergy(''));
-    expect(rows.length).toBe(139);
-    expect(rows.filter(row => row.link).length).toBe(135);
+    expect(rows).toHaveSize(139);
+    expect(rows.filter(row => row.link)).toHaveSize(135);
     expect(rows.every(row => !row.link || row.link.startsWith('https://'))).toBeTrue();
     const expected = rows.filter(row => row.text.toLowerCase().includes('a')).slice(0, 10);
     expect(await firstValueFrom(service.searchAllergy('A'))).toEqual(expected);

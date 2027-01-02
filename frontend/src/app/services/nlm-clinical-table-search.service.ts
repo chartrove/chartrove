@@ -53,11 +53,11 @@ export class NlmClinicalTableSearchService {
 
 
   searchCondition(searchTerm: string): Observable<NlmSearchResults[]> {
-    return this.searchCodes(searchTerm, 'conditions', 'icd10cm_codes', 'http://hl7.org/fhir/sid/icd-10')
+    return this.searchCodes(searchTerm, 'conditions', 'icd10cm_codes', codingSystems.icd10)
   }
 
   searchProcedure(searchTerm: string): Observable<NlmSearchResults[]> {
-    return this.searchCodes(searchTerm, 'procedures', 'term_icd9_code', 'http://hl7.org/fhir/sid/icd-9-cm')
+    return this.searchCodes(searchTerm, 'procedures', 'term_icd9_code', codingSystems.icd9cm)
   }
 
   private searchCodes(terms: string, table: string, field: string, system: string): Observable<NlmSearchResults[]> {
@@ -87,7 +87,7 @@ export class NlmClinicalTableSearchService {
               text: response[2]['DISPLAY_NAME'][ndx],
               identifier: [
                 {
-                  system: 'http://hl7.org/fhir/sid/rxnorm',
+                  system: codingSystems.rxNorm,
                   code: response[2]['SXDG_RXCUI'][ndx],
                   display: response[2]['DISPLAY_NAME'][ndx]
                 }
@@ -183,7 +183,7 @@ export class NlmClinicalTableSearchService {
             return {
               id: item[0],
               identifier: [{
-                system: 'http://hl7.org/fhir/sid/us-npi',
+                system: codingSystems.npi,
                 value: item[0],
                 type: {
                   coding: [
