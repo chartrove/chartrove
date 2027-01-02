@@ -15,8 +15,8 @@
     <ng-container [formGroup]="newAttachmentForm">
 
       <div class="col-12">
-        <p class="mg-b-10">Name<span ngbTooltip="required" class="text-danger">*</span></p>
-        <input formControlName="name" class="form-control" type="text">
+        <label for="add-attachment-name" class="mg-b-10">Name<span ngbTooltip="required" class="text-danger">*</span></label>
+        <input id="add-attachment-name" formControlName="name" class="form-control" type="text">
       </div><!-- col -->
 
       <div class="col-6 mg-t-10 mg-lg-t-0">

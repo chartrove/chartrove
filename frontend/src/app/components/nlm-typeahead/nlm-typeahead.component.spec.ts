@@ -1,9 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NlmTypeaheadComponent } from './nlm-typeahead.component';
-import {} from '@angular/common/http/testing';
-import {NgbActiveModal, NgbCollapseModule, NgbTypeaheadModule} from '@ng-bootstrap/ng-bootstrap';
-import {FastenApiService} from '../../services/fasten-api.service';
+import {NgbTypeaheadModule} from '@ng-bootstrap/ng-bootstrap';
 import {NlmClinicalTableSearchService} from '../../services/nlm-clinical-table-search.service';
 
 describe('NlmTypeaheadComponent', () => {
@@ -38,6 +36,12 @@ describe('NlmTypeaheadComponent', () => {
     fixture = TestBed.createComponent(NlmTypeaheadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('connects an external label to the search input', () => {
+    fixture.componentRef.setInput('inputId', 'medication-name');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('input').id).toBe('medication-name');
   });
 
   it('should create', () => {

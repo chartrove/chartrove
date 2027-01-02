@@ -26,7 +26,8 @@
           @if (registration?.allowed) {
           <form (ngSubmit)="signupSubmit()" #userForm="ngForm">
             <div class="mb-3">
-              <input [(ngModel)]="newUser.full_name" name="full_name" #full_name="ngModel" required minlength="2" type="text" class="form-control" placeholder="Name">
+              <label class="visually-hidden" for="auth-signup-wizard-full_name">Full name</label>
+              <input id="auth-signup-wizard-full_name" [(ngModel)]="newUser.full_name" name="full_name" #full_name="ngModel" required minlength="2" type="text" class="form-control" placeholder="Name">
 
               @if (full_name.invalid && (full_name.dirty || full_name.touched)) {
                 <div class="alert alert-danger">
@@ -44,7 +45,8 @@
               }
             </div><!-- form-group -->
             <div class="mb-3">
-              <input [(ngModel)]="newUser.username" name="username" #username="ngModel" required minlength="4" type="text" class="form-control" autocapitalize="none" placeholder="Username">
+              <label class="visually-hidden" for="auth-signup-wizard-username">Username</label>
+              <input id="auth-signup-wizard-username" [(ngModel)]="newUser.username" name="username" #username="ngModel" required minlength="4" type="text" class="form-control" autocapitalize="none" placeholder="Username">
               @if (username.invalid && (username.dirty || username.touched)) {
                 <div class="alert alert-danger">
                   @if (username.errors?.['required']) {
@@ -61,7 +63,8 @@
               }
             </div><!-- form-group -->
             <div class="mb-3">
-              <input [(ngModel)]="newUser.email" name="email" #email="ngModel" required email minlength="4" type="email" class="form-control" autocapitalize="none" placeholder="Email Address">
+              <label class="visually-hidden" for="auth-signup-wizard-email">Email address</label>
+              <input id="auth-signup-wizard-email" [(ngModel)]="newUser.email" name="email" #email="ngModel" required email minlength="4" type="email" class="form-control" autocapitalize="none" placeholder="Email Address">
               @if (email.invalid && (email.dirty || email.touched)) {
                 <div class="alert alert-danger">
                   @if (email.errors?.['required']) {
@@ -83,7 +86,8 @@
               }
             </div><!-- form-group -->
             <div class="mb-3">
-              <input [(ngModel)]="newUser.password" name="password" #password="ngModel" required minlength="8" type="password" class="form-control" placeholder="Password">
+              <label class="visually-hidden" for="auth-signup-wizard-password">Password</label>
+              <input id="auth-signup-wizard-password" [(ngModel)]="newUser.password" name="password" #password="ngModel" required minlength="8" type="password" class="form-control" placeholder="Password">
               @if (password.invalid && (password.dirty || password.touched)) {
                 <div class="alert alert-danger">
                   @if (password.errors?.['required']) {

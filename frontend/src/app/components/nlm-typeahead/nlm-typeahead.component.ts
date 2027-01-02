@@ -58,6 +58,7 @@ export enum NlmSearchType {
     ]
 })
 export class NlmTypeaheadComponent implements ControlValueAccessor {
+  @Input() inputId?: string;
   @Input() searchType: NlmSearchType = NlmSearchType.Condition;
   @Input() debugMode: Boolean = false; //if true, will show the debug panel
   @Input() openOnFocus: Boolean = false; //if true, will display results on focus
