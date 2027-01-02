@@ -22,7 +22,7 @@ table.dataTable {
     position: relative;
 
     &::after {
-      font-family: 'Ionicons';
+      font-family: 'Ionicons', sans-serif;
       font-size: 11px;
       position: absolute;
       line-height: 0;
@@ -40,7 +40,7 @@ table.dataTable {
 
     &::before,
     &::after {
-      font-family: 'Ionicons';
+      font-family: 'Ionicons', sans-serif;
       font-size: 11px;
       position: absolute;
       line-height: 0;

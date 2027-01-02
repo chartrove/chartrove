@@ -79,4 +79,43 @@ describe('PractitionerListComponent', () => {
     http.expectNone(req => req.urlWithParams.endsWith('/api/secure/user/favorites?resource_type=Practitioner'));
     expect(component.practitioners.map(p => p.source_id)).toEqual([sourceA]);
   });
+  it('keeps bulk actions scoped to visible practitioners after a search', () => {
+    const http = TestBed.inject(HttpTestingController);
+    const rows = ['Ada', 'Ben'].map(name => ({
+      source_id: '11111111-1111-4111-8111-111111111111',
+      source_resource_type: 'Practitioner', source_resource_id: name,
+      resource_raw: {resourceType: 'Practitioner', id: name, name: [{text: name}]}
+    }));
+    http.expectOne(req => req.urlWithParams.endsWith('/api/secure/resource/fhir?sourceResourceType=Practitioner'))
+      .flush({success: true, data: rows});
+    http.expectOne(req => req.urlWithParams.endsWith('/api/secure/user/favorites?resource_type=Practitioner'))
+      .flush({success: true, data: [{resource_id: 'Ben'}]});
+    const [ben, ada] = component.practitioners;
+    expect(ben.source_resource_id).toBe('Ben');
+    component.toggleSelection(ben);
+    expect(component.isIndeterminate()).toBeTrue();
+    component.onSearchInput({target: {value: 'ADA'}});
+    expect(component.filteredPractitioners).toEqual([ada]);
+    expect(component.selectedPractitioners).toEqual([]);
+    expect(component.isAllSelected()).toBeFalse();
+    component.toggleSelectAll();
+    expect(component.selectedPractitioners).toEqual([ada]);
+    expect(component.isAllSelected()).toBeTrue();
+    const click = new MouseEvent('click', {cancelable: true});
+    spyOn(HTMLAnchorElement.prototype, 'click');
+    const revoke = spyOn(URL, 'revokeObjectURL').and.callThrough();
+    component.exportSinglePractitioner(click, ben);
+    expect(click.defaultPrevented).toBeTrue();
+    expect(revoke).toHaveBeenCalledTimes(1);
+    expect(component.selectedPractitioners).toEqual([ada]);
+    spyOn(window, 'confirm').and.returnValue(false);
+    component.deleteSinglePractitioner(new MouseEvent('click'), ben);
+    http.expectNone(req => req.method === 'DELETE');
+    component.clearSearch();
+    expect(component.isIndeterminate()).toBeTrue();
+    component.toggleSelectAll();
+    expect(component.selectedPractitioners).toEqual([ben, ada]);
+    component.toggleSelectAll();
+    expect(component.selectedPractitioners).toEqual([]);
+  });
 });

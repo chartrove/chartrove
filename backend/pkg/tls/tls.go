@@ -6,6 +6,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"math/big"
 	"os"
@@ -14,6 +15,8 @@ import (
 
 	"github.com/sirupsen/logrus"
 )
+
+const rsaPrivateKeyPEM = "RSA PRIVATE KEY"
 
 // GenerateCertificates ensures that CA and server certificates exist, generating them if necessary.
 func GenerateCertificates(certDir, sharedDir string, logger *logrus.Entry) (string, string, error) {
@@ -41,33 +44,17 @@ func GenerateCertificates(certDir, sharedDir string, logger *logrus.Entry) (stri
 		logger.Info("CA certificate found.")
 	}
 
-	// Check and generate server certificate
-	if _, err := os.Stat(serverCertPath); os.IsNotExist(err) {
-		logger.Info("Server certificate not found, generating a new one...")
-		if err := generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath, logger); err != nil {
-			return "", "", fmt.Errorf("failed to generate server certificate: %w", err)
-		}
-		logger.Info("Server certificate generated successfully.")
-	} else {
-		// Check if the existing server certificate is expired
-		expired, err := isCertificateExpired(serverCertPath)
-		if err != nil {
-			logger.Warnf("Failed to check server certificate expiration: %v. Regenerating...", err)
-			if err := generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath, logger); err != nil {
-				return "", "", fmt.Errorf("failed to regenerate expired server certificate: %w", err)
-			}
-			logger.Info("Expired server certificate regenerated successfully.")
-		} else if expired {
-			logger.Info("Server certificate found but is expired, regenerating a new one...")
-			if err := generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath, logger); err != nil {
-				return "", "", fmt.Errorf("failed to regenerate expired server certificate: %w", err)
-			}
-			logger.Info("Expired server certificate regenerated successfully.")
-		} else {
-			logger.Info("Server certificate found and is valid.")
-		}
+	expired, err := isCertificateExpired(serverCertPath)
+	if err == nil && !expired {
+		return serverCertPath, serverKeyPath, nil
 	}
-
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		logger.Warnf("Failed to check server certificate expiration: %v. Regenerating...", err)
+	}
+	if err := generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath, logger); err != nil {
+		return "", "", fmt.Errorf("failed to generate server certificate: %w", err)
+	}
+	logger.Info("Server certificate generated successfully.")
 	return serverCertPath, serverKeyPath, nil
 }
 
@@ -133,7 +120,7 @@ func generateCA(caCertPath, caKeyPath string) error {
 		return fmt.Errorf("failed to create CA key file: %w", err)
 	}
 	defer caKeyFile.Close()
-	if err := pem.Encode(caKeyFile, &pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(caPrivKey)}); err != nil {
+	if err := pem.Encode(caKeyFile, &pem.Block{Type: rsaPrivateKeyPEM, Bytes: x509.MarshalPKCS1PrivateKey(caPrivKey)}); err != nil {
 		return fmt.Errorf("failed to encode CA private key: %w", err)
 	}
 
@@ -162,7 +149,7 @@ func generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath str
 		return fmt.Errorf("failed to read CA key: %w", err)
 	}
 	block, _ = pem.Decode(caKeyPEM)
-	if block == nil || block.Type != "RSA PRIVATE KEY" {
+	if block == nil || block.Type != rsaPrivateKeyPEM {
 		return fmt.Errorf("failed to decode CA key PEM")
 	}
 	caPrivKey, err := x509.ParsePKCS1PrivateKey(block.Bytes)
@@ -210,7 +197,7 @@ func generateServerCert(caCertPath, caKeyPath, serverCertPath, serverKeyPath str
 		return fmt.Errorf("failed to create server key file: %w", err)
 	}
 	defer serverKeyFile.Close()
-	if err := pem.Encode(serverKeyFile, &pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(serverPrivKey)}); err != nil {
+	if err := pem.Encode(serverKeyFile, &pem.Block{Type: rsaPrivateKeyPEM, Bytes: x509.MarshalPKCS1PrivateKey(serverPrivKey)}); err != nil {
 		return fmt.Errorf("failed to encode server private key: %w", err)
 	}
 

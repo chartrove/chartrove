@@ -7,5 +7,18 @@
   @include border-radius(2px);
 }
 
-.tooltip-primary { @include tooltip-variant($az-color-primary); }
-.tooltip-secondary { @include tooltip-variant($az-color-secondary); }
+@each $variant, $color in (primary: $az-color-primary, secondary: $az-color-secondary) {
+  .tooltip-#{$variant} {
+    .tooltip-inner {
+      background-color: $color;
+      color: #fff;
+    }
+
+    @each $side in top, bottom, left, right {
+      &.bs-tooltip-#{$side},
+      &.bs-tooltip-auto[x-placement^="#{$side}"] {
+        .arrow::before { border-#{$side}-color: $color; }
+      }
+    }
+  }
+}

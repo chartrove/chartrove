@@ -167,7 +167,7 @@ export class DatatableGenericResourceComponent implements OnInit, OnDestroy, Res
   // if the row is in the disabled list, it should not be selectable
   selectCheck(): (any) => boolean {
     return function(row) {
-      let canSelect = this.disabledResourceIds.indexOf(row.source_resource_id) === -1
+      const canSelect = !this.disabledResourceIds.includes(row.source_resource_id)
       if(!canSelect){
         console.warn(`Row id '${row.source_resource_id}' is disabled, cannot select`)
       }

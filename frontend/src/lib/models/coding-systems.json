@@ -8,5 +8,10 @@
   "diagnosticService": "http://terminology.hl7.org/CodeSystem/v2-0074",
   "dataAbsentReason": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
   "observationInterpretation": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
-  "identifierType": "http://terminology.hl7.org/CodeSystem/v2-0203"
+  "identifierType": "http://terminology.hl7.org/CodeSystem/v2-0203",
+  "ucum": "http://unitsofmeasure.org",
+  "icd10": "http://hl7.org/fhir/sid/icd-10",
+  "icd9cm": "http://hl7.org/fhir/sid/icd-9-cm",
+  "rxNorm": "http://hl7.org/fhir/sid/rxnorm",
+  "npi": "http://hl7.org/fhir/sid/us-npi"
 }

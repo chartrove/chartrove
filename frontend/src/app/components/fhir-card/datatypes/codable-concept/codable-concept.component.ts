@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 
 import {CodableConceptModel} from '../../../../../lib/models/datatypes/codable-concept-model';
 
@@ -8,12 +8,6 @@ import {CodableConceptModel} from '../../../../../lib/models/datatypes/codable-c
     templateUrl: './codable-concept.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class CodableConceptComponent implements OnInit {
+export class CodableConceptComponent {
   @Input() codableConcept: CodableConceptModel
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
 }

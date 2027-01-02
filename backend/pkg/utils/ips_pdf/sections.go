@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/fastenhealth/fasten-onprem/backend/pkg"
 	"github.com/fastenhealth/fasten-onprem/backend/pkg/models"
@@ -21,6 +22,8 @@ import (
 	"github.com/johnfercher/maroto/v2/pkg/props"
 )
 
+const noDataMessage = "No data available"
+
 // Keep the existing Fasten logo available to installed server and desktop binaries.
 //
 //go:embed assets/fasten_logo.jpg
@@ -31,7 +34,7 @@ func getDocumentHeader(data *ips.InternationalPatientSummaryExportData) []core.R
 	return []core.Row{
 		row.New().Add(
 			col.New(8).Add(
-				text.New(fmt.Sprintf("Patient Health Summary; Generated: %s", data.GenerationDate.Format("2006-01-02")), props.Text{Top: 3}),
+				text.New(fmt.Sprintf("Patient Health Summary; Generated: %s", data.GenerationDate.Format(time.DateOnly)), props.Text{Top: 3}),
 				text.New(fmt.Sprintf("ID: %s", *data.Composition.Identifier.Value), props.Text{Top: 8}),
 			),
 			image.NewFromBytesCol(4, fastenLogo, extension.Jpg, props.Rect{Percent: 80, Center: true}),
@@ -53,7 +56,7 @@ func renderPatientSection(m core.Maroto, patient *database.FhirPatient) {
 
 	birthDate := "Unknown"
 	if patient.Birthdate != nil {
-		birthDate = patient.Birthdate.Format("2006-01-02")
+		birthDate = patient.Birthdate.Format(time.DateOnly)
 	}
 
 	m.AddAutoRow(
@@ -100,7 +103,7 @@ func renderSourcesSection(m core.Maroto, sources []models.SourceCredential) {
 		if source.Display != "" {
 			sourceName = source.Display
 		}
-		addedAt := source.CreatedAt.Format("2006-01-02")
+		addedAt := source.CreatedAt.Format(time.DateOnly)
 
 		row := []core.Col{
 			newTextCol(colWidths[0], sourceName),
@@ -156,7 +159,7 @@ func renderSection(m core.Maroto, sectionType pkg.IPSSections, sectionData *ips.
 
 func renderAllergies(m core.Maroto, allergies []database.FhirAllergyIntolerance) {
 	if len(allergies) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -176,7 +179,7 @@ func renderAllergies(m core.Maroto, allergies []database.FhirAllergyIntolerance)
 		severity := pluckMapListValue(allergy.Criticality, "code", "")
 		onset := "unknown"
 		if allergy.Onset != nil {
-			onset = allergy.Onset.Format("2006-01-02")
+			onset = allergy.Onset.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -197,7 +200,7 @@ func renderMedicationSummary(m core.Maroto, data *ips.SectionData) {
 	// Medication Requests
 	m.AddRow(12, text.NewCol(12, "Medication Requests", props.Text{Style: fontstyle.Bold}))
 	if len(data.MedicationRequest) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 	} else {
 		headers := []string{"Medication", "Status", "Route", "Sig", "Comments", "Authored"}
 		colWidths := []int{4, 1, 1, 2, 2, 2}
@@ -215,7 +218,7 @@ func renderMedicationSummary(m core.Maroto, data *ips.SectionData) {
 			comments := pluckMapListValue(req.Note, "text", "")
 			authored := ""
 			if req.Authoredon != nil {
-				authored = req.Authoredon.Format("2006-01-02")
+				authored = req.Authoredon.Format(time.DateOnly)
 			}
 
 			row := []core.Col{
@@ -235,7 +238,7 @@ func renderMedicationSummary(m core.Maroto, data *ips.SectionData) {
 	// Medication Statements
 	m.AddRow(12, text.NewCol(12, "Medication Statements", props.Text{Style: fontstyle.Bold}))
 	if len(data.MedicationStatement) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 	} else {
 		headers := []string{"Medication", "Status", "Sig", "Date"}
 		colWidths := []int{4, 2, 4, 2}
@@ -251,7 +254,7 @@ func renderMedicationSummary(m core.Maroto, data *ips.SectionData) {
 			sig := pluckMapListValue(stmt.DosageInstruction, "text", "")
 			date := ""
 			if stmt.Effective != nil {
-				date = stmt.Effective.Format("2006-01-02")
+				date = stmt.Effective.Format(time.DateOnly)
 			}
 
 			row := []core.Col{
@@ -269,7 +272,7 @@ func renderMedicationSummary(m core.Maroto, data *ips.SectionData) {
 
 func renderProblemList(m core.Maroto, problems []database.FhirCondition) {
 	if len(problems) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -287,7 +290,7 @@ func renderProblemList(m core.Maroto, problems []database.FhirCondition) {
 		comments := pluckMapListValue(problem.Note, "text", "")
 		onsetDate := ""
 		if problem.OnsetDate != nil {
-			onsetDate = problem.OnsetDate.Format("2006-01-02")
+			onsetDate = problem.OnsetDate.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -304,7 +307,7 @@ func renderProblemList(m core.Maroto, problems []database.FhirCondition) {
 
 func renderImmunizations(m core.Maroto, immunizations []database.FhirImmunization) {
 	if len(immunizations) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -324,7 +327,7 @@ func renderImmunizations(m core.Maroto, immunizations []database.FhirImmunizatio
 		lotNumber := pluckMapListValue(immunization.LotNumber, "text", "")
 		date := ""
 		if immunization.Date != nil {
-			date = immunization.Date.Format("2006-01-02")
+			date = immunization.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -343,7 +346,7 @@ func renderImmunizations(m core.Maroto, immunizations []database.FhirImmunizatio
 
 func renderHistoryOfProcedures(m core.Maroto, procedures []database.FhirProcedure) {
 	if len(procedures) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -360,7 +363,7 @@ func renderHistoryOfProcedures(m core.Maroto, procedures []database.FhirProcedur
 		comments := pluckMapListValue(procedure.Note, "text", "")
 		date := ""
 		if procedure.Date != nil {
-			date = procedure.Date.Format("2006-01-02")
+			date = procedure.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -376,7 +379,7 @@ func renderHistoryOfProcedures(m core.Maroto, procedures []database.FhirProcedur
 
 func renderMedicalDevices(m core.Maroto, devices []database.FhirDevice) {
 	if len(devices) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -412,7 +415,7 @@ func renderMedicalDevices(m core.Maroto, devices []database.FhirDevice) {
 func renderDiagnosticResults(m core.Maroto, data *ips.SectionData) {
 	m.AddRow(12, text.NewCol(12, "Diagnostic Reports", props.Text{Style: fontstyle.Bold}))
 	if len(data.DiagnosticReport) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 	} else {
 		headers := []string{"Code", "Date"}
 		colWidths := []int{8, 4}
@@ -426,7 +429,7 @@ func renderDiagnosticResults(m core.Maroto, data *ips.SectionData) {
 			code := pluckMapListValue(report.Code, "text", "display")
 			date := ""
 			if report.Date != nil {
-				date = report.Date.Format("2006-01-02")
+				date = report.Date.Format(time.DateOnly)
 			}
 
 			row := []core.Col{
@@ -441,7 +444,7 @@ func renderDiagnosticResults(m core.Maroto, data *ips.SectionData) {
 
 	m.AddRow(12, text.NewCol(12, "Observations", props.Text{Style: fontstyle.Bold}))
 	if len(data.Observation) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 	} else {
 		renderObservations(m, data.Observation, true)
 	}
@@ -451,7 +454,7 @@ func renderDiagnosticResults(m core.Maroto, data *ips.SectionData) {
 
 func renderVitalSigns(m core.Maroto, observations []database.FhirObservation) {
 	if len(observations) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 	renderObservations(m, observations, true)
@@ -459,7 +462,7 @@ func renderVitalSigns(m core.Maroto, observations []database.FhirObservation) {
 
 func renderHistoryOfIllness(m core.Maroto, conditions []database.FhirCondition) {
 	if len(conditions) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -477,7 +480,7 @@ func renderHistoryOfIllness(m core.Maroto, conditions []database.FhirCondition) 
 		comments := pluckMapListValue(condition.Note, "text", "")
 		date := ""
 		if condition.OnsetDate != nil {
-			date = condition.OnsetDate.Format("2006-01-02")
+			date = condition.OnsetDate.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -494,7 +497,7 @@ func renderHistoryOfIllness(m core.Maroto, conditions []database.FhirCondition) 
 
 func renderPregnancy(m core.Maroto, observations []database.FhirObservation) {
 	if len(observations) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 	renderObservations(m, observations, false)
@@ -502,7 +505,7 @@ func renderPregnancy(m core.Maroto, observations []database.FhirObservation) {
 
 func renderSocialHistory(m core.Maroto, observations []database.FhirObservation) {
 	if len(observations) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 	renderObservations(m, observations, true)
@@ -510,7 +513,7 @@ func renderSocialHistory(m core.Maroto, observations []database.FhirObservation)
 
 func renderPlanOfCare(m core.Maroto, carePlans []database.FhirCarePlan) {
 	if len(carePlans) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -530,7 +533,7 @@ func renderPlanOfCare(m core.Maroto, carePlans []database.FhirCarePlan) {
 		endDate := ""
 		if plan.Date != nil {
 			// Assuming Date is the start date, need to check the model for end date
-			startDate = plan.Date.Format("2006-01-02")
+			startDate = plan.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -548,7 +551,7 @@ func renderPlanOfCare(m core.Maroto, carePlans []database.FhirCarePlan) {
 
 func renderFunctionalStatus(m core.Maroto, impressions []database.FhirClinicalImpression) {
 	if len(impressions) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -567,7 +570,7 @@ func renderFunctionalStatus(m core.Maroto, impressions []database.FhirClinicalIm
 		comments := pluckMapListValue(impression.Note, "text", "")
 		date := ""
 		if impression.Date != nil {
-			date = impression.Date.Format("2006-01-02")
+			date = impression.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -585,7 +588,7 @@ func renderFunctionalStatus(m core.Maroto, impressions []database.FhirClinicalIm
 
 func renderAdvanceDirectives(m core.Maroto, consents []database.FhirConsent) {
 	if len(consents) == 0 {
-		m.AddRow(10, text.NewCol(12, "No data available", props.Text{Style: fontstyle.Italic}))
+		m.AddRow(10, text.NewCol(12, noDataMessage, props.Text{Style: fontstyle.Italic}))
 		return
 	}
 
@@ -603,7 +606,7 @@ func renderAdvanceDirectives(m core.Maroto, consents []database.FhirConsent) {
 		action := pluckMapListValue(consent.Action, "text", "display")
 		date := ""
 		if consent.Date != nil {
-			date = consent.Date.Format("2006-01-02")
+			date = consent.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{
@@ -638,7 +641,7 @@ func renderObservations(m core.Maroto, observations []database.FhirObservation, 
 		unit := getObservationUnit(observation)
 		date := ""
 		if observation.Date != nil {
-			date = observation.Date.Format("2006-01-02")
+			date = observation.Date.Format(time.DateOnly)
 		}
 
 		row := []core.Col{

@@ -50,7 +50,7 @@
               (click)="importEpicSandboxPatient()">{{sandboxImporting ? 'Importing…' : 'Import synthetic Patient'}}</button>
             }
             @if (sandboxStatus) {
-              <p class="mt-3 mb-0" role="status" aria-live="polite">{{sandboxStatus}}</p>
+              <p class="mt-3 mb-0"><output aria-live="polite">{{sandboxStatus}}</output></p>
             }
             @if (sandboxError) {
               <p class="alert alert-danger mt-3 mb-0" role="alert">{{sandboxError}}</p>
@@ -77,10 +77,10 @@
           </ngx-dropzone>
 
           @if (uploadingBundle) {
-            <div class="mt-3" role="status" aria-live="polite">
+            <div class="mt-3"><output aria-live="polite">
               <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
               <span class="ms-2">Processing bundle...</span>
-            </div>
+            </output></div>
           }
 
           @if (uploadErrorMsg) {
@@ -135,7 +135,7 @@
             <div class="d-flex w-100 justify-content-between align-items-center">
               <h5 class="mb-1">
                 @if (status[endpoint.id] == 'authorize') {
-                  <span class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
+                  <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
                 }
                 {{portal.name}}
               </h5>

@@ -2,7 +2,7 @@
   <h2 class="az-content-title">Source permissions</h2>
   <p>Share a specific source with an existing account. Owners keep full access to their own records. Administrator status does not grant access to other people's medical records.</p>
   @if (error) { <div class="alert alert-danger" role="alert">{{ error }}</div> }
-  @if (notice) { <div class="alert alert-success" role="status">{{ notice }}</div> }
+  @if (notice) { <div class="alert alert-success"><output>{{ notice }}</output></div> }
 
   <section class="card mb-4"><div class="card-body">
     <h3 class="h5">Manage access to your source</h3>
@@ -126,7 +126,7 @@
                 <pre id="document-text-body" style="white-space: pre-wrap; overflow-wrap: anywhere">{{ preview.text }}</pre>
               </section>
             } @else {
-              <p role="status">Text attachment preview is unavailable. The original FHIR record is available below.</p>
+              <p><output>Text attachment preview is unavailable. The original FHIR record is available below.</output></p>
             }
             <details><summary>FHIR record as JSON</summary><pre class="text-wrap">{{ selected.resource_raw_text }}</pre></details>
           } @else if (observation) {

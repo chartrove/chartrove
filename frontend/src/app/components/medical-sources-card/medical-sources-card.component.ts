@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
+import {Component, EventEmitter, Input, Output, ChangeDetectionStrategy} from '@angular/core';
 import {SourceListItem} from '../../pages/medical-sources/medical-sources.component';
 import moment from 'moment/moment';
 
@@ -9,17 +9,14 @@ import moment from 'moment/moment';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class MedicalSourcesCardComponent implements OnInit {
+export class MedicalSourcesCardComponent {
 
   @Input() sourceInfo: SourceListItem;
   @Input() status: undefined | "token" | "authorize" | "failed";
 
   @Output() onClick = new EventEmitter<SourceListItem>()
 
-  constructor() { }
 
-  ngOnInit(): void {
-  }
 
   onCardClick(){
     this.onClick.emit(this.sourceInfo)
@@ -43,5 +40,4 @@ export class MedicalSourcesCardComponent implements OnInit {
     }
     return "Unknown"
   }
-
 }

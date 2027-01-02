@@ -78,14 +78,10 @@ export class AuthService {
       introspection_endpoint: "https://wallet.hello.coop/oauth/introspect"
     }
 
-    console.log("STARTING--- Oauth.validateAuthResponse")
     const params = Oauth.validateAuthResponse(as, client, new URLSearchParams({"code": code, "state": expectedSourceStateInfo.state}), expectedSourceStateInfo.state)
     if (Oauth.isOAuth2Error(params)) {
-      console.log('error', params)
-      throw new Error() // Handle OAuth 2.0 redirect error
+      throw new Error('OAuth redirect validation failed')
     }
-    console.log("ENDING--- Oauth.validateAuthResponse")
-    console.log("STARTING--- Oauth.authorizationCodeGrantRequest")
     const response = await Oauth.authorizationCodeGrantRequest(
       as,
       client,
@@ -94,7 +90,6 @@ export class AuthService {
       codeVerifier,
     )
     let payload = await response.json()
-    console.log("ENDING--- Oauth.authorizationCodeGrantRequest")
 
 
     //trade Hello Idtoken for Fasten DB token.

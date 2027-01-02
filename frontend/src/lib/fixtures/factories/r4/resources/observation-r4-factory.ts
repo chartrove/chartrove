@@ -23,7 +23,7 @@ class ObservationR4Factory extends Factory<{}> {
       valueQuantity: {
         value: p['value'] ?? 6.3,
         unit: p['unit'] || 'mmol/l',
-        system: 'http://unitsofmeasure.org',
+        system: codingSystems.ucum,
         code: p['code'] || 'mmol/L',
         comparator: p['comparator']
       }
@@ -83,13 +83,13 @@ class ObservationR4Factory extends Factory<{}> {
           low: {
             value: low ?? 3.1,
             unit: 'mmol/l',
-            system: 'http://unitsofmeasure.org',
+            system: codingSystems.ucum,
             code: 'mmol/L'
           },
           high: {
             value: high ?? 6.5,
             unit: 'mmol/l',
-            system: 'http://unitsofmeasure.org',
+            system: codingSystems.ucum,
             code: 'mmol/L'
           }
         }
@@ -104,7 +104,7 @@ class ObservationR4Factory extends Factory<{}> {
           high: {
             value: value ?? 6.5,
             unit: 'mmol/l',
-            system: 'http://unitsofmeasure.org',
+            system: codingSystems.ucum,
             code: 'mmol/L'
           }
         }
@@ -119,7 +119,7 @@ class ObservationR4Factory extends Factory<{}> {
           low: {
             value: value ?? 3.1,
             unit: 'mmol/l',
-            system: 'http://unitsofmeasure.org',
+            system: codingSystems.ucum,
             code: 'mmol/L'
           }
         }

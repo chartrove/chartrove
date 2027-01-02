@@ -90,7 +90,7 @@
                     </div>
                   }
                   <div class="tx-right">
-                    <span class="cursor-pointer" (click)="deleteMedication(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+                    <button type="button" class="btn btn-link p-0" (click)="deleteMedication(i)" aria-label="Remove medication {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
                   </div>
                   <div class="row row-sm">
                     <div class="col-lg-6">
@@ -125,7 +125,6 @@
                       <label for="medication-requester-{{i}}" class="mg-b-10">Prescribing Practitioner<span ngbTooltip="required" class="text-danger">*</span></label>
                       <select id="medication-requester-{{i}}" class="form-control" formControlName="requester">
                         <option value="" hidden selected>Select Practitioner</option>
-                        <option value="" (click)="openPractitionerModal(medicationGroup, 'requester')">New Practitioner</option>
                         @if (existingEncounter?.related_resources?.['Practitioner']?.length) {
                           <optgroup class="divider">---</optgroup>
                         }
@@ -143,6 +142,7 @@
                           </option>
                         }
                       </select>
+                      <button type="button" class="btn btn-link px-0" (click)="openPractitionerModal(medicationGroup, 'requester')">New Practitioner</button>
                     </div><!-- col -->
                   </div><!-- row -->
                   <div class="row row-sm mg-t-20">
@@ -216,7 +216,7 @@
                   </div>
                 }
                 <div class="tx-right">
-                  <span class="cursor-pointer" (click)="deleteProcedure(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+                  <button type="button" class="btn btn-link p-0" (click)="deleteProcedure(i)" aria-label="Remove procedure {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
                 </div>
                 <div class="row row-sm">
                   <div class="col-lg-8">
@@ -231,7 +231,6 @@
                     <label for="procedure-performer-{{i}}" class="mg-b-10">Performed By</label>
                     <select id="procedure-performer-{{i}}" class="form-control" formControlName="performer">
                       <option value="" hidden selected>Select Practitioner</option>
-                      <option value="" (click)="openPractitionerModal(procedureGroup, 'performer')">New Practitioner</option>
                       @if (existingEncounter?.related_resources?.['Practitioner']?.length) {
                         <optgroup class="divider">---</optgroup>
                       }
@@ -249,12 +248,12 @@
                         </option>
                       }
                     </select>
+                    <button type="button" class="btn btn-link px-0" (click)="openPractitionerModal(procedureGroup, 'performer')">New Practitioner</button>
                   </div><!-- col -->
                   <div class="col-lg-6 mg-t-10 mg-lg-t-0">
                     <label for="procedure-location-{{i}}" class="mg-b-10">Location</label>
                     <select id="procedure-location-{{i}}" class="form-control" formControlName="location">
                       <option value="" hidden selected>Select Location</option>
-                      <option value="" (click)="openOrganizationModal( procedureGroup, 'location')">New Organization</option>
                       @if (existingEncounter?.related_resources?.['Organization']?.length) {
                         <optgroup class="divider">---</optgroup>
                       }
@@ -272,6 +271,7 @@
                         </option>
                       }
                     </select>
+                    <button type="button" class="btn btn-link px-0" (click)="openOrganizationModal( procedureGroup, 'location')">New Organization</button>
                   </div><!-- col -->
                   <div class="col-lg-12 mg-t-10 mg-lg-t-0">
                     <label for="procedure-comment-{{i}}" class="mg-b-10">Comments</label>
@@ -343,7 +343,7 @@
             }
             <fhir-practitioner class="fhir-card-callout-warning" [formGroup]="practitionerGroup"  [showDetails]="false" [displayModel]="practitionerGroup.controls.data.value" [isCollapsed]="true">
               <div header>
-                <span class="cursor-pointer float-end" (click)="deletePractitioner(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+                <button type="button" class="btn btn-link p-0 float-end" (click)="deletePractitioner(i)" aria-label="Remove practitioner {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
               </div>
             </fhir-practitioner>
           }
@@ -395,7 +395,7 @@
           }
           <fhir-organization class="fhir-card-callout-warning" [formGroup]="organizationGroup"  [showDetails]="false" [displayModel]="organizationGroup.controls.data.value" [isCollapsed]="true">
             <div header>
-              <span class="cursor-pointer float-end" (click)="deleteOrganization(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+              <button type="button" class="btn btn-link p-0 float-end" (click)="deleteOrganization(i)" aria-label="Remove organization {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
             </div>
           </fhir-organization>
         }
@@ -443,7 +443,7 @@
           }
           <fhir-diagnostic-report class="fhir-card-callout-warning" [formGroup]="labresultsGroup"  [showDetails]="false" [displayModel]="$safeNavigationMigration(labresultsGroup.controls.data.value?.entry?.[0]?.resource) | fastenDisplayModel" [isCollapsed]="true">
             <div header>
-              <span class="cursor-pointer float-end" (click)="deleteLabResults(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+              <button type="button" class="btn btn-link p-0 float-end" (click)="deleteLabResults(i)" aria-label="Remove lab results {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
             </div>
           </fhir-diagnostic-report>
         }
@@ -487,7 +487,7 @@
             </div>
           }
           <div class="tx-right">
-            <span class="cursor-pointer" (click)="deleteAttachment(i)" aria-hidden="true"><i class="fas fa-trash"></i></span>
+            <button type="button" class="btn btn-link p-0" (click)="deleteAttachment(i)" aria-label="Remove attachment {{ i + 1 }}"><i class="fas fa-trash" aria-hidden="true"></i></button>
           </div>
           <div class="row row-sm">
             <input formControlName="id" class="form-control" type="hidden">
@@ -542,7 +542,7 @@
   <button type="submit" class="btn btn-indigo" [disabled]="submitWizardLoading || form.invalid" [attr.aria-busy]="submitWizardLoading">
     @if (submitWizardLoading) {
       <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-      <span role="status">Saving record…</span>
+      <output>Saving record…</output>
     } @else {
       Save
     }

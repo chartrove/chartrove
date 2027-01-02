@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
 
 
@@ -8,12 +8,6 @@ import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
     templateUrl: './markdown.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class MarkdownComponent implements OnInit {
+export class MarkdownComponent {
   @Input() displayModel: BinaryModel
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
 }

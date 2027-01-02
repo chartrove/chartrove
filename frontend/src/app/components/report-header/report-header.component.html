@@ -30,12 +30,11 @@
   </div><!-- az-dashboard-one-title -->
 
   <div class="az-dashboard-nav">
-    <nav class="nav">
-    </nav>
+    <div></div>
 
-    <nav class="nav">
+    <nav class="nav" aria-label="Report actions">
       <a class="nav-link" routerLink="/" ngbTooltip="not yet implemented"><i class="far fa-save"></i> Save Report</a>
-      <a class="nav-link" (click)="getIPSExport($event)"><i class="far fa-file-pdf"></i> Export to PDF</a>
+      <button type="button" class="nav-link" (click)="getIPSExport($event)"><i class="far fa-file-pdf"></i> Export to PDF</button>
       <a class="nav-link" routerLink="/" ngbTooltip="not yet implemented"><i class="far fa-envelope"></i>Send to Email</a>
       <a class="nav-link" routerLink="/" ngbTooltip="not yet implemented"><i class="fas fa-ellipsis-h"></i></a>
     </nav>

@@ -1,3 +1,4 @@
+import codingSystems from '../../../../models/coding-systems.json';
 import { Factory } from 'fishery';
 
 class QuantityR4Factory extends Factory<{}> {
@@ -21,7 +22,7 @@ class QuantityR4Factory extends Factory<{}> {
 
   system(system?: string) {
     return this.params({
-      system: system || 'http://unitsofmeasure.org'
+      system: system || codingSystems.ucum
     })
   }
 

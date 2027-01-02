@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {ToastService} from '../../services/toast.service';
 
 @Component({
@@ -8,14 +8,9 @@ import {ToastService} from '../../services/toast.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class ToastComponent implements OnInit {
+export class ToastComponent {
 
   constructor(
     public toastService: ToastService,
   ) {}
-
-  ngOnInit(): void {
-
-  }
-
 }

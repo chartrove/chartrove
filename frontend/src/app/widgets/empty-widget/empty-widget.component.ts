@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import {RouterModule} from '@angular/router';
 
@@ -8,11 +8,5 @@ import {RouterModule} from '@angular/router';
     templateUrl: './empty-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class EmptyWidgetComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class EmptyWidgetComponent {
 }

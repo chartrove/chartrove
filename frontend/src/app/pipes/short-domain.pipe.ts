@@ -12,7 +12,7 @@ export class ShortDomainPipe implements PipeTransform {
     }
 
     //check if protocol is included
-    if (!(url.indexOf('://') > -1)) {
+    if (!url.includes('://')) {
       return url.split('/')[0].split('?')[0];
     } else {
       try {

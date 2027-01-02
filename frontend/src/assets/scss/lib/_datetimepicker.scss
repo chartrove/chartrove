@@ -33,7 +33,7 @@
         left: 0;
 
         &::before {
-          font-family: 'Ionicons';
+          font-family: 'Ionicons', sans-serif;
           position: absolute;
           top: 50%;
           font-size: 16px;
@@ -133,7 +133,7 @@
       text-indent: -999999px;
 
       &::before {
-        font-family: 'Ionicons';
+        font-family: 'Ionicons', sans-serif;
         position: absolute;
         top: 50%;
         line-height: 0;

@@ -175,7 +175,7 @@ export class RecordsSummaryWidgetComponent extends DashboardWidgetComponent impl
           let foundGroup = false
           for (let groupKey in this.groupLookup) {
             let group = this.groupLookup[groupKey]
-            if (group.resourceTypes.indexOf(resourceTypeCount.resource_type) > -1) {
+            if (group.resourceTypes.includes(resourceTypeCount.resource_type)) {
               foundGroup = true
               this.groupLookup[groupKey].count += resourceTypeCount.count
               this.groupLookup[groupKey].includedResourceTypes.push(resourceTypeCount.resource_type)

@@ -20,9 +20,9 @@
           <p>{{registration?.bootstrap ? "Create your Chartrove administrator account" : "Create your Chartrove account"}}</p>
           <p><a routerLink="/auth/signin">Sign in to an existing account</a></p>
 
-          @if (registrationLoading) { <p role="status">Checking registration availability…</p> }
+          @if (registrationLoading) { <p><output>Checking registration availability…</output></p> }
           @else if (registrationError) { <p class="alert alert-danger" role="alert">{{registrationError}}</p> }
-          @else if (!registration?.allowed) { <p class="alert alert-info" role="status">Public registration is disabled. Contact your administrator.</p> }
+          @else if (!registration?.allowed) { <p class="alert alert-info"><output>Public registration is disabled. Contact your administrator.</output></p> }
           @if (registration?.allowed) {
           <form (ngSubmit)="signupSubmit()" #userForm="ngForm">
             <div class="mb-3">

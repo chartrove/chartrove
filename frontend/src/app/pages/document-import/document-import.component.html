@@ -7,7 +7,7 @@
     <p>PNG, JPEG or PDF · Up to 8 MiB and 10 PDF pages · One document at a time.</p>
     <p>Processing stays in your browser. The original and reviewed text are sent to Chartrove only when you save.</p>
     @if (error) { <p class="alert alert-danger" role="alert">{{error}}</p> }
-    @if (notice) { <p class="alert alert-success" role="status">{{notice}}</p> }
+    @if (notice) { <p class="alert alert-success"><output>{{notice}}</output></p> }
     <div class="mb-3">
       <label for="document-file">Choose a document</label>
       <input id="document-file" type="file" class="form-control" accept="image/png,image/jpeg,application/pdf" (change)="selected($event)" [disabled]="saving || processing">
@@ -15,7 +15,7 @@
       <input id="document-camera" type="file" class="form-control" accept="image/jpeg,image/png" capture="environment" (change)="selected($event)" [disabled]="saving || processing">
     </div>
     @if (processing) {
-      <p role="status">Processing locally @if (pages) { · Page {{page}} of {{pages}} }</p>
+      <p><output>Processing locally @if (pages) { · Page {{page}} of {{pages}} }</output></p>
       <button type="button" class="btn btn-outline-secondary" (click)="cancel()">Cancel processing</button>
     }
     @if (originalURL && file) {

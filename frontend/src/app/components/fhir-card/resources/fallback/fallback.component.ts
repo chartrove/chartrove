@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, ChangeDetectionStrategy} from '@angular/core';
 import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
 import {Router} from '@angular/router';
 import {FhirCardComponentInterface} from '../../fhir-card/fhir-card-component-interface';
@@ -12,17 +12,14 @@ import {HighlightModule} from 'ngx-highlightjs';
     templateUrl: './fallback.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class FallbackComponent implements OnInit, FhirCardComponentInterface {
+export class FallbackComponent implements FhirCardComponentInterface {
   @Input() displayModel: BinaryModel
   @Input() showDetails: boolean = true
   @Input() isCollapsed: boolean = false
 
   constructor(public changeRef: ChangeDetectorRef, public router: Router) {}
 
-  ngOnInit(): void {
-  }
   markForCheck(){
     this.changeRef.markForCheck()
   }
-
 }

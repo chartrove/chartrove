@@ -24,6 +24,11 @@ import (
 	"github.com/karamhouse/fasten-desktop/internal/smart"
 )
 
+const (
+	contentTypeHeader = "Content-Type"
+	bearerPrefix      = "Bearer "
+)
+
 const PatientID = "erSyntheticPatient"
 const PatientJSON = `{"resourceType":"Patient","id":"erSyntheticPatient","name":[{"text":"Chartrove Synthetic Patient"}],"birthDate":"2000-01-02","gender":"unknown","extension":[{"url":"urn:chartrove:synthetic:exact","valueDecimal":1.234567890123456789}]}`
 
@@ -185,7 +190,7 @@ func opaque() string {
 
 func (f *Fixture) serveHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set(contentTypeHeader, "application/json")
 	for _, p := range f.profiles {
 		issuer, _ := url.Parse(p.Issuer)
 		prefix := issuer.Path
@@ -205,19 +210,19 @@ func (f *Fixture) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		case prefix + "/fhir/Patient/" + PatientID:
 			f.mu.Lock()
-			access := f.tokens[strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")]
+			access := f.tokens[strings.TrimPrefix(r.Header.Get("Authorization"), bearerPrefix)]
 			f.mu.Unlock()
-			if r.Method != http.MethodGet || !strings.HasPrefix(r.Header.Get("Authorization"), "Bearer ") || access.providerID != p.ID || !time.Now().Before(access.expiresAt) {
+			if r.Method != http.MethodGet || !strings.HasPrefix(r.Header.Get("Authorization"), bearerPrefix) || access.providerID != p.ID || !time.Now().Before(access.expiresAt) {
 				w.WriteHeader(http.StatusUnauthorized)
 				return
 			}
-			w.Header().Set("Content-Type", "application/fhir+json")
+			w.Header().Set(contentTypeHeader, "application/fhir+json")
 			io.WriteString(w, PatientJSON)
 			return
 		case prefix + "/fhir/Observation":
 			f.mu.Lock()
-			access := f.tokens[strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")]
-			valid := r.Method == http.MethodGet && strings.HasPrefix(r.Header.Get("Authorization"), "Bearer ") && access.providerID == p.ID && time.Now().Before(access.expiresAt) && r.URL.Query().Get("patient") == PatientID && r.URL.Query().Get("_count") == "100"
+			access := f.tokens[strings.TrimPrefix(r.Header.Get("Authorization"), bearerPrefix)]
+			valid := r.Method == http.MethodGet && strings.HasPrefix(r.Header.Get("Authorization"), bearerPrefix) && access.providerID == p.ID && time.Now().Before(access.expiresAt) && r.URL.Query().Get("patient") == PatientID && r.URL.Query().Get("_count") == "100"
 			if valid {
 				f.clinicalReads[p.ID]++
 			}
@@ -233,7 +238,7 @@ func (f *Fixture) serveHTTP(w http.ResponseWriter, r *http.Request) {
 			if revision >= 3 {
 				decimal = "4.250000000000000003"
 			}
-			w.Header().Set("Content-Type", "application/fhir+json")
+			w.Header().Set(contentTypeHeader, "application/fhir+json")
 			fmt.Fprintf(w, `{"resourceType":"Bundle","type":"searchset","entry":[{"fullUrl":%q,"resource":{"resourceType":"Observation","id":"synthetic-decimal","status":"final","subject":{"reference":"Patient/erSyntheticPatient"},"code":{"text":"Synthetic precise measurement"},"effectiveDateTime":"2026-11","valueQuantity":{"value":%s,"unit":"mg"},"extension":[{"url":"urn:chartrove:synthetic:unknown","valueString":"retained synthetic provenance"}]}},{"fullUrl":%q,"resource":{"resourceType":"Observation","id":"synthetic-text","status":"final","subject":{"reference":"Patient/erSyntheticPatient"},"code":{"text":"Synthetic qualitative result"},"valueString":"synthetic-only result"}}]}`, p.FHIRBaseURL+"/Observation/synthetic-decimal", decimal, p.FHIRBaseURL+"/Observation/synthetic-text")
 			return
 		}

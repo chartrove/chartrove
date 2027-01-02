@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
@@ -7,11 +7,5 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
     templateUrl: './loading-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class LoadingWidgetComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class LoadingWidgetComponent {
 }

@@ -12,6 +12,8 @@ import (
 	"strings"
 )
 
+const unsafeEndpointsKey = "web.allow_unsafe_endpoints"
+
 /*
 These Endpoints are only available when Fasten is deployed with allow_unsafe_endpoints enabled.
 */
@@ -22,7 +24,7 @@ func UnsafeRequestSource(c *gin.Context) {
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
 	//safety check incase this function is called in another way
-	if !appConfig.GetBool("web.allow_unsafe_endpoints") {
+	if !appConfig.GetBool(unsafeEndpointsKey) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"success": false})
 		return
 	}
@@ -95,7 +97,7 @@ func UnsafeRequestSource(c *gin.Context) {
 func UnsafeResourceGraph(c *gin.Context) {
 	appConfig := c.MustGet(pkg.ContextKeyTypeConfig).(config.Interface)
 	//safety check incase this function is called in another way
-	if !appConfig.GetBool("web.allow_unsafe_endpoints") {
+	if !appConfig.GetBool(unsafeEndpointsKey) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"success": false})
 		return
 	}
@@ -114,7 +116,7 @@ func UnsafeSyncResourceNames(c *gin.Context) {
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
 	//safety check incase this function is called in another way
-	if !appConfig.GetBool("web.allow_unsafe_endpoints") {
+	if !appConfig.GetBool(unsafeEndpointsKey) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"success": false})
 		return
 	}

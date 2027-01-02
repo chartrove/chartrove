@@ -12,7 +12,7 @@ import { AuthService } from '../../services/auth.service';
     <main class="container py-4">
       <h1>Identity provider sign-in</h1>
       <p>Local password sign-in remains available. Linking changes how you sign in; it does not share medical records.</p>
-      @if (message) { <p role="status">{{message}}</p> }
+      @if (message) { <p><output>{{message}}</output></p> }
       @if (enabled && !busy) {
         @if (authenticated) {
           <form (ngSubmit)="link()">

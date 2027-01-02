@@ -4,10 +4,10 @@
     <p>Sign in using your system browser, review the Patient and receiving local profile, then explicitly choose what to import.</p>
     <p class="text-muted">Provider credentials stay in the desktop host. Patient demographics and a bounded Observation history are supported; this is not a full clinical chart or automatic synchronization.</p>
     @if (loading) {
-      <p role="status">Loading configured providers…</p>
+      <p><output>Loading configured providers…</output></p>
     }
     @if (!loading && !providers.length && !error) {
-      <p role="status">No direct providers are configured. This installation needs a Chartrove-owned provider registration before direct connections are available.</p>
+      <p><output>No direct providers are configured. This installation needs a Chartrove-owned provider registration before direct connections are available.</output></p>
     }
     @if (providers.length) {
       <div class="mb-3">
@@ -56,7 +56,7 @@
       </div>
     }
     @if (status) {
-      <p role="status" aria-live="polite">{{status}}</p>
+      <p><output aria-live="polite">{{status}}</output></p>
     }
     @if (error) {
       <p class="alert alert-danger" role="alert">{{error}}</p>

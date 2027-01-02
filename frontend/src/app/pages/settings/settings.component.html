@@ -16,9 +16,9 @@
         <div class="card-body">
           @if (!currentUser) {
             <div class="text-center py-4">
-              <div class="spinner-border" role="status">
+              <output class="spinner-border">
                 <span class="visually-hidden">Loading...</span>
-              </div>
+              </output>
               <p class="mg-t-10">Loading user profile...</p>
             </div>
           }
@@ -48,9 +48,9 @@
         <div class="card-body">
           @if (isLoading) {
             <div class="text-center py-4">
-              <div class="spinner-border" role="status">
+              <output class="spinner-border">
                 <span class="visually-hidden">Loading...</span>
-              </div>
+              </output>
               <p class="mg-t-10">Loading connected devices...</p>
             </div>
           }

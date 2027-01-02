@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Input, ChangeDetectionStrategy} from '@angular/core';
 
 @Component({
   standalone: true,
@@ -6,13 +6,7 @@ import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
   templateUrl: './loading-spinner.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class LoadingSpinnerComponent implements OnInit {
+export class LoadingSpinnerComponent {
   @Input() loadingTitle: string = "Please wait, loading..."
   @Input() loadingSubTitle: string = ""
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
 }

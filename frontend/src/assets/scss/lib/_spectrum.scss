@@ -63,7 +63,7 @@
 
   &::before {
     content: '\f280';
-    font-family: 'Ionicons';
+    font-family: 'Ionicons', sans-serif;
     font-size: 15px;
     color: $gray-500;
     position: absolute;

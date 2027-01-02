@@ -1,10 +1,9 @@
+import {copyPractitionerContact} from '../practitioner-clipboard';
 import { Component, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router } from '@angular/router';
 import { FastenApiService } from '../../services/fasten-api.service';
 import { Practitioner } from 'src/app/models/fasten/practitioner';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { forkJoin } from 'rxjs';
 export interface Favorite {
   id: string; // From ModelBase
   created_at: string; // ISO date string
@@ -42,7 +41,6 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly fastenApi: FastenApiService,
-    private readonly modalService: NgbModal,
     private readonly router: Router
   ) { }
 
@@ -94,10 +92,6 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
       practitioner.isFavorite = this.favoriteIds.has(practitioner.source_resource_id || '');
     });
     this.sortPractitioners();
-  }
-
-  hasFavorites(): boolean {
-    return this.filteredPractitioners.some(p => p.isFavorite);
   }
 
   // Toggle favorite status
@@ -166,118 +160,6 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     this.applyFilters(); // Re-apply any active filters
   }
 
-  // Get favorite icon class
-  getFavoriteIconClass(practitioner: Practitioner): string {
-    return practitioner.isFavorite ? 'fas fa-star text-warning' : 'far fa-star text-muted';
-  }
-
-  // Get favorite button title
-  getFavoriteTitle(practitioner: Practitioner): string {
-    return practitioner.isFavorite ? 'Remove from favorites' : 'Add to favorites';
-  }
-
-  // Get favorites count for UI
-  getFavoritesCount(): number {
-    return this.practitioners.filter(p => p.isFavorite).length;
-  }
-
-  getFavorites(): any[] {
-    return this.filteredPractitioners.filter(p => p.isFavorite);
-  }
-  
-  getNonFavorites(): any[] {
-    return this.filteredPractitioners.filter(p => !p.isFavorite);
-  }
-
-  // Export only favorites
-  exportFavoritesToCSV(): void {
-    const originalSelection = [...this.selectedPractitioners];
-    this.selectedPractitioners = this.practitioners.filter(p => p.isFavorite);
-    
-    if (this.selectedPractitioners.length === 0) {
-      alert('No favorite practitioners to export.');
-      this.selectedPractitioners = originalSelection;
-      return;
-    }
-    
-    this.exportToCSV();
-    this.selectedPractitioners = originalSelection; // Restore original selection
-  }
-
-  // Quick actions for favorites
-  favoriteAll(): void {
-    const unfavorited = this.filteredPractitioners.filter(p => !p.isFavorite);
-    unfavorited.forEach(practitioner => {
-      const resourceId = practitioner.source_resource_id;
-      if (resourceId) {
-        practitioner.isFavorite = true;
-        this.favoriteIds.add(resourceId);
-      }
-    });
-
-    // Batch update to backend
-    const requests = unfavorited
-      .filter(p => p.source_resource_id)
-      .map(p => this.fastenApi.addFavorite('Practitioner', p.source_resource_id!, p.source_id!));
-    
-    if (requests.length > 0) {
-      forkJoin(requests).subscribe(
-        () => {
-          console.log('All visible practitioners added to favorites');
-          this.sortPractitioners();
-        },
-        error => {
-          console.error('Error batch adding favorites:', error);
-          // Revert changes on error
-          unfavorited.forEach(p => {
-            p.isFavorite = false;
-            if (p.source_resource_id) {
-              this.favoriteIds.delete(p.source_resource_id);
-            }
-          });
-          alert('Failed to add all favorites. Please try again.');
-        }
-      );
-    }
-  }
-
-  // Remove all favorites
-  unfavoriteAll(): void {
-    const favorited = this.practitioners.filter(p => p.isFavorite);
-    favorited.forEach(practitioner => {
-      const resourceId = practitioner.source_resource_id;
-      if (resourceId) {
-        practitioner.isFavorite = false;
-        this.favoriteIds.delete(resourceId);
-      }
-    });
-
-    // Batch update to backend
-    const requests = favorited
-      .filter(p => p.source_resource_id)
-      .map(p => this.fastenApi.removeFavorite('Practitioner', p.source_resource_id!, p.source_id!));
-    
-    if (requests.length > 0) {
-      forkJoin(requests).subscribe(
-        () => {
-          console.log('All favorites removed');
-          this.sortPractitioners();
-        },
-        error => {
-          console.error('Error batch removing favorites:', error);
-          // Revert changes on error
-          favorited.forEach(p => {
-            p.isFavorite = true;
-            if (p.source_resource_id) {
-              this.favoriteIds.add(p.source_resource_id);
-            }
-          });
-          alert('Failed to remove all favorites. Please try again.');
-        }
-      );
-    }
-  }
-
   // Search functionality
   onSearchInput(event: any): void {
     this.searchTerm = event.target.value;
@@ -314,11 +196,10 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     }
     
     this.filteredPractitioners = filtered;
-  }
-
-  // Legacy method for backward compatibility
-  private filterPractitioners(): void {
-    this.applyFilters();
+    if (this.selectedPractitioners.length) {
+      const selected = new Set(this.selectedPractitioners.map(p => this.practitionerKey(p)));
+      this.selectedPractitioners = filtered.filter(p => selected.has(this.practitionerKey(p)));
+    }
   }
 
   // Selection Management
@@ -363,23 +244,6 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     } else {
       alert('Cannot view practitioner: No ID available');
     }
-  }
-
-  // Action Handlers
-  editPractitioner(event: MouseEvent, practitioner: Practitioner): void {
-    event.stopPropagation();
-    event.preventDefault();
-    
-    // For now, just open the view page - you can add edit functionality later
-    this.router.navigate(['/practitioners/view', practitioner.source_resource_id], {queryParams: {source_id: practitioner.source_id}});
-  }
-
-  showMoreActions(event: MouseEvent, practitioner: Practitioner): void {
-    event.stopPropagation();
-    event.preventDefault();
-    
-    // Implement dropdown menu or context menu
-    console.log('More actions for:', practitioner.full_name);
   }
 
   // Utility Methods
@@ -439,7 +303,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
           this.escapeCsvValue(practitioner.email),
           this.escapeCsvValue(practitioner.phoneUse),
           this.escapeCsvValue(practitioner.phone),
-          this.escapeCsvValue((practitioner.address?.line || []).filter(line => line && line.trim()).join(', ')),
+          this.escapeCsvValue((practitioner.address?.line || []).filter(line => line?.trim()).join(', ')),
           this.escapeCsvValue(practitioner.address?.city || ''),
           this.escapeCsvValue(practitioner.address?.country || ''),
           this.escapeCsvValue(practitioner.address?.postalCode || ''),
@@ -475,7 +339,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     
     // If value contains comma, quote, or newline, wrap in quotes and escape internal quotes
     if (stringValue.includes(',') || stringValue.includes('"') || stringValue.includes('\n')) {
-      return '"' + stringValue.replace(/"/g, '""') + '"';
+      return '"' + stringValue.replaceAll('"', '""') + '"';
     }
     
     return stringValue;
@@ -485,7 +349,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
   private generateFileName(): string {
     const now = new Date();
     const dateStr = now.toISOString().split('T')[0]; // YYYY-MM-DD
-    const timeStr = now.toTimeString().split(' ')[0].replace(/:/g, '-'); // HH-MM-SS
+    const timeStr = now.toTimeString().split(' ')[0].replaceAll(':', '-'); // HH-MM-SS
     const count = this.selectedPractitioners.length;
     
     return `practitioners-export-${count}-items-${dateStr}-${timeStr}.csv`;
@@ -510,7 +374,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     // Trigger download
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
     
     // Clean up
     URL.revokeObjectURL(url);
@@ -518,59 +382,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     console.log(`Exported ${this.selectedPractitioners.length} practitioners to ${fileName}`);
   }
 
-  copyToClipboard(text: string, type: 'email' | 'phone', event: Event): void {
-    // Prevent the click from bubbling up to the row click handler
-    event.stopPropagation();
-    event.preventDefault();
-    
-    if (!text) return;
-
-    // Use the modern Clipboard API if available
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => {
-        this.showCopyFeedback(type);
-      }).catch(err => {
-        console.error('Failed to copy to clipboard:', err);
-        // Fallback to the older method
-        this.fallbackCopyToClipboard(text, type);
-      });
-    } else {
-      // Fallback for older browsers or non-secure contexts
-      this.fallbackCopyToClipboard(text, type);
-    }
-  }
-
-  private fallbackCopyToClipboard(text: string, type: 'email' | 'phone'): void {
-    // Create a temporary textarea element
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.left = '-999999px';
-    textArea.style.top = '-999999px';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-
-    try {
-      document.execCommand('copy');
-      this.showCopyFeedback(type);
-    } catch (err) {
-      console.error('Fallback copy failed:', err);
-      alert(`Failed to copy ${type}. Please copy manually: ${text}`);
-    } finally {
-      document.body.removeChild(textArea);
-    }
-  }
-
-  private showCopyFeedback(type: 'email' | 'phone'): void {
-    // Optional: Show a brief success message
-    // You can implement a toast notification here
-    console.log(`${type} copied to clipboard!`);
-    
-    // Optional: You could show a temporary tooltip or change the icon briefly
-    // For now, we'll just log it, but you could add visual feedback here
-  }
-
+  readonly copyToClipboard = copyPractitionerContact;
   selectAll(): void {
     this.selectedPractitioners = [...this.filteredPractitioners];
   }
@@ -653,7 +465,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
     deleteOperations.forEach((deleteOp, index) => {
       deleteOp.subscribe({
         next: (response) => {
-          if (response && response.success) {
+          if (response?.success) {
             deletedKeys.add(this.practitionerKey(selected[index]));
           } else {
             failedCount++;
@@ -764,7 +576,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
         if (currentPractitioner?.full_name) {
           const firstLetter = currentPractitioner.full_name.charAt(0).toUpperCase();
           // Only update if it's a valid letter
-          if (firstLetter.match(/[A-Z]/)) {
+          if (/[A-Z]/.test(firstLetter)) {
             this.currentLetter = firstLetter;
           }
         }
@@ -791,35 +603,23 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
       this.removeClickOutsideListener();
     }
   
-    exportSinglePractitioner(practitioner: Practitioner): void {
-
-      if (event) {
-        event.stopPropagation(); // Prevent row click
-        event.preventDefault();
-      }
-      
-      // Close the dropdown
+    exportSinglePractitioner(event: Event, practitioner: Practitioner): void {
+      event.stopPropagation();
+      event.preventDefault();
       this.hidePractitionerDropdown();
 
-      // Temporarily set selection to just this practitioner
-      const originalSelection = [...this.selectedPractitioners];
-      this.selectedPractitioners = [practitioner];
-      
-      // Export CSV
-      this.exportToCSV();
-      
-      // Restore original selection
-      this.selectedPractitioners = originalSelection;
+      const originalSelection = this.selectedPractitioners;
+      try {
+        this.selectedPractitioners = [practitioner];
+        this.exportToCSV();
+      } finally {
+        this.selectedPractitioners = originalSelection;
+      }
     }
   
-    deleteSinglePractitioner(practitioner: Practitioner): void {
-
-      if (event) {
-        event.stopPropagation(); // Prevent row click
-        event.preventDefault(); // Prevent any default behavior
-      }
-      
-      // Close the dropdown
+    deleteSinglePractitioner(event: Event, practitioner: Practitioner): void {
+      event.stopPropagation();
+      event.preventDefault();
       this.hidePractitionerDropdown();
 
       const confirmMessage = `Are you sure you want to delete ${practitioner.full_name}? This action cannot be undone.`;
@@ -830,7 +630,7 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
   
       this.fastenApi.deleteResourceFhir('Practitioner', practitioner.source_resource_id!, practitioner.source_id).subscribe({
         next: (response) => {
-          if (response && response.success) {
+          if (response?.success) {
             // Remove from local arrays
             this.practitioners = this.practitioners.filter(p => 
               this.practitionerKey(p) !== this.practitionerKey(practitioner)

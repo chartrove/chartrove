@@ -1,12 +1,12 @@
 <div [formGroup]="filterService.filterForm" class="az-content-left az-content-left-components sticky-top" style="position:sticky;">
   <div class="component-item">
-    <span>Connected</span>
-    <nav class="nav flex-column">
+    <span class="section-heading">Connected</span>
+    <nav aria-label="Connected" class="nav flex-column">
       <a ngbTooltip="not yet implemented" routerLinkActive="active" class="nav-link">Active Sources</a>
       <a ngbTooltip="not yet implemented" routerLinkActive="active" class="nav-link">Manual</a>
     </nav>
-    <span>Categories</span>
-    <nav formGroupName="categories" class="nav flex-column">
+    <span class="section-heading">Categories</span>
+    <nav aria-label="Categories" formGroupName="categories" class="nav flex-column">
 
       @for (category of filterService.filterForm.get('categories').value | keyvalue ; track category) {
         <div class="switch-container">
@@ -21,8 +21,8 @@
       }
     </nav>
 
-    <span>Platform</span>
-    <nav formGroupName="platformTypes" class="nav flex-column">
+    <span class="section-heading">Platform</span>
+    <nav aria-label="Platform" formGroupName="platformTypes" class="nav flex-column">
       @for (platformType of filterService.filterForm.get('platformTypes').value | keyvalue ; track platformType) {
         <div class="switch-container">
           <label class="switch text-nowrap">
@@ -36,8 +36,8 @@
       }
     </nav>
 
-    <span>Industry</span>
-    <nav class="nav flex-column">
+    <span class="section-heading">Industry</span>
+    <nav aria-label="Industry" class="nav flex-column">
       <a ngbTooltip="not yet implemented" routerLinkActive="active" class="nav-link">Medical</a>
       <a ngbTooltip="not yet implemented" routerLinkActive="active" class="nav-link">Dental</a>
       <a ngbTooltip="not yet implemented" routerLinkActive="active" class="nav-link">Vision</a>
