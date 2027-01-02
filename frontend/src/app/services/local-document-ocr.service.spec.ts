@@ -38,6 +38,11 @@ describe('LocalDocumentOCRService real browser engines',()=>{
   beforeEach(()=>service=new LocalDocumentOCRService());
   it('keeps asset URLs on the application origin and honors a reverse-proxy base',()=>{
     expect(localOCRAsset('lang/eng.traineddata.gz','https://chartrove.example/web/')).toBe('https://chartrove.example/web/assets/ocr/lang/eng.traineddata.gz');
+    expect(localOCRAsset('pdfjs/pdf.worker.min.mjs', 'wails://wails.localhost/index.html'))
+      .toBe('wails://wails.localhost/assets/ocr/pdfjs/pdf.worker.min.mjs');
+    for (const base of ['wails://other.localhost/', 'wails://wails.localhost:3000/', 'wails://user@wails.localhost/', 'custom://wails.localhost/']) {
+      expect(() => localOCRAsset('pdfjs/fonts/', base)).toThrow();
+    }
     expect(()=>localOCRAsset('core/','file:///private/chartrove/')).toThrow();
   });
   it('bounds file size and image dimensions before decoding',async()=>{
