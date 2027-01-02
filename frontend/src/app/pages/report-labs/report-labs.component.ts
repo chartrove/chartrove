@@ -1,10 +1,9 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {evaluateFhirPath} from '../../../lib/fhirpath';
 import {forkJoin, Observable} from 'rxjs';
-import {flatMap, map, mergeMap} from 'rxjs/operators';
+import { map, mergeMap } from 'rxjs/operators';
 import {ResponseWrapper} from '../../models/response-wrapper';
 import {ActivatedRoute, Params} from '@angular/router';
 import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-model';

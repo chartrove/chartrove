@@ -1,4 +1,4 @@
-import { Component, EmbeddedViewRef, OnInit, ViewChild, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {Source} from '../../models/fasten/source';
@@ -7,7 +7,6 @@ import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {forkJoin} from 'rxjs';
 import {FastenApiService} from '../../services/fasten-api.service';
 import {LighthouseService} from '../../services/lighthouse.service';
-import { GridStack, GridStackOptions, GridStackWidget } from 'gridstack';
 import {GridstackComponent, NgGridStackOptions} from '../../components/gridstack/gridstack.component';
 import {DashboardConfig} from '../../models/widget/dashboard-config';
 import {NgbModal, NgbModule} from '@ng-bootstrap/ng-bootstrap';

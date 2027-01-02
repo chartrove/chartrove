@@ -1,6 +1,5 @@
 import {ChangeDetectorRef, Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {DocumentReferenceModel} from '../../../../../lib/models/resources/document-reference-model';
-import {TableRowItem, TableRowItemDataType} from '../../common/table/table-row-item';
+import { TableRowItem } from '../../common/table/table-row-item';
 import {Router, RouterModule} from '@angular/router';
 import {FhirCardComponentInterface} from '../../fhir-card/fhir-card-component-interface';
 import {MediaModel} from '../../../../../lib/models/resources/media-model';

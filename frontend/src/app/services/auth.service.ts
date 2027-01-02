@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@angular/core';
 import * as Oauth from 'oauth4webapi';
 import * as jose from 'jose';
 import { BehaviorSubject, Observable, throwError, firstValueFrom } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { GetEndpointAbsolutePath } from '../../lib/utils/endpoint_absolute_path';
 import { uuidV4 } from '../../lib/utils/uuid';

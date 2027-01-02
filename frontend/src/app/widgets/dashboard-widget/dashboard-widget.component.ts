@@ -1,5 +1,5 @@
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ChartConfiguration, ChartDataset, ChartOptions, ChartType} from 'chart.js';
+import { ChartConfiguration, ChartOptions, ChartType } from 'chart.js';
 import {DashboardWidgetConfig} from '../../models/widget/dashboard-widget-config';
 import { ChartroveChartsModule } from '../../components/chartrove-charts.module';
 

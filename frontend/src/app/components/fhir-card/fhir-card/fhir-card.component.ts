@@ -10,7 +10,6 @@ import {
   Type,
   ViewChild
 } from '@angular/core';
-import {BinaryModel} from '../../../../lib/models/resources/binary-model';
 import {FhirCardOutletDirective} from './fhir-card-outlet.directive';
 
 import {ResourceType} from '../../../../lib/models/constants';

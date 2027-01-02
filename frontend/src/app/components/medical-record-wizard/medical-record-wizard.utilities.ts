@@ -1,26 +1,9 @@
-import {
-  MedicalRecordWizardFormCreate,
-  ResourceCreateCondition, ResourceCreateAttachment, ResourceCreateMedication,
-  ResourceCreateOrganization, ResourceCreatePractitioner,
-  ResourceCreateProcedure
-} from '../../models/fasten/resource_create';
-import {
-  Condition,
-  Medication,
-  Procedure,
-  Location as FhirLocation,
-  BundleEntry,
-  Resource,
-  Bundle,
-  Organization,
-  Practitioner, MedicationRequest, Patient, Encounter, DocumentReference, Media, DiagnosticReport, Reference, Binary, HumanName, Observation
-} from 'fhir/r4';
+import { MedicalRecordWizardFormCreate, ResourceCreateAttachment, ResourceCreateMedication, ResourceCreateProcedure } from '../../models/fasten/resource_create';
+import { Condition, Medication, Procedure, Location as FhirLocation, Bundle, Organization, Practitioner, MedicationRequest, Patient, Encounter, DocumentReference, Media, DiagnosticReport, Reference, Binary, HumanName, Observation } from 'fhir/r4';
 import { uuidV4 } from '../../../lib/utils/uuid';
 import { OrganizationModel } from '../../../lib/models/resources/organization-model';
 import { PractitionerModel } from '../../../lib/models/resources/practitioner-model';
 import { EncounterModel } from '../../../lib/models/resources/encounter-model';
-import { ReferenceModel } from '../../../lib/models/datatypes/reference-model';
-import { FastenDisplayModel } from '../../../lib/models/fasten/fasten-display-model';
 import { generateReferenceUriFromResourceOrReference } from '../../../lib/utils/bundle_references';
 import { HumanNameModel } from '../../../lib/models/datatypes/human-name-model';
 import { MedicationModel, ProcedureModel } from 'src/lib/public-api';

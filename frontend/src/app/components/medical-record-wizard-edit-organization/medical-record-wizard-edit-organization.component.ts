@@ -5,7 +5,6 @@ import { NlmTypeaheadComponent } from '../nlm-typeahead/nlm-typeahead.component'
 import { HighlightModule } from 'ngx-highlightjs';
 import { NgbActiveModal, NgbDatepickerModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { FhirDatatableModule } from '../fhir-datatable/fhir-datatable.module';
-import { FastenApiService } from '../../services/fasten-api.service';
 import { OrganizationModel } from 'src/lib/public-api';
 import { AddressModel } from 'src/lib/models/datatypes/address-model';
 

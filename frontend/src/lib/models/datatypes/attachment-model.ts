@@ -1,4 +1,3 @@
-import fhirpath from 'fhirpath';
 
 export class AttachmentModel {
   contentType: string

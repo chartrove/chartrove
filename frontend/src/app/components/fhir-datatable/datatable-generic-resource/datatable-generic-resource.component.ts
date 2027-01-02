@@ -1,7 +1,7 @@
 import {ChangeDetectorRef, Component, EventEmitter, Input, OnInit, OnDestroy, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {DatatableComponent, ColumnMode, SelectionType} from '@swimlane/ngx-datatable';
 import {ResourceFhir} from '../../../models/fasten/resource_fhir';
-import {FORMATTERS, getPath, obsValue, attributeXTime} from './utils';
+import { FORMATTERS } from './utils';
 import {FastenApiService} from '../../../services/fasten-api.service';
 import {FastenDisplayModel} from '../../../../lib/models/fasten/fasten-display-model';
 import {Subscription} from 'rxjs';

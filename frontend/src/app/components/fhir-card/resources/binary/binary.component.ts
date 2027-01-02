@@ -6,8 +6,6 @@ import {AttachmentModel} from '../../../../../lib/models/datatypes/attachment-mo
 import {FastenApiService} from '../../../../services/fasten-api.service';
 import {NgbCollapseModule} from "@ng-bootstrap/ng-bootstrap";
 import {CommonModule} from "@angular/common";
-import {BadgeComponent} from "../../common/badge/badge.component";
-import {TableComponent} from "../../common/table/table.component";
 import {PdfComponent} from "../../datatypes/pdf/pdf.component";
 import {ImgComponent} from "../../datatypes/img/img.component";
 import {HtmlComponent} from "../../datatypes/html/html.component";
@@ -15,7 +13,6 @@ import {MarkdownComponent} from "../../datatypes/markdown/markdown.component";
 import {BinaryTextComponent} from "../../datatypes/binary-text/binary-text.component";
 import {DicomComponent} from "../../datatypes/dicom/dicom.component";
 import {HighlightModule} from "ngx-highlightjs";
-import { HttpClient } from "@angular/common/http";
 import {AuthService} from "../../../../services/auth.service";
 import {RtfComponent} from '../../datatypes/rtf/rtf.component';
 

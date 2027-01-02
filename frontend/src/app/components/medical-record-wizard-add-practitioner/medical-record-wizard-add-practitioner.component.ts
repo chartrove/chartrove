@@ -1,5 +1,5 @@
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {NgbActiveModal, NgbDatepickerModule, NgbNavModule, NgbTooltipModule, NgbTypeaheadModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import {CommonModule} from '@angular/common';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NlmTypeaheadComponent} from '../nlm-typeahead/nlm-typeahead.component';
@@ -10,9 +10,7 @@ import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {FastenApiService} from '../../services/fasten-api.service';
 import {ResponseWrapper} from '../../models/response-wrapper';
 import {fhirModelFactory} from '../../../lib/models/factory';
-import {OrganizationModel} from '../../../lib/models/resources/organization-model';
 import {AddressModel} from '../../../lib/models/datatypes/address-model';
-import {CodableConceptModel} from '../../../lib/models/datatypes/codable-concept-model';
 import {uuidV4} from '../../../lib/utils/uuid';
 import {PractitionerModel} from '../../../lib/models/resources/practitioner-model';
 import {parseFullName}  from 'parse-full-name'

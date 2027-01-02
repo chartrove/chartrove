@@ -1,7 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ChartroveChartsModule } from '../../components/chartrove-charts.module';
 import {CommonModule} from '@angular/common';
-import {MomentModule} from 'ngx-moment';
 import {LoadingWidgetComponent} from '../loading-widget/loading-widget.component';
 import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
 import {DashboardWidgetComponent} from '../dashboard-widget/dashboard-widget.component';

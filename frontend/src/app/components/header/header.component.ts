@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ActivatedRoute, NavigationStart, Router} from '@angular/router';
+import { NavigationStart, Router } from '@angular/router';
 import {AuthService} from '../../services/auth.service';
 import {UserRegisteredClaims} from '../../models/fasten/user-registered-claims';
 import {FastenApiService} from '../../services/fasten-api.service';

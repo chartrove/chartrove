@@ -1,7 +1,5 @@
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 
-import {CodingComponent} from '../coding/coding.component';
-import {CodingModel} from '../../../../../lib/models/datatypes/coding-model';
 import {CodableConceptModel} from '../../../../../lib/models/datatypes/codable-concept-model';
 
 @Component({

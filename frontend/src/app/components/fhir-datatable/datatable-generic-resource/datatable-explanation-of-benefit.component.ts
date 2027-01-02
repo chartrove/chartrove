@@ -1,5 +1,5 @@
-import {Component, OnChanges, OnInit} from '@angular/core';
-import {GenericColumnDefn, DatatableGenericResourceComponent, ResourceListComponentInterface} from './datatable-generic-resource.component';
+import { Component } from '@angular/core';
+import { GenericColumnDefn, DatatableGenericResourceComponent } from './datatable-generic-resource.component';
 
 @Component({
   selector: 'fhir-datatable-explanation-of-benefit',

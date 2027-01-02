@@ -8,14 +8,13 @@ import { IResourceRaw, ResourceFhir } from 'src/app/models/fasten/resource_fhir'
 import { GlossaryLookupComponent } from '../glossary-lookup/glossary-lookup.component';
 import { ChartroveChartsModule } from '../chartrove-charts.module';
 import { HTTP_CLIENT_TOKEN } from 'src/app/dependency-injection';
-import { HttpClient, HttpClientModule, HttpHandler } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Observable, of } from 'rxjs';
 
 import R4Example1Json from "../../../lib/fixtures/r4/resources/observation/example1.json";
 import { Html as GlossaryLookupHtml } from '../glossary-lookup/glossary-lookup.stories';
 import { ObservationVisualizationComponent } from '../fhir-card/common/observation-visualization/observation-visualization.component';
-import { fhirVersions } from 'src/lib/models/constants';
 import { observationR4Factory } from 'src/lib/fixtures/factories/r4/resources/observation-r4-factory';
 
 

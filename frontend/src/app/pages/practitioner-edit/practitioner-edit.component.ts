@@ -9,9 +9,6 @@ import { HighlightModule } from 'ngx-highlightjs';
 import { FastenApiService } from '../../services/fasten-api.service';
 import { Practitioner } from 'src/app/models/fasten/practitioner';
 import { NlmTypeaheadComponent } from '../../components/nlm-typeahead/nlm-typeahead.component';
-import { AddressModel } from '../../../lib/models/datatypes/address-model';
-import { PractitionerModel } from '../../../lib/models/resources/practitioner-model';
-import { parseFullName } from 'parse-full-name';
 
 @Component({
     selector: 'app-practitioner-edit-page',

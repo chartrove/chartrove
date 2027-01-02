@@ -16,7 +16,7 @@ import {DatatableDiagnosticReportComponent} from '../datatable-generic-resource/
 import {DatatableDocumentReferenceComponent} from '../datatable-generic-resource/datatable-document-reference.component';
 import {DatatableEncounterComponent} from '../datatable-generic-resource/datatable-encounter.component';
 import {DatatableFallbackComponent} from '../datatable-generic-resource/datatable-fallback.component';
-import {DatatableGenericResourceComponent, ResourceListComponentInterface} from '../datatable-generic-resource/datatable-generic-resource.component';
+import { ResourceListComponentInterface } from '../datatable-generic-resource/datatable-generic-resource.component';
 import {DatatableGoalComponent} from '../datatable-generic-resource/datatable-goal.component';
 import {DatatableImmunizationComponent} from '../datatable-generic-resource/datatable-immunization.component';
 import {DatatableLocationComponent} from '../datatable-generic-resource/datatable-location.component';

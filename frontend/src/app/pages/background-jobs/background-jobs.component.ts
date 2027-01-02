@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit, ChangeDetectionStrategy} from '@angular/co
 import {FastenApiService} from '../../services/fasten-api.service';
 import {BackgroundJob} from '../../models/fasten/background-job';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import {interval, Observable, Subscription, timer} from 'rxjs';
+import { Subscription, timer } from 'rxjs';
 import {mergeMap} from 'rxjs/operators';
 @Component({
     selector: 'app-background-jobs',

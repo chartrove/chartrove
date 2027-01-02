@@ -1,4 +1,4 @@
-import {Directive, HostBinding, HostListener, Input} from '@angular/core';
+import { Directive, HostListener } from '@angular/core';
 import {environment} from '../../environments/environment';
 import {OpenExternalLink} from '../../lib/utils/external_link';
 

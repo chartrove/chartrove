@@ -1,4 +1,3 @@
-import {IResourceRaw} from './resource_fhir';
 import {CodingModel} from '../../../lib/models/datatypes/coding-model';
 import {NlmSearchResults} from '../../services/nlm-clinical-table-search.service';
 import {WizardFhirResourceWrapper} from '../../components/medical-record-wizard/medical-record-wizard.utilities';

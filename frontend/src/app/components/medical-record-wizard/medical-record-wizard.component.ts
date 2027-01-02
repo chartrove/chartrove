@@ -15,7 +15,7 @@ import {NlmSearchResults} from '../../services/nlm-clinical-table-search.service
 import {NlmTypeaheadComponent} from '../nlm-typeahead/nlm-typeahead.component';
 import {CommonModule} from '@angular/common';
 import {NgSelectModule} from '@ng-select/ng-select';
-import {ResourceCreateAttachment, ResourceCreateOrganization, ResourceCreatePractitioner} from '../../models/fasten/resource_create';
+import { ResourceCreateAttachment } from '../../models/fasten/resource_create';
 import {uuidV4} from '../../../lib/utils/uuid';
 import {
   MedicalRecordWizardAddPractitionerComponent
@@ -28,16 +28,14 @@ import {
 } from '../medical-record-wizard-add-attachment/medical-record-wizard-add-attachment.component';
 import {EncounterToR4Encounter, GenerateR4ResourceLookup, OrganizationToR4Organization, PractitionerToR4Practitioner, UpdateMedicationRequestToR4MedicationRequest, UpdateMedicationToR4Medication, UpdateProcedureToR4Procedure, WizardFhirResourceWrapper} from './medical-record-wizard.utilities';
 import {EncounterModel} from '../../../lib/models/resources/encounter-model';
-import {SharedModule} from '../shared.module';
 import {FhirCardModule} from '../fhir-card/fhir-card.module';
 import {OrganizationModel} from '../../../lib/models/resources/organization-model';
 import {PractitionerModel} from '../../../lib/models/resources/practitioner-model';
-import { UpdateResourcePayload } from '../..//models/fasten/resource_update';
 import {PipesModule} from '../../pipes/pipes.module';
 import {
   MedicalRecordWizardAddEncounterComponent
 } from '../medical-record-wizard-add-encounter/medical-record-wizard-add-encounter.component';
-import {generateReferenceUriFromResourceOrReference, internalResourceReferenceUri} from '../../../lib/utils/bundle_references';
+import { generateReferenceUriFromResourceOrReference } from '../../../lib/utils/bundle_references';
 
 import {
   Bundle,

@@ -1,12 +1,9 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {Source} from '../../models/fasten/source';
 import {forkJoin, of} from 'rxjs';
 import {LighthouseService} from '../../services/lighthouse.service';
 import {Router} from '@angular/router';
-import {LighthouseBrandListDisplayItem} from '../../models/lighthouse/lighthouse-source-search';
-import {LighthouseSourceMetadata} from '../../models/lighthouse/lighthouse-source-metadata';
 import {SourceListItem} from '../medical-sources/medical-sources.component';
 
 

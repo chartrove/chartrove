@@ -9,7 +9,6 @@ import R4ExampleXmlJson from "../../../../../lib/fixtures/r4/resources/binary/ex
 import {BinaryComponent} from "./binary.component";
 import {BinaryModel} from "../../../../../lib/models/resources/binary-model";
 import {moduleMetadata} from "@storybook/angular";
-import {BrowserModule} from "@angular/platform-browser";
 import {HttpClient, HttpClientModule} from "@angular/common/http";
 import {CommonModule} from "@angular/common";
 import {HTTP_CLIENT_TOKEN} from '../../../../dependency-injection';

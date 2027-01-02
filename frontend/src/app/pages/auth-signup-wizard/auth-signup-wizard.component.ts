@@ -1,5 +1,4 @@
-import {Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {User} from '../../models/fasten/user';
 import {AuthService,RegistrationPolicy} from '../../services/auth.service';
 import {Router} from '@angular/router';
