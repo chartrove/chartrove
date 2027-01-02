@@ -293,7 +293,7 @@
                           [class.show]="showPractitionerDropdown === practitionerKey(practitioner)">
                           <li>
                             <button class="dropdown-item"
-                              (click)="exportSinglePractitioner(practitioner); hidePractitionerDropdown()">
+                              (click)="exportSinglePractitioner($event, practitioner)">
                               <i class="fas fa-download me-2"></i>
                               Export CSV
                             </button>
@@ -303,7 +303,7 @@
                           </li>
                           <li>
                             <button class="dropdown-item text-danger"
-                              (click)="deleteSinglePractitioner(practitioner); hidePractitionerDropdown()">
+                              (click)="deleteSinglePractitioner($event, practitioner)">
                               <i class="fas fa-trash me-2"></i>
                               Delete
                             </button>
