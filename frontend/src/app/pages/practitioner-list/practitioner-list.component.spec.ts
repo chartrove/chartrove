@@ -89,7 +89,7 @@ describe('PractitionerListComponent', () => {
     http.expectOne(req => req.urlWithParams.endsWith('/api/secure/resource/fhir?sourceResourceType=Practitioner'))
       .flush({success: true, data: rows});
     http.expectOne(req => req.urlWithParams.endsWith('/api/secure/user/favorites?resource_type=Practitioner'))
-      .flush({success: true, data: [{resource_id: 'Ben'}]});
+      .flush({success: true, data: [{resource_id: 'Ben', source_id: rows[1].source_id, resource_type: 'Practitioner'}]});
     const [ben, ada] = component.practitioners;
     expect(ben.source_resource_id).toBe('Ben');
     component.toggleSelection(ben);
@@ -117,5 +117,36 @@ describe('PractitionerListComponent', () => {
     expect(component.selectedPractitioners).toEqual([ben, ada]);
     component.toggleSelectAll();
     expect(component.selectedPractitioners).toEqual([]);
+  });
+  it('keeps favorites scoped by source on reload and rollback', () => {
+    const http = TestBed.inject(HttpTestingController);
+    const rows = ['a', 'b'].map(source => ({
+      source_id: source, source_resource_type: 'Practitioner', source_resource_id: 'same',
+      resource_raw: {resourceType: 'Practitioner', id: 'same', name: [{text: source}]}
+    }));
+    const favorite = {source_id: 'b', resource_id: 'same', resource_type: 'Practitioner'};
+    http.expectOne(req => req.urlWithParams.endsWith('/api/secure/user/favorites?resource_type=Practitioner'))
+      .flush({success: true, data: [favorite]});
+    http.expectOne(req => req.urlWithParams.endsWith('/api/secure/resource/fhir?sourceResourceType=Practitioner'))
+      .flush({success: true, data: rows});
+    const [b, a] = component.practitioners;
+    expect(b.source_id).toBe('b');
+    expect(a.isFavorite).toBeFalse();
+    expect(b.isFavorite).toBeTrue();
+    spyOn(window, 'alert');
+    component.toggleFavorite(b, new Event('click'));
+    const remove = http.expectOne(req => req.method === 'DELETE');
+    expect(remove.request.body).toEqual(favorite);
+    remove.flush({}, {status: 503, statusText: 'Unavailable'});
+    component.updatePractitionersFavoriteStatus();
+    expect(b.isFavorite).toBeTrue();
+    expect(a.isFavorite).toBeFalse();
+    component.toggleFavorite(a, new Event('click'));
+    const add = http.expectOne(req => req.method === 'POST');
+    expect(add.request.body).toEqual({...favorite, source_id: 'a'});
+    add.flush({success: true});
+    component.updatePractitionersFavoriteStatus();
+    expect(a.isFavorite).toBeTrue();
+    expect(b.isFavorite).toBeTrue();
   });
 });

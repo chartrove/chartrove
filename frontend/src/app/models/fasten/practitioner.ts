@@ -37,3 +37,9 @@ export interface Practitioner {
   resource_raw?: any;
 
 }
+
+export interface Favorite {
+  source_id: string;
+  resource_type: string;
+  resource_id: string;
+}
