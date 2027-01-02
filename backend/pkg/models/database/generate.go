@@ -549,22 +549,10 @@ func mapFieldType(fieldType string) string {
 	switch fieldType {
 	case "number":
 		return "float64"
-	case "token":
-		return "gorm.io/datatypes#JSON"
-	case "reference":
+	case "token", "reference", "string", "special", "quantity":
 		return "gorm.io/datatypes#JSON"
 	case "date":
 		return "*time#Time"
-	case "string":
-		return "gorm.io/datatypes#JSON"
-	case "uri":
-		return "string"
-	case "special":
-		return "gorm.io/datatypes#JSON"
-	case "quantity":
-		return "gorm.io/datatypes#JSON"
-	case "keyword":
-		return "string"
 	default:
 		return "string"
 	}
@@ -572,28 +560,14 @@ func mapFieldType(fieldType string) string {
 
 // https://www.sqlite.org/datatype3.html
 func mapGormType(fieldType string) string {
-	// gorm:"type:text;serializer:json"
-
 	switch fieldType {
 	case "number":
 		return "type:real"
-	case "token":
-		return "type:text;serializer:json"
-	case "reference":
+	case "token", "reference", "string", "special", "quantity":
 		return "type:text;serializer:json"
 	case "date":
 		// Let the driver map time.Time to datetime (SQLite) or timestamptz (PostgreSQL).
 		return ""
-	case "string":
-		return "type:text;serializer:json"
-	case "uri":
-		return "type:text"
-	case "special":
-		return "type:text;serializer:json"
-	case "quantity":
-		return "type:text;serializer:json"
-	case "keyword":
-		return "type:text"
 	default:
 		return "type:text"
 	}
