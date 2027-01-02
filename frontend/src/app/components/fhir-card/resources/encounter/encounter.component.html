@@ -6,11 +6,6 @@
         <p class="card-text tx-gray-400"><strong>Start date</strong> {{$safeNavigationMigration(displayModel?.period_start) | date}}</p>
       }
     </div>
-    <!--    <div class="btn-group">-->
-    <!--      <button class="btn active">Day</button>-->
-    <!--      <button class="btn">Week</button>-->
-    <!--      <button class="btn">Month</button>-->
-  <!--    </div>-->
 </div>
 <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="card-body">
   <fhir-ui-table [displayModel]="displayModel" [tableData]="tableData"></fhir-ui-table>

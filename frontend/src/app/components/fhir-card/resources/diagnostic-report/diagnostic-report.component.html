@@ -7,11 +7,6 @@
       }
     </div>
     <fhir-ui-badge class="float-end" [status]="$safeNavigationMigration(displayModel?.status)">{{displayModel?.status}}</fhir-ui-badge>
-    <!--    <div class="btn-group">-->
-    <!--      <button class="btn active">Day</button>-->
-    <!--      <button class="btn">Week</button>-->
-    <!--      <button class="btn">Month</button>-->
-  <!--    </div>-->
 </div>
 <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="card-body">
   @if (!(resourceCode && resourceCodeSystem)) {
