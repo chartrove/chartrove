@@ -50,25 +50,25 @@ func CreateRelatedResources(c *gin.Context) {
 		databaseRepo,
 		fastenSourceCredential,
 		func(
-			_backgroundJobContext context.Context,
-			_logger *logrus.Entry,
-			_databaseRepo database.DatabaseRepository,
-			_sourceCred *models.SourceCredential,
+			syncContext context.Context,
+			syncLogger *logrus.Entry,
+			syncRepo database.DatabaseRepository,
+			syncSource *models.SourceCredential,
 		) (sourceModels.SourceClient, sourceModels.UpsertSummary, error) {
 
 			//step 3: create a "fasten" client, which we can use to parse resources to add to the database
-			fastenSourceClient, err := models.NewProviderSourceClient(sourcePkg.GetFastenLighthouseEnv(), _backgroundJobContext, _logger, _sourceCred)
+			fastenSourceClient, err := models.NewProviderSourceClient(sourcePkg.GetFastenLighthouseEnv(), syncContext, syncLogger, syncSource)
 			if err != nil {
 				resultErr := fmt.Errorf("could not create Fasten source client")
-				_logger.Errorln(resultErr)
+				syncLogger.Errorln(resultErr)
 				return fastenSourceClient, sourceModels.UpsertSummary{}, resultErr
 			}
 
 			//step 4: parse the resources from the bundle
-			summary, err := fastenSourceClient.SyncAllBundle(_databaseRepo, bundleFile, sourcePkg.FhirVersion401)
+			summary, err := fastenSourceClient.SyncAllBundle(syncRepo, bundleFile, sourcePkg.FhirVersion401)
 			if err != nil {
 				resultErr := fmt.Errorf("an error occurred while processing bundle: %v", err)
-				_logger.Errorln(resultErr)
+				syncLogger.Errorln(resultErr)
 				return fastenSourceClient, summary, resultErr
 			}
 			return fastenSourceClient, summary, nil

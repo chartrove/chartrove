@@ -12,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
+	"math"
 	"net/http"
 	"strconv"
 	"time"
@@ -30,187 +31,147 @@ func BackgroundJobSyncResources(
 		databaseRepo,
 		sourceCred,
 		func(
-			_backgroundJobContext context.Context,
-			_logger *logrus.Entry,
-			_databaseRepo database.DatabaseRepository,
-			_sourceCred *models.SourceCredential,
+			syncContext context.Context,
+			syncLogger *logrus.Entry,
+			syncRepo database.DatabaseRepository,
+			syncSource *models.SourceCredential,
 		) (sourceModels.SourceClient, sourceModels.UpsertSummary, error) {
 			// after creating the client, we should do a bulk import
-			sourceClient, err := models.NewProviderSourceClient(_sourceCred.LighthouseEnvType, _backgroundJobContext, _logger, _sourceCred)
+			sourceClient, err := models.NewProviderSourceClient(syncSource.LighthouseEnvType, syncContext, syncLogger, syncSource)
 			if err != nil {
 				resultErr := fmt.Errorf("an error occurred while initializing hub client using source credential: %w", err)
-				_logger.Errorln(resultErr)
+				syncLogger.Errorln(resultErr)
 				return nil, sourceModels.UpsertSummary{}, resultErr
 			}
 
-			summary, err := sourceClient.SyncAll(_databaseRepo)
+			summary, err := sourceClient.SyncAll(syncRepo)
 			if err != nil {
 				resultErr := fmt.Errorf("an error occurred while bulk importing resources from source: %w", err)
-				_logger.Errorln(resultErr)
+				syncLogger.Errorln(resultErr)
 				return sourceClient, summary, resultErr
 			}
 			return sourceClient, summary, nil
 		})
 }
 
-// BackgroundJobSyncResourcesWrapper is a background job that syncs all FHIR resource for a given source
-// It is a blocking function that will return only when the sync is complete or has failed
-// It will create a background job and associate it with the source
-// It will also update the access token and refresh token if they have been updated
-// It will return the sync summary and error if any
-//
-// It's a wrapper function that takes a callback function as an argument.
-// The callback function is the actual sync operation that will be run in the background (regular source or manual source)
-//
-// TODO: run in background thread, or use https://gobyexample.com/tickers
-// TODO: use goroutine to truely run in the background (how will that work with DatabaseRepository, is that thread safe?) Mutex needed?
+// BackgroundJobSyncResourcesWrapper runs synchronously so callers receive the import result after finalization.
 func BackgroundJobSyncResourcesWrapper(
 	parentContext context.Context,
 	logger *logrus.Entry,
 	databaseRepo database.DatabaseRepository,
 	sourceCred *models.SourceCredential,
 	callbackFn func(
-		_backgroundJobContext context.Context,
-		_logger *logrus.Entry,
-		_databaseRepo database.DatabaseRepository,
-		_sourceCred *models.SourceCredential,
+		syncContext context.Context,
+		syncLogger *logrus.Entry,
+		syncRepo database.DatabaseRepository,
+		syncSource *models.SourceCredential,
 	) (sourceModels.SourceClient, sourceModels.UpsertSummary, error),
 ) (sourceModels.UpsertSummary, error) {
-	var resultErr error
-	var backgroundJob *models.BackgroundJob
-
-	//Begin Sync JobStatus update process
-	//1. Check if the source is already syncing
+	if sourceCred == nil {
+		return sourceModels.UpsertSummary{}, fmt.Errorf("sync requires a source")
+	}
 	if sourceCred.LatestBackgroundJob != nil && sourceCred.LatestBackgroundJob.JobStatus == pkg.BackgroundJobStatusLocked {
-		logger.Errorln("Sync operation already in progress, cannot continue.")
 		return sourceModels.UpsertSummary{}, fmt.Errorf("sync operation already in progress, cannot continue")
 	}
-
-	//since there's no sync in progress, lets create a new background job
-	//2. Create a new background job
-	backgroundJob = models.NewSyncBackgroundJob(*sourceCred)
-	err := databaseRepo.CreateBackgroundJob(parentContext, backgroundJob)
-	if err != nil {
-		resultErr = fmt.Errorf("an error occurred while creating background job: %w", err)
-		logger.Errorln(resultErr)
-		return sourceModels.UpsertSummary{}, resultErr
+	job := models.NewSyncBackgroundJob(*sourceCred)
+	if err := databaseRepo.CreateBackgroundJob(parentContext, job); err != nil {
+		return sourceModels.UpsertSummary{}, fmt.Errorf("an error occurred while creating background job: %w", err)
 	}
-	backgroundJobContext := CreateBackgroundJobContext(parentContext, backgroundJob.ID.String())
-
-	//3. Update the source with the background job id
-	sourceCred.LatestBackgroundJobID = &backgroundJob.ID
-	err = databaseRepo.UpdateSource(backgroundJobContext, sourceCred)
-	if err != nil {
-		logger.Warn("An error occurred while registering background job id with source, ignoring", err)
-		//we can safely ignore this error, because we'll be updating the status of the background job again later
+	ctx := CreateBackgroundJobContext(parentContext, job.ID.String())
+	sourceCred.LatestBackgroundJobID = &job.ID
+	if err := databaseRepo.UpdateSource(ctx, sourceCred); err != nil {
+		logger.Warn("Could not register sync job on source", err)
 	}
 
-	// BEGIN FINALIZER
+	// A callback that exits without returning must never be recorded as successful.
+	resultErr := fmt.Errorf("sync interrupted")
 	defer func() {
-		//finalizer function - update the sync status to completed (or failed depending on the error status)
-		if sourceCred == nil {
-			logger.Errorln("sync status finalizer unable to complete, SourceCredential is null, ignoring", err)
-			return
-		} else {
-			//since we're finished with the sync (no matter the final status), we can clear the active background job id
-			sourceCred.LatestBackgroundJobID = nil
-
-			//this will also update the AccessToken & RefreshToken if they have been updated
-			err := databaseRepo.UpdateSource(backgroundJobContext, sourceCred)
-			if err != nil {
-				logger.Errorln("sync status finalizer failed updating source, ignoring", err)
-			}
-		}
-
-		//update the backgroundJob status to completed or failed
-		if backgroundJob == nil {
-			logger.Errorln("sync status finalizer unable to complete, BackgroundJob is null, ignoring", err)
-			return
-		} else {
-
-			//first, try to update the background job with the latest data
-			updatedBackgroundJob, err := databaseRepo.GetBackgroundJob(backgroundJobContext, backgroundJob.ID.String())
-			if err == nil {
-				//replace the current background job, with the updated one.
-				backgroundJob = updatedBackgroundJob
-			}
-
-			if resultErr == nil {
-				backgroundJob.JobStatus = pkg.BackgroundJobStatusDone
-			} else {
-				//if there's an error that we need to store, lets unmarshal the data from the backgroundjob
-				var backgroundJobSyncData models.BackgroundJobSyncData
-				if backgroundJob.Data != nil {
-					err = json.Unmarshal(backgroundJob.Data, &backgroundJobSyncData)
-				}
-
-				//ensure there's a map to store the error data
-				if backgroundJobSyncData.ErrorData == nil {
-					backgroundJobSyncData.ErrorData = map[string]interface{}{}
-				}
-				backgroundJobSyncData.ErrorData["final"] = resultErr.Error()
-
-				//marshal the new background job data
-				backgroundJob.Data, err = json.Marshal(backgroundJobSyncData)
-				backgroundJob.JobStatus = pkg.BackgroundJobStatusFailed
-			}
-			now := time.Now()
-			backgroundJob.DoneTime = &now
-			backgroundJob.LockedTime = nil
-
-			err = databaseRepo.UpdateBackgroundJob(backgroundJobContext, backgroundJob)
-			if err != nil {
-				logger.Errorln("sync status finalizer failed updating background job, ignoring", err)
-			}
-		}
-
+		finalizeSync(ctx, logger, databaseRepo, sourceCred, job, resultErr)
 	}()
-	// END FINALIZER
+	client, summary, err := callbackFn(ctx, logger, databaseRepo, sourceCred)
+	if err != nil {
+		resultErr = err
+		return summary, err
+	}
+	if client == nil {
+		resultErr = fmt.Errorf("sync returned no source client")
+		return summary, resultErr
+	}
+	updated, ok := client.GetSourceCredential().(*models.SourceCredential)
+	if !ok || updated == nil {
+		resultErr = fmt.Errorf("sync returned an invalid source credential")
+		return summary, resultErr
+	}
+	sourceCred = updated
+	resultErr = nil
+	return summary, nil
+}
 
-	var sourceClient sourceModels.SourceClient
-	var summary sourceModels.UpsertSummary
-	sourceClient, summary, resultErr = callbackFn(backgroundJobContext, logger, databaseRepo, sourceCred)
+func finalizeSync(ctx context.Context, logger *logrus.Entry, repo database.DatabaseRepository, source *models.SourceCredential, job *models.BackgroundJob, resultErr error) {
+	source.LatestBackgroundJobID = nil
+	if err := repo.UpdateSource(ctx, source); err != nil {
+		logger.Errorln("Could not save source after sync", err)
+	}
+	// Use the latest checkpoint when the worker has persisted progress.
+	if latest, err := repo.GetBackgroundJob(ctx, job.ID.String()); err == nil && latest != nil {
+		job = latest
+	}
+	job.JobStatus = pkg.BackgroundJobStatusDone
 	if resultErr != nil {
-		logger.Errorln("An error occurred while syncing resources, ignoring", resultErr)
-		return summary, resultErr
+		job.JobStatus = pkg.BackgroundJobStatusFailed
+		if err := recordSyncFailure(job, resultErr); err != nil {
+			logger.Errorln("Could not record sync failure details", err)
+		}
 	}
-
-	//update source incase the access token/refresh token has been updated
-	sourceCredential := sourceClient.GetSourceCredential()
-	sourceCredentialConcrete, ok := sourceCredential.(*models.SourceCredential)
-	if !ok {
-		resultErr = fmt.Errorf("an error occurred while updating source credential, source credential is not of type *models.SourceCredential")
-		logger.Errorln(resultErr)
-		return summary, resultErr
+	now := time.Now()
+	job.DoneTime = &now
+	job.LockedTime = nil
+	if err := repo.UpdateBackgroundJob(ctx, job); err != nil {
+		logger.Errorln("Could not finalize sync job", err)
 	}
-	sourceCred = sourceCredentialConcrete
+}
 
-	//updated credentials will be saved by the finalizer
-	return summary, resultErr
+func recordSyncFailure(job *models.BackgroundJob, cause error) error {
+	var data models.BackgroundJobSyncData
+	if len(job.Data) > 0 {
+		if err := json.Unmarshal(job.Data, &data); err != nil {
+			return err
+		}
+	}
+	if data.ErrorData == nil {
+		data.ErrorData = make(map[string]any)
+	}
+	data.ErrorData["final"] = cause.Error()
+	encoded, err := json.Marshal(data)
+	if err == nil {
+		job.Data = encoded
+	}
+	return err
 }
 
 // Handlers
+
+func jobQueryNumber(value string) (int, error) {
+	if value == "" {
+		return 0, nil
+	}
+	return strconv.Atoi(value)
+}
 
 func ListBackgroundJobs(c *gin.Context) {
 	logger := c.MustGet(pkg.ContextKeyTypeLogger).(*logrus.Entry)
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
-	backgroundJobQueryOptions := models.BackgroundJobQueryOptions{}
-	if len(c.Query("limit")) == 0 {
-		backgroundJobQueryOptions.Limit = pkg.ResourceListPageSize
-	} else {
-		limit, err := strconv.Atoi(c.Query("limit"))
-		if err != nil {
-			logger.Errorln("An error occurred while calculating limit", err)
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false})
-			return
-		}
-		if limit == 0 {
-			backgroundJobQueryOptions.Limit = pkg.ResourceListPageSize
-		} else {
-			backgroundJobQueryOptions.Limit = limit
-		}
+	limit, limitErr := jobQueryNumber(c.Query("limit"))
+	page, pageErr := jobQueryNumber(c.Query("page"))
+	if limit == 0 {
+		limit = pkg.ResourceListPageSize
 	}
+	if limitErr != nil || pageErr != nil || limit < 0 || page < 0 || page > math.MaxInt/limit {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "invalid pagination"})
+		return
+	}
+	backgroundJobQueryOptions := models.BackgroundJobQueryOptions{Limit: limit, Offset: page * limit}
 	if len(c.Query("jobType")) > 0 {
 		jobType := pkg.BackgroundJobType(c.Query("jobType"))
 		backgroundJobQueryOptions.JobType = &jobType
@@ -220,15 +181,6 @@ func ListBackgroundJobs(c *gin.Context) {
 		backgroundJobQueryOptions.Status = &status
 	}
 
-	if len(c.Query("page")) > 0 {
-		pageNumb, err := strconv.Atoi(c.Query("page"))
-		if err != nil {
-			logger.Errorln("An error occurred while calculating page number", err)
-			c.JSON(http.StatusInternalServerError, gin.H{"success": false})
-			return
-		}
-		backgroundJobQueryOptions.Offset = pageNumb * backgroundJobQueryOptions.Limit
-	}
 	backgroundJobs, err := databaseRepo.ListBackgroundJobs(middleware.AuthenticatedRequestContext(c), backgroundJobQueryOptions)
 
 	if err != nil {
