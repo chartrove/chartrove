@@ -12,7 +12,9 @@ export interface LocalExtraction { text: string; pages: number; mediaType: strin
 
 export function localOCRAsset(path: string, base = document.baseURI): string {
   const url = new URL(`assets/ocr/${path}`, base);
-  if (url.origin !== new URL(base).origin || !['http:', 'https:'].includes(url.protocol)) throw new Error('Local OCR requires a web origin');
+  const native = url.protocol === 'wails:' && url.host === 'wails.localhost' && !url.username && !url.password;
+  const web = ['http:', 'https:'].includes(url.protocol) && url.origin === new URL(base).origin;
+  if (!native && !web) throw new Error('Unsupported local document origin');
   return url.href;
 }
 
