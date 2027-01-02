@@ -1,3 +1,4 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -196,7 +197,7 @@ export class PractitionerCreateComponent implements OnInit {
     return qualifications.map(qual => ({
       code: {
         coding: [{
-          system: qual.system || 'http://nucc.org/provider-taxonomy',
+          system: qual.system || codingSystems.nucc,
           code: qual.code,
           display: qual.display
         }],
@@ -284,7 +285,7 @@ export class PractitionerCreateComponent implements OnInit {
         model.qualification = [{
           code: professionValue.text, 
           display: professionValue.text,
-          system: 'http://nucc.org/provider-taxonomy'
+          system: codingSystems.nucc
         }];
       }
     }

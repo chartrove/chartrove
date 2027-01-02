@@ -1,3 +1,4 @@
+import codingSystems from '../../../../models/coding-systems.json';
 import { Factory } from 'fishery';
 
 class CodableConceptR4Factory extends Factory<{}> {
@@ -13,7 +14,7 @@ class CodableConceptR4Factory extends Factory<{}> {
       text: null,
       coding: [
         {
-          system: p['system'] || 'http://loinc.org',
+          system: p['system'] || codingSystems.loinc,
           code: p['code'] || '15074-8',
           display: p['display'] || 'Glucose [Moles/volume] in Blood'
         }

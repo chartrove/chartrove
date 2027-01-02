@@ -1,3 +1,4 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import {applyEdits, findNodeAtLocation, modify, Node as JsonNode, parseTree, ParseError} from 'jsonc-parser';
 import {ObservationModel} from '../../../lib/models/resources/observation-model';
 import {LabresultsQuestionnaire} from '../../models/fasten/labresults-questionnaire';
@@ -9,7 +10,7 @@ interface Binding extends LabOriginal { json: any; choice: Choice; }
 const failure = () => new Error('This panel cannot be matched or edited safely. No changes were saved. Inspect the source-specific record.');
 const fields = ['valueQuantity', 'valueInteger', 'valueBoolean', 'valueString'];
 const key = (o: ObservationModel) => JSON.stringify([o.source_id, o.source_resource_type, o.source_resource_id]);
-const system = (s: string) => s === 'LOINC' ? 'http://loinc.org' : s;
+const system = (s: string) => s === 'LOINC' ? codingSystems.loinc : s;
 function codes(coding: any[]): string[] {
   return (Array.isArray(coding) ? coding : []).filter(c => typeof c?.system === 'string' && c.system && typeof c.code === 'string' && c.code)
     .map(c => JSON.stringify([system(c.system), c.code]));

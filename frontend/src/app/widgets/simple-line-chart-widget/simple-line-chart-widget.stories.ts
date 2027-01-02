@@ -1,3 +1,4 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import type { Meta, StoryObj } from '@storybook/angular';
 import {SimpleLineChartWidgetComponent} from './simple-line-chart-widget.component';
 import {applicationConfig, moduleMetadata} from '@storybook/angular';
@@ -81,7 +82,7 @@ export const Example: Story = {
             ],
             from: "Observation",
             where: {
-              "code": "http://loinc.org|29463-7,http://loinc.org|3141-9,http://snomed.info/sct|27113001"
+              "code": `${codingSystems.loinc}|29463-7,${codingSystems.loinc}|3141-9,${codingSystems.snomed}|27113001`
             }
           }
         }

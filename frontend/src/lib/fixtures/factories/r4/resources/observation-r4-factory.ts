@@ -1,3 +1,4 @@
+import codingSystems from '../../../../models/coding-systems.json';
 import { Factory } from 'fishery';
 import { codeableConceptR4Factory } from '../datatypes/codeable-concept-r4-factory';
 
@@ -42,7 +43,7 @@ class ObservationR4Factory extends Factory<{}> {
       valueCodeableConcept: {
         coding: [
           {
-            system: 'http://snomed.info/sct',
+            system: codingSystems.snomed,
             code: '260373001',
             display: 'Detected (qualifier value)',
             userSelected: false
@@ -65,7 +66,7 @@ class ObservationR4Factory extends Factory<{}> {
       dataAbsentReason: {
         coding: [
           {
-            system: 'http://terminology.hl7.org/CodeSystem/data-absent-reason',
+            system: codingSystems.dataAbsentReason,
             code: 'unknown',
             display: 'Error'
           }
@@ -168,7 +169,7 @@ export const observationR4Factory = ObservationR4Factory.define(() => (
     identifier: [
       {
         use: 'official',
-        system: 'http://www.bmc.nl/zorgportal/identifiers/observations',
+        system: codingSystems.bmcObservation,
         value: '6323'
       }
     ],
@@ -176,7 +177,7 @@ export const observationR4Factory = ObservationR4Factory.define(() => (
     code: {
       coding: [
         {
-          system: 'http://loinc.org',
+          system: codingSystems.loinc,
           code: '15074-8',
           display: 'Glucose [Moles/volume] in Blood'
         }
@@ -201,7 +202,7 @@ export const observationR4Factory = ObservationR4Factory.define(() => (
       {
         coding: [
           {
-            system: 'http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation',
+            system: codingSystems.observationInterpretation,
             code: 'H',
             display: 'High'
           }

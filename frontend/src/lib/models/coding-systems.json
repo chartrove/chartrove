@@ -1,0 +1,12 @@
+{
+  "loinc": "http://loinc.org",
+  "nucc": "http://nucc.org/provider-taxonomy",
+  "cpt": "http://www.ama-assn.org/go/cpt",
+  "snomed": "http://snomed.info/sct",
+  "bmcObservation": "http://www.bmc.nl/zorgportal/identifiers/observations",
+  "observationCategory": "http://terminology.hl7.org/CodeSystem/observation-category",
+  "diagnosticService": "http://terminology.hl7.org/CodeSystem/v2-0074",
+  "dataAbsentReason": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+  "observationInterpretation": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+  "identifierType": "http://terminology.hl7.org/CodeSystem/v2-0203"
+}

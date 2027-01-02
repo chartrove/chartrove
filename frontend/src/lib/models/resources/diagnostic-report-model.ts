@@ -1,3 +1,4 @@
+import codingSystems from '../coding-systems.json';
 import {fhirVersions, ResourceType} from '../constants';
 import * as _ from "lodash";
 import { CodableConceptModel } from '../datatypes/codable-concept-model';
@@ -45,7 +46,7 @@ export class DiagnosticReportModel extends FastenDisplayModel {
     this.issued = _.get(fhirResource, 'issued');
     this.is_category_lab_report = _.some(fhirResource.category, function(codableConceptModel: CodableConceptModel){
       return _.some(codableConceptModel.coding, function(codingModel: CodingModel){
-        return codingModel.code === 'LAB' && codingModel.system === 'http://terminology.hl7.org/CodeSystem/v2-0074';
+        return codingModel.code === 'LAB' && codingModel.system === codingSystems.diagnosticService;
       })
     });
   };
