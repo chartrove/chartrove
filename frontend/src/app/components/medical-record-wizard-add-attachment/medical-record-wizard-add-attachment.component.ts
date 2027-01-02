@@ -17,7 +17,6 @@ import {NgbActiveModal, NgbTooltipModule} from '@ng-bootstrap/ng-bootstrap';
     selector: 'app-medical-record-wizard-add-attachment',
     templateUrl: './medical-record-wizard-add-attachment.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-add-attachment.component.scss']
 })
 export class MedicalRecordWizardAddAttachmentComponent implements OnInit {
   @Input() debugMode: boolean = false;

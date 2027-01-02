@@ -21,7 +21,7 @@ describe('SourceAccessService boundaries', () => {
   });
 
   it('keeps search terms in the JSON body and supplies no owner identity', () => {
-    service.search('synthetic-source', 'Observation', '100% follow_up!', 1).subscribe(rows => expect(rows.length).toBe(1));
+    service.search('synthetic-source', 'Observation', '100% follow_up!', 1).subscribe(rows => expect(rows).toHaveSize(1));
     const request = http.expectOne(req => req.url.endsWith('/source-access/synthetic-source/search/Observation'));
     expect(request.request.method).toBe('POST');
     expect(request.request.params.keys()).toEqual([]);

@@ -22,7 +22,7 @@ export class AuthService {
 
   FASTEN_JWT_LOCALSTORAGE_KEY = 'token';
   public IsAuthenticatedSubject = new BehaviorSubject<boolean>(false)
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient) {
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient) {
   }
 
   //Third-party JWT auth, used by Fasten Cloud

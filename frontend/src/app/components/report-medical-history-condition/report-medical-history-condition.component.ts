@@ -17,7 +17,6 @@ import {CodingModel} from '../../../lib/models/datatypes/coding-model';
 @Component({
     selector: 'app-report-medical-history-condition',
     templateUrl: './report-medical-history-condition.component.html',
-    styleUrls: ['./report-medical-history-condition.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

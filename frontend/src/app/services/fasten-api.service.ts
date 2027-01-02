@@ -54,7 +54,7 @@ export class FastenApiService {
   private _eventBus: Observable<Event>
   private _eventBusAbortController: AbortController
 
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient,  private router: Router, private authService: AuthService) {
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient,  private readonly router: Router, private readonly authService: AuthService) {
   }
 
   /*

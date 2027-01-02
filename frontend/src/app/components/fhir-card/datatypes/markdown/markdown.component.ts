@@ -7,7 +7,6 @@ import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
     selector: 'fhir-markdown',
     templateUrl: './markdown.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./markdown.component.scss']
 })
 export class MarkdownComponent implements OnInit {
   @Input() displayModel: BinaryModel

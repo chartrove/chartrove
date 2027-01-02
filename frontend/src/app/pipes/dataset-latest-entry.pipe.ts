@@ -50,7 +50,7 @@ export class DatasetLatestEntryPipe implements PipeTransform {
       return '--'
     }
     try{
-      return parseFloat(value).toFixed(decimalPlaces).toString()
+      return Number.parseFloat(value).toFixed(decimalPlaces).toString()
     } catch (e) {
       return '--'
     }

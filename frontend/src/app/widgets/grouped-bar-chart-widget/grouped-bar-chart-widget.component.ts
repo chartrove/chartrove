@@ -12,7 +12,6 @@ import {PipesModule} from '../../pipes/pipes.module';
     selector: 'grouped-bar-chart-widget',
     templateUrl: './grouped-bar-chart-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./grouped-bar-chart-widget.component.scss']
 })
 export class GroupedBarChartWidgetComponent extends DashboardWidgetComponent<'bar'> implements OnInit {
 

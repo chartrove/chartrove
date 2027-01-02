@@ -14,7 +14,6 @@ import {BinaryComponent} from '../binary/binary.component';
     selector: 'fhir-document-reference',
     templateUrl: './document-reference.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./document-reference.component.scss']
 })
 export class DocumentReferenceComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: DocumentReferenceModel

@@ -13,7 +13,6 @@ import {TableComponent} from "../../common/table/table.component";
     selector: 'fhir-allergy-intolerance',
     templateUrl: './allergy-intolerance.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./allergy-intolerance.component.scss']
 })
 export class AllergyIntoleranceComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: AllergyIntoleranceModel

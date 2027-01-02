@@ -6,7 +6,6 @@ import { FastenApiService } from '../../services/fasten-api.service';
 @Component({
     selector: 'app-user-list',
     templateUrl: './user-list.component.html',
-    styleUrls: ['./user-list.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -15,9 +14,9 @@ export class UserListComponent implements OnInit {
   loading: boolean = false;
 
   constructor(
-    private fastenApi: FastenApiService,
-    private router: Router,
-    private route: ActivatedRoute
+    private readonly fastenApi: FastenApiService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {

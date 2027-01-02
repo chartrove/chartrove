@@ -43,7 +43,6 @@ export enum NlmSearchType {
     ],
     selector: 'app-nlm-typeahead',
     templateUrl: './nlm-typeahead.component.html',
-    styleUrls: ['./nlm-typeahead.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
     // {
@@ -78,7 +77,7 @@ export class NlmTypeaheadComponent implements ControlValueAccessor {
   touched = false;
   disabled = false;
 
-  constructor(@Self() @Optional() public control: NgControl, private nlmClinicalTableSearchService: NlmClinicalTableSearchService) {
+  constructor(@Self() @Optional() public control: NgControl, private readonly nlmClinicalTableSearchService: NlmClinicalTableSearchService) {
     this.control && (this.control.valueAccessor = this);
   }
 

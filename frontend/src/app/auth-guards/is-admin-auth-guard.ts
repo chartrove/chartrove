@@ -6,7 +6,7 @@ import { AuthService } from '../services/auth.service';
   providedIn: 'root'
 })
 export class IsAdminAuthGuard  {
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private readonly authService: AuthService, private readonly router: Router) {}
 
   async canActivate(): Promise<boolean> {
     if (await this.authService.IsAuthenticated() && await this.authService.IsAdmin()) {

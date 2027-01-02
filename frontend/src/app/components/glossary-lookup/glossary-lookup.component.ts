@@ -24,7 +24,7 @@ export class GlossaryLookupComponent implements OnInit {
   source: string = ""
   loading: boolean = true
 
-  constructor(private fastenApi: FastenApiService) { }
+  constructor(private readonly fastenApi: FastenApiService) { }
 
   ngOnInit(): void {
     this.fastenApi.getGlossarySearchByCode(this.code, this.codeSystem).subscribe(result => {

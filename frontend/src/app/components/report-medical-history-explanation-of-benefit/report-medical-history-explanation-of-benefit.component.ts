@@ -23,7 +23,6 @@ import {LocationModel} from '../../../lib/models/resources/location-model';
 @Component({
     selector: 'app-report-medical-history-explanation-of-benefit',
     templateUrl: './report-medical-history-explanation-of-benefit.component.html',
-    styleUrls: ['./report-medical-history-explanation-of-benefit.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

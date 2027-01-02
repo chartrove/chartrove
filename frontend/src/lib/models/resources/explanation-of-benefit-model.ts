@@ -190,7 +190,7 @@ export class ExplanationOfBenefitModel extends FastenDisplayModel {
 
         break
       default:
-        throw Error('Unrecognized the fhir version property type.');
+        throw new Error('Unrecognized the fhir version property type.');
     }
   };
 

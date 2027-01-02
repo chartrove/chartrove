@@ -10,7 +10,6 @@ import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
     selector: 'table-widget',
     templateUrl: './table-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./table-widget.component.scss']
 })
 export class TableWidgetComponent  extends DashboardWidgetComponent implements OnInit {
   keys: string[] = []

@@ -39,7 +39,6 @@ class PageInfo {
 @Component({
     selector: 'fhir-datatable-generic-resource',
     templateUrl: './datatable-generic-resource.component.html',
-    styleUrls: ['./datatable-generic-resource.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

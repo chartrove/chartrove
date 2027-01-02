@@ -7,7 +7,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
     imports: [],
     templateUrl: './confirmation-modal.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./confirmation-modal.component.scss']
 })
 export class ConfirmationModalComponent {
   @Input() message: string = 'Are you sure?';

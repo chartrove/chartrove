@@ -16,7 +16,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-medication',
     templateUrl: './medication.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medication.component.scss']
 })
 export class MedicationComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: MedicationModel

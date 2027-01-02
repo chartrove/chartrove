@@ -16,7 +16,6 @@ import {ToastService} from '../../services/toast.service';
 @Component({
     selector: 'app-header',
     templateUrl: './header.component.html',
-    styleUrls: ['./header.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -38,12 +37,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isDarkMode: boolean = false;
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private fastenApi: FastenApiService,
-    private modalService: NgbModal,
-    private toastService: ToastService,
-    private themeService: ThemeService) {
+    private readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly fastenApi: FastenApiService,
+    private readonly modalService: NgbModal,
+    private readonly toastService: ToastService,
+    private readonly themeService: ThemeService) {
     }
 
   ngOnInit() {

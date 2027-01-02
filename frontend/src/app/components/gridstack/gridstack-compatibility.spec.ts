@@ -64,7 +64,7 @@ describe('Dashboard GridStack compatibility', () => {
     addSyntheticWidget(grid);
     expect(fixture.nativeElement.textContent).toContain('Synthetic layout widget');
     const saved = grid.save(false) as NgGridStackWidget[];
-    expect(saved.length).toBe(1);
+    expect(saved).toHaveSize(1);
     expect(saved[0]).toEqual(jasmine.objectContaining({
       id: 'synthetic-grid-a', x: 0, y: 0, w: 3, h: 2,
       type: 'synthetic-grid-widget', widgetConfig: widget.widgetConfig,
@@ -72,7 +72,7 @@ describe('Dashboard GridStack compatibility', () => {
     grid.removeAll();
     grid.load(JSON.parse(JSON.stringify(saved)));
     fixture.detectChanges();
-    expect(grid.getGridItems().length).toBe(1);
+    expect(grid.getGridItems()).toHaveSize(1);
     expect((grid.save(false) as NgGridStackWidget[])[0].widgetConfig).toEqual(widget.widgetConfig);
     expect(JSON.stringify(widget)).toBe(raw);
   });
@@ -106,7 +106,7 @@ describe('Dashboard GridStack compatibility', () => {
     expect(GridStack.getDD().isDraggable(element)).toBeTrue();
     expect(GridStack.getDD().isResizable(element)).toBeTrue();
     grid.removeWidget(element);
-    expect(grid.getGridItems().length).toBe(0);
+    expect(grid.getGridItems()).toHaveSize(0);
     expect(removed).toHaveBeenCalled();
     expect(fixture.componentInstance.isEmpty).toBeTrue();
   });

@@ -14,7 +14,6 @@ import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
     selector: 'patient-vitals-widget',
     templateUrl: './patient-vitals-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./patient-vitals-widget.component.scss']
 })
 export class PatientVitalsWidgetComponent extends DashboardWidgetComponent implements OnInit {
 

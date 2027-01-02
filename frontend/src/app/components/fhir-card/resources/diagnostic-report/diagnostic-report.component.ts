@@ -16,7 +16,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-diagnostic-report',
     templateUrl: './diagnostic-report.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./diagnostic-report.component.scss']
 })
 export class DiagnosticReportComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: DiagnosticReportModel

@@ -32,7 +32,7 @@ describe('Application HTTP providers with a synthetic native URL authority', () 
     for (let attempt = 0; attempt < 250; attempt++) {
       const requests = http.match(url);
       if (requests.length) {
-        expect(requests.length).toBe(1);
+        expect(requests).toHaveSize(1);
         return requests[0];
       }
       await new Promise(resolve => setTimeout(resolve, 10));

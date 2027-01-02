@@ -21,7 +21,6 @@ import {map} from 'rxjs/operators';
     selector: 'app-dashboard-widget',
     templateUrl: './dashboard-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./dashboard-widget.component.scss']
 })
 export class DashboardWidgetComponent<TType extends ChartType = ChartType> implements OnInit, DashboardWidgetComponentInterface {
 

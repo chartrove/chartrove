@@ -34,7 +34,6 @@ export class SourceListItem {
 @Component({
     selector: 'app-medical-sources',
     templateUrl: './medical-sources.component.html',
-    styleUrls: ['./medical-sources.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -85,14 +84,14 @@ export class MedicalSourcesComponent implements OnInit, OnDestroy {
   private readonly uploadDestroyed = new Subject<void>();
 
   constructor(
-    private lighthouseApi: LighthouseService,
-    private fastenApi: FastenApiService,
-    private platformApi: PlatformService,
-    private activatedRoute: ActivatedRoute,
-    private filterService: MedicalSourcesFilterService,
-    private modalService: NgbModal,
-    private epicSandbox: EpicSandboxService,
-    private auth: AuthService,
+    private readonly lighthouseApi: LighthouseService,
+    private readonly fastenApi: FastenApiService,
+    private readonly platformApi: PlatformService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly filterService: MedicalSourcesFilterService,
+    private readonly modalService: NgbModal,
+    private readonly epicSandbox: EpicSandboxService,
+    private readonly auth: AuthService,
 
   ) {
   }

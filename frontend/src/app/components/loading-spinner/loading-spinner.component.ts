@@ -5,7 +5,6 @@ import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
   selector: 'app-loading-spinner',
   templateUrl: './loading-spinner.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./loading-spinner.component.scss']
 })
 export class LoadingSpinnerComponent implements OnInit {
   @Input() loadingTitle: string = "Please wait, loading..."

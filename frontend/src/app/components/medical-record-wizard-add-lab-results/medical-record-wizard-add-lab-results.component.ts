@@ -26,7 +26,6 @@ function validCollectionDate(value: unknown): boolean {
 ],
     selector: 'app-medical-record-wizard-add-lab-results',
     templateUrl: './medical-record-wizard-add-lab-results.component.html',
-    styleUrls: ['./medical-record-wizard-add-lab-results.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

@@ -46,11 +46,11 @@ export class DashboardComponent implements OnInit {
   @ViewChild(GridstackComponent) gridComp?: GridstackComponent;
 
   constructor(
-    private lighthouseApi: LighthouseService,
-    private fastenApi: FastenApiService,
-    private router: Router,
-    private vcRef: ViewContainerRef,
-    private modalService: NgbModal,
+    private readonly lighthouseApi: LighthouseService,
+    private readonly fastenApi: FastenApiService,
+    private readonly router: Router,
+    private readonly vcRef: ViewContainerRef,
+    private readonly modalService: NgbModal,
   ) { }
 
   ngOnInit() {

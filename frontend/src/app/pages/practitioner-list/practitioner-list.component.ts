@@ -41,9 +41,9 @@ export class PractitionerListComponent implements OnInit, OnDestroy {
   showPractitionerDropdown: string | null = null;
 
   constructor(
-    private fastenApi: FastenApiService, 
-    private modalService: NgbModal, 
-    private router: Router
+    private readonly fastenApi: FastenApiService,
+    private readonly modalService: NgbModal,
+    private readonly router: Router
   ) { }
 
   ngOnInit() {

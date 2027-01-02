@@ -37,8 +37,8 @@ export class PractitionerCreateComponent implements OnInit {
   totalPractitioners: number = 0;
 
   constructor(
-    private router: Router,
-    private fastenApi: FastenApiService
+    private readonly router: Router,
+    private readonly fastenApi: FastenApiService
   ) { }
 
   ngOnInit(): void {

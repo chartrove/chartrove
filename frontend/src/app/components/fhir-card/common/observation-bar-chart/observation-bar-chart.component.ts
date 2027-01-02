@@ -12,7 +12,6 @@ const defaultChartEntryHeight = 30;
     imports: [ChartroveChartsModule],
     templateUrl: './observation-bar-chart.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./observation-bar-chart.component.scss']
 })
 export class ObservationBarChartComponent implements OnInit {
   @Input() observations: ObservationModel[]

@@ -12,7 +12,6 @@ import {CodableConceptComponent} from '../../datatypes/codable-concept/codable-c
     selector: 'fhir-ui-table',
     templateUrl: './table.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./table.component.scss']
 })
 export class TableComponent implements OnInit {
   @Input() tableData: TableRowItem[] = []

@@ -67,7 +67,7 @@ describe('PractitionerListComponent', () => {
     spyOn(window, 'alert');
     component.deleteSelectedPractitioners();
     const deletes = http.match(req => req.method === 'DELETE');
-    expect(deletes.length).toBe(3);
+    expect(deletes).toHaveSize(3);
     deletes.find(r => r.request.params.get('source_id') === sourceB)!.flush({success: true});
     deletes.find(r => r.request.params.get('source_id') === sourceC)!.flush({success: true});
     deletes.find(r => r.request.params.get('source_id') === sourceA)!.flush({success: false}, {status: 503, statusText: 'Synthetic unavailable'});

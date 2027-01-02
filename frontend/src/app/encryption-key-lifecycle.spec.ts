@@ -262,7 +262,7 @@ describe('Encryption setup acknowledgment, confirmation and private lifecycle', 
     const fixture = generate();
     fixture.componentInstance.downloadEncryptionKey();
     expect(click).toHaveBeenCalledTimes(1);
-    expect(captured.length).toBe(1);
+    expect(captured).toHaveSize(1);
     const blob = captured.at(0);
     expect(blob ? await blob.text() : '').toBe(key);
     expect(revoke).toHaveBeenCalledOnceWith('blob:synthetic-key-only');

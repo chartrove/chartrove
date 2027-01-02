@@ -19,7 +19,7 @@ interface AccessResponse<T> { success: boolean; data: T; }
 export class SourceAccessService {
   private readonly api = `${GetEndpointAbsolutePath(globalThis.location, environment.fasten_api_endpoint_base)}/secure`;
   private readonly base = `${this.api}/source-access`;
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private http: HttpClient) {}
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly http: HttpClient) {}
 
   private data<T>(request: Observable<AccessResponse<T>>): Observable<T> {
     return request.pipe(map(response => {

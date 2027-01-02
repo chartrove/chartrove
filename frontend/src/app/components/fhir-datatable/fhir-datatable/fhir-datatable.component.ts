@@ -39,7 +39,6 @@ import {FastenDisplayModel} from '../../../../lib/models/fasten/fasten-display-m
     selector: 'fhir-datatable',
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './fhir-datatable.component.html',
-    styleUrls: ['./fhir-datatable.component.scss'],
     standalone: false
 })
 export class FhirDatatableComponent implements OnInit, OnChanges {
@@ -54,7 +53,7 @@ export class FhirDatatableComponent implements OnInit, OnChanges {
 
   knownResourceType: boolean = true;
 
-  constructor(public router: Router, private fastenApi: FastenApiService) { }
+  constructor(public router: Router, private readonly fastenApi: FastenApiService) { }
 
   ngOnInit(): void {
     this.loadComponent()

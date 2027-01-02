@@ -11,7 +11,6 @@ import {HighlightModule} from 'ngx-highlightjs';
     selector: 'fhir-fallback',
     templateUrl: './fallback.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./fallback.component.scss']
 })
 export class FallbackComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: BinaryModel

@@ -10,7 +10,6 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'app-user-create',
     templateUrl: './user-create.component.html',
-    styleUrls: ['./user-create.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule]
 })
@@ -20,10 +19,10 @@ export class UserCreateComponent implements OnInit {
   errorMessage: string | null = null;
 
   constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private toastService: ToastService,
-    private router: Router
+    private readonly fb: FormBuilder,
+    private readonly authService: AuthService,
+    private readonly toastService: ToastService,
+    private readonly router: Router
   ) { }
 
   ngOnInit(): void {

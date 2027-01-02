@@ -13,7 +13,6 @@ import {LocationModel} from '../../../../../lib/models/resources/location-model'
     selector: 'fhir-location',
     templateUrl: './location.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./location.component.scss']
 })
 export class LocationComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: LocationModel

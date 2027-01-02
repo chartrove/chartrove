@@ -24,7 +24,6 @@ import { generateReferenceUriFromResourceOrReference } from 'src/lib/utils/bundl
     selector: 'app-medical-record-wizard-edit-procedure',
     templateUrl: './medical-record-wizard-edit-procedure.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-procedure.component.scss']
 })
 export class MedicalRecordWizardEditProcedureComponent implements OnInit {
   @Input() debugMode: boolean = false

@@ -34,7 +34,6 @@ import {RtfComponent} from '../../datatypes/rtf/rtf.component';
     selector: 'fhir-binary',
     templateUrl: './binary.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./binary.component.scss']
 })
 export class BinaryComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: BinaryModel

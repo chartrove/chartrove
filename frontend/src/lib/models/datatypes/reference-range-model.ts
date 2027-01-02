@@ -49,19 +49,19 @@ export class ReferenceRangeModel implements ObservationReferenceRange {
 
     if (!!matches.groups['value1'] && !!matches.groups['value2']) {
       return {
-        low: parseFloat(matches.groups['value1']),
-        high: parseFloat(matches.groups['value2'])
+        low: Number.parseFloat(matches.groups['value1']),
+        high: Number.parseFloat(matches.groups['value2'])
       }
     }
 
     if (['<', '<='].includes(matches.groups['operator'])) {
       return {
         low: null,
-        high: parseFloat(matches.groups['value2'])
+        high: Number.parseFloat(matches.groups['value2'])
       }
     } else { // > >=
       return {
-        low: parseFloat(matches.groups['value2']),
+        low: Number.parseFloat(matches.groups['value2']),
         high: null
       }
     }

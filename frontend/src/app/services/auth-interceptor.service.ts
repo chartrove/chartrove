@@ -26,8 +26,8 @@ export const APPLICATION_HTTP_LOCATION = new InjectionToken<ApplicationHttpLocat
 export class AuthInterceptorService implements HttpInterceptor {
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
+    private readonly authService: AuthService,
+    private readonly router: Router,
     @Inject(APPLICATION_HTTP_LOCATION) private readonly requestLocation: ApplicationHttpLocation = globalThis.location,
   ) { }
 

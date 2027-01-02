@@ -20,7 +20,7 @@ export class PatientComponent implements OnInit, FhirCardComponentInterface {
   @Input() showDetails: boolean = true;
   @Input() isCollapsed: boolean = false;
 
-  constructor(public changeRef: ChangeDetectorRef, public router: Router, private datePipe: DatePipe) { }
+  constructor(public changeRef: ChangeDetectorRef, public router: Router, private readonly datePipe: DatePipe) { }
 
   get patientAgeDisplay(): number | string {
     const age = this.displayModel?.patient_age;

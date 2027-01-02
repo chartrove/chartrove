@@ -34,9 +34,9 @@ export class PractitionerViewComponent implements OnInit {
   contactData: ContactDataItem[] = [];
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private fastenApi: FastenApiService
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+    private readonly fastenApi: FastenApiService
   ) { }
 
   ngOnInit(): void {

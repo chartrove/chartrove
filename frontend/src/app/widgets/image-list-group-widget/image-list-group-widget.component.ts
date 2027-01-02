@@ -11,7 +11,6 @@ import {DashboardWidgetConfig} from '../../models/widget/dashboard-widget-config
     selector: 'image-list-group-widget',
     templateUrl: './image-list-group-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./image-list-group-widget.component.scss']
 })
 export class ImageListGroupWidgetComponent extends DashboardWidgetComponent implements OnInit {
 

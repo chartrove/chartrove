@@ -9,7 +9,7 @@ import {uuidV4} from '../../lib/utils/uuid';
 })
 export class PlatformService {
 
-  constructor(private _httpClient: HttpClient) {}
+  constructor(private readonly _httpClient: HttpClient) {}
 
   public convertCcdaToFhir(ccdaFile: File): Observable<File> {
     if(!ccdaFile || ccdaFile.size === 0){

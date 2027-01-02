@@ -18,7 +18,7 @@ export class ReportMedicalHistoryTimelinePanelComponent implements OnInit, OnDes
   displayModel: EncounterModel
   private destroyed = false;
 
-  constructor(private modalService: NgbModal) { }
+  constructor(private readonly modalService: NgbModal) { }
 
   ngOnInit(): void {
     if (!this.resourceFhir) {

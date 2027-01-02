@@ -78,9 +78,9 @@ export class SettingsComponent implements OnInit, OnDestroy, DoCheck {
   private modal: NgbModalRef | null = null;
 
   constructor(
-    @Inject(HTTP_CLIENT_TOKEN) private http: HttpClient,
-    private modalService: NgbModal,
-    private auth: AuthService,
+    @Inject(HTTP_CLIENT_TOKEN) private readonly http: HttpClient,
+    private readonly modalService: NgbModal,
+    private readonly auth: AuthService,
   ) {}
 
   ngOnInit(): void {

@@ -40,7 +40,7 @@ export class PractitionerRoleModel extends FastenDisplayModel {
       }
 
       default:
-        throw Error('Unrecognized the fhir version property type.');
+        throw new Error('Unrecognized the fhir version property type.');
     }
   };
 

@@ -23,7 +23,6 @@ import {EncounterModel} from '../../../lib/models/resources/encounter-model';
     selector: 'app-medical-record-wizard-edit-encounter',
     templateUrl: './medical-record-wizard-edit-encounter.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-encounter.component.scss']
 })
 export class MedicalRecordWizardEditEncounterComponent implements OnInit {
   @Input() debugMode: boolean = false;
@@ -37,7 +36,7 @@ export class MedicalRecordWizardEditEncounterComponent implements OnInit {
   totalEncounters: number = 0
   constructor(
     public activeModal: NgbActiveModal,
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

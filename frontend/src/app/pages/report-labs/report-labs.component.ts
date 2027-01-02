@@ -27,7 +27,6 @@ class LabResultCodeByDate {
 @Component({
     selector: 'app-report-labs',
     templateUrl: './report-labs.component.html',
-    styleUrls: ['./report-labs.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -54,8 +53,8 @@ export class ReportLabsComponent implements OnInit {
   diagnosticReports: ResourceFhir[] = []
 
   constructor(
-    private fastenApi: FastenApiService,
-    private activatedRoute: ActivatedRoute,
+    private readonly fastenApi: FastenApiService,
+    private readonly activatedRoute: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {

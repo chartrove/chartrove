@@ -38,8 +38,8 @@ export class MedicalSourcesFilterService {
   filterChanges = new BehaviorSubject<{filter: MedicalSourcesFilter, changed:string[] }>(null);
 
   constructor(
-    private formBuilder: FormBuilder,
-    // private router: Router,
+    private readonly formBuilder: FormBuilder,
+    // private readonly router: Router,
   ) {
 
     // //changing the form, should change the URL, BUT NOT do a query

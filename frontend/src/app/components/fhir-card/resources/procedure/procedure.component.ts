@@ -16,7 +16,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-procedure',
     templateUrl: './procedure.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./procedure.component.scss']
 })
 export class ProcedureComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: ProcedureModel | null

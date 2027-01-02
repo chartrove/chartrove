@@ -12,7 +12,7 @@ interface Response<T> { success: boolean; data: T }
 @Injectable({providedIn:'root'})
 export class DocumentImportService {
   private readonly base = `${GetEndpointAbsolutePath(globalThis.location,environment.fasten_api_endpoint_base)}/secure/document-import`;
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private http: HttpClient) {}
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly http: HttpClient) {}
   async sources(): Promise<DocumentSource[]> {
     const response = await firstValueFrom(this.http.get<Response<DocumentSource[]>>(`${this.base}/sources`));
     if (!response?.success) throw new Error('Import sources unavailable');

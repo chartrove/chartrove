@@ -55,7 +55,7 @@ describe('Populated dashboard charts', () => {
         chart.update('none');
         const meta = chart.getDatasetMeta(0);
         expect(meta.type).toBe(widget.chartType);
-        expect(meta.data.length).toBe(2);
+        expect(meta.data).toHaveSize(2);
         if (widget.chartType === 'doughnut') {
           const arc = meta.data[0];
           expect(arc instanceof ArcElement).toBeTrue();

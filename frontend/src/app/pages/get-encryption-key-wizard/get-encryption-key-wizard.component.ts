@@ -117,9 +117,9 @@ export class GetEncryptionKeyWizardComponent implements OnInit, OnDestroy {
   private setupConfirmed = false;
 
   constructor(
-    private fastenApiService: FastenApiService,
-    private toastService: ToastService,
-    private router: Router
+    private readonly fastenApiService: FastenApiService,
+    private readonly toastService: ToastService,
+    private readonly router: Router
   ) {}
 
   ngOnInit(): void {

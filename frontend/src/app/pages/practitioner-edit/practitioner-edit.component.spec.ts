@@ -66,7 +66,7 @@ describe('PractitionerEditComponent', () => {
     const http = TestBed.inject(HttpTestingController);
     queryParams.next({source_id: sourceB});
     const requests = http.match(req => req.urlWithParams.endsWith('/api/secure/resource/fhir?sourceResourceType=Practitioner'));
-    expect(requests.length).toBe(2);
+    expect(requests).toHaveSize(2);
     requests[1].flush({success: true, data: rows});
     requests[0].flush({success: true, data: rows});
     fixture.detectChanges();

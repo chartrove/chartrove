@@ -31,7 +31,7 @@ export class MedicalHistoryComponent implements OnInit {
 
   constructor(
     public fastenApi: FastenApiService,
-    private modalService: NgbModal
+    private readonly modalService: NgbModal
   ) { }
 
 

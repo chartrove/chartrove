@@ -7,7 +7,6 @@ import {mergeMap} from 'rxjs/operators';
 @Component({
     selector: 'app-background-jobs',
     templateUrl: './background-jobs.component.html',
-    styleUrls: ['./background-jobs.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -16,7 +15,7 @@ export class BackgroundJobsComponent implements OnInit, OnDestroy {
   backgroundJobs: BackgroundJob[] = []
   selectedBackgroundJob: BackgroundJob = null
 
-  constructor(public fastenApi: FastenApiService, private modalService: NgbModal) { }
+  constructor(public fastenApi: FastenApiService, private readonly modalService: NgbModal) { }
 
 
   ngOnInit(): void {

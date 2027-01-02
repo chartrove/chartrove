@@ -24,7 +24,6 @@ import { MedicationRequestModel } from 'src/lib/models/resources/medication-requ
     selector: 'app-medical-record-wizard-edit-medication',
     templateUrl: './medical-record-wizard-edit-medication.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-medication.component.scss']
 })
 export class MedicalRecordWizardEditMedicationComponent implements OnInit {
   @Input() debugMode: boolean = false;

@@ -25,8 +25,8 @@ export const SMART_LOCAL_SESSION = new InjectionToken<() => SmartLocalSession>('
 
 @Injectable({providedIn: 'root'})
 export class DirectSmartService {
-  constructor(@Inject(SMART_DESKTOP_BRIDGE) private getDesktopBridge: () => Promise<Pick<DesktopBridge, 'smart'>>,
-    @Inject(SMART_LOCAL_SESSION) private getLocalSession: () => SmartLocalSession) {}
+  constructor(@Inject(SMART_DESKTOP_BRIDGE) private readonly getDesktopBridge: () => Promise<Pick<DesktopBridge, 'smart'>>,
+    @Inject(SMART_LOCAL_SESSION) private readonly getLocalSession: () => SmartLocalSession) {}
 
   private localSession(): SmartLocalSession | undefined {
     try {

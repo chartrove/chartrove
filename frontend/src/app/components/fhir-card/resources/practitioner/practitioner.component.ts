@@ -14,7 +14,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-practitioner',
     templateUrl: './practitioner.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./practitioner.component.scss']
 })
 export class PractitionerComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: PractitionerModel | null

@@ -48,7 +48,7 @@ export class SourceAccessComponent implements OnInit, OnDestroy {
   private readonly viewChanged = new Subject<void>();
   private readonly detailChanged = new Subject<void>();
 
-  constructor(private api: SourceAccessService, private route: ActivatedRoute) {}
+  constructor(private readonly api: SourceAccessService, private readonly route: ActivatedRoute) {}
   ngOnInit(): void {
     forkJoin({owned: this.api.owned(), shared: this.api.shared()}).pipe(takeUntil(this.destroy)).subscribe({
       next: data => {

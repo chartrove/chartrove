@@ -14,7 +14,6 @@ import {BinaryComponent} from '../binary/binary.component';
     selector: 'fhir-media',
     templateUrl: './media.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./media.component.scss']
 })
 export class MediaComponent implements OnInit, FhirCardComponentInterface{
   @Input() displayModel: MediaModel

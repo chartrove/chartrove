@@ -14,7 +14,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-organization',
     templateUrl: './organization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./organization.component.scss']
 })
 export class OrganizationComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: OrganizationModel

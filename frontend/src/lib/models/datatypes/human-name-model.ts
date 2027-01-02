@@ -11,7 +11,7 @@ export class HumanNameModel {
 
   constructor(fhirData: any) {
     this.givenName = _.get(fhirData, 'given', []).join(', ');
-    this.familyName = _.flatten(Array(_.get(fhirData, 'family', ''))).join(', ');
+    this.familyName = _.flatten(new Array(_.get(fhirData, 'family', ''))).join(', ');
     this.suffix = _.get(fhirData, 'suffix', []).join(', ');
     this.textName = _.get(fhirData, 'text');
     this.use = _.get(fhirData, 'use');

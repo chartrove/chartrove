@@ -29,7 +29,6 @@ import {ResourceType} from '../../../lib/models/constants';
     selector: 'app-medical-record-wizard-add-organization',
     templateUrl: './medical-record-wizard-add-organization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-add-organization.component.scss']
 })
 export class MedicalRecordWizardAddOrganizationComponent implements OnInit {
   @Input() debugMode: boolean = false;
@@ -46,7 +45,7 @@ export class MedicalRecordWizardAddOrganizationComponent implements OnInit {
   totalOrganizations: number = 0
   constructor(
     public activeModal: NgbActiveModal,
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

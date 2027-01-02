@@ -8,7 +8,6 @@ import {getPath} from '../../components/fhir-datatable/datatable-generic-resourc
 @Component({
     selector: 'app-source-detail',
     templateUrl: './source-detail.component.html',
-    styleUrls: ['./source-detail.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -22,7 +21,7 @@ export class SourceDetailComponent implements OnInit {
 
   resourceTypeCounts: { [name: string]: number } = {}
 
-  constructor(private fastenApi: FastenApiService, private router: Router, private route: ActivatedRoute) {
+  constructor(private readonly fastenApi: FastenApiService, private readonly router: Router, private readonly route: ActivatedRoute) {
     //check if the current Source was sent over using the router state storage:
     if(this.router.getCurrentNavigation()?.extras?.state){
       this.selectedSource = this.router.getCurrentNavigation().extras.state as Source
@@ -81,7 +80,7 @@ export class SourceDetailComponent implements OnInit {
     // Can return NaN or a valid integer
     var msInYear = 365 * 24 * 60 * 60 * 1000;
     var patientDOB = this.getPatientDOB();
-    if (patientDOB == null) { return NaN; }
+    if (patientDOB == null) { return Number.NaN; }
     if (typeof patientDOB === 'string') {
       patientDOB = Date.parse(patientDOB);
     }

@@ -21,7 +21,6 @@ import { Bundle, FhirResource } from 'fhir/r4';
 ],
     selector: 'app-medical-record-wizard-edit-lab-results',
     templateUrl: './medical-record-wizard-edit-lab-results.component.html',
-    styleUrls: ['./medical-record-wizard-edit-lab-results.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
@@ -47,7 +46,7 @@ export class MedicalRecordWizardEditLabResultsComponent implements OnInit, OnDes
   constructor(
     public activeModal: NgbActiveModal,
     public nlmClinicalTableSearchService: NlmClinicalTableSearchService,
-    private sourceAccess: SourceAccessService,
+    private readonly sourceAccess: SourceAccessService,
   ) { }
 
   private session: LabEditSession | null = null;

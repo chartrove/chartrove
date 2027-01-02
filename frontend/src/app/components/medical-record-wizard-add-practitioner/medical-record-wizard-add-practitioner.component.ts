@@ -29,7 +29,6 @@ import {parseFullName}  from 'parse-full-name'
     selector: 'app-medical-record-wizard-add-practitioner',
     templateUrl: './medical-record-wizard-add-practitioner.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-add-practitioner.component.scss']
 })
 export class MedicalRecordWizardAddPractitionerComponent implements OnInit {
   @Input() debugMode: boolean = false;
@@ -46,7 +45,7 @@ export class MedicalRecordWizardAddPractitionerComponent implements OnInit {
 
   constructor(
     public activeModal: NgbActiveModal,
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

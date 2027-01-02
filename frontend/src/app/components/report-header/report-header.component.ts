@@ -8,7 +8,6 @@ import {Summary} from '../../../app/models/fasten/summary';
 @Component({
     selector: 'report-header',
     templateUrl: './report-header.component.html',
-    styleUrls: ['./report-header.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -19,7 +18,7 @@ export class ReportHeaderComponent implements OnInit {
   @Input() reportHeaderTitle: string = ""
   @Input() reportHeaderSubTitle: string = "Organized by condition and encounters"
   constructor(
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

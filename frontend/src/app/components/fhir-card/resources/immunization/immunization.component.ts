@@ -14,7 +14,6 @@ import { FhirCardComponentInterface } from '../../fhir-card/fhir-card-component-
     selector: 'fhir-immunization',
     templateUrl: './immunization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./immunization.component.scss']
 })
 export class ImmunizationComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: ImmunizationModel

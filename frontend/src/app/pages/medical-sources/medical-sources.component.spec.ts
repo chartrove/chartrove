@@ -274,14 +274,14 @@ describe('MedicalSourcesComponent', () => {
     const first = component.uploadSourceBundleHandler({ addedFiles: [file] });
     const duplicate = component.uploadSourceBundleHandler({ addedFiles: [file] });
     const requests = TestBed.inject(HttpTestingController).match(isManualImport);
-    expect(requests.length).toBe(1);
+    expect(requests).toHaveSize(1);
     for (const request of requests) request.flush({ success: true, data: { id: 'synthetic-source' } });
     await Promise.all([first, duplicate]);
   });
 
   it('ignores an empty accepted-file selection', async () => {
     await expectAsync(component.uploadSourceBundleHandler({ addedFiles: [], rejectedFiles: [] })).toBeResolved();
-    expect(TestBed.inject(HttpTestingController).match(isManualImport).length).toBe(0);
+    expect(TestBed.inject(HttpTestingController).match(isManualImport)).toHaveSize(0);
     expect(component.uploadedFile).toEqual([]);
   });
 
@@ -297,8 +297,8 @@ describe('MedicalSourcesComponent', () => {
     expect(uploadStatus()).toBeNull();
     expect(component.uploadedFile).toEqual([]);
     const http = TestBed.inject(HttpTestingController);
-    expect(http.match(isConversion).length).toBe(0);
-    expect(http.match(isManualImport).length).toBe(0);
+    expect(http.match(isConversion)).toHaveSize(0);
+    expect(http.match(isManualImport)).toHaveSize(0);
   });
 
   it('clears conversion failures without sending a local import', async () => {
@@ -314,7 +314,7 @@ describe('MedicalSourcesComponent', () => {
     expect(uploadStatus()).toBeNull();
     expect(component.uploadedFile).toEqual([]);
     expect(component.uploadErrorMsg).toContain('Error converting file:');
-    expect(http.match(isManualImport).length).toBe(0);
+    expect(http.match(isManualImport)).toHaveSize(0);
   });
 
   it('keeps progress visible through synthetic conversion and the local import', async () => {

@@ -9,7 +9,6 @@ import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-mode
 @Component({
     selector: 'app-resource-detail',
     templateUrl: './resource-detail.component.html',
-    styleUrls: ['./resource-detail.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -23,7 +22,7 @@ export class ResourceDetailComponent implements OnInit {
   resource: ResourceFhir = null
   displayModel: FastenDisplayModel = null
 
-  constructor(private fastenApi: FastenApiService, private router: Router, private route: ActivatedRoute) {
+  constructor(private readonly fastenApi: FastenApiService, private readonly router: Router, private readonly route: ActivatedRoute) {
   }
 
   ngOnInit(): void {

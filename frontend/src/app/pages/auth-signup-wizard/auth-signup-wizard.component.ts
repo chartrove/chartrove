@@ -119,9 +119,9 @@ export class AuthSignupWizardComponent implements OnInit {
   errorMsg: string = ""
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastService: ToastService
+    private readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly toastService: ToastService
   ) { }
 
   async ngOnInit(): Promise<void> {

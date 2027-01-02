@@ -19,7 +19,7 @@ const formatPeriodEndpoint = (value) => value == null || value === ''
 
 export const FORMATTERS = {
   age: (patientDOB: number|string): number => {
-    if (patientDOB == null) { return NaN; }
+    if (patientDOB == null) { return Number.NaN; }
     const dob = typeof patientDOB === 'string' ? new Date(patientDOB) : new Date(patientDOB);
     const today = new Date();
     let age = today.getFullYear() - dob.getFullYear();

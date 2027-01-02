@@ -7,7 +7,6 @@ import {CodableConceptModel} from '../../../../../lib/models/datatypes/codable-c
     selector: 'fhir-codable-concept',
     templateUrl: './codable-concept.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./codable-concept.component.scss']
 })
 export class CodableConceptComponent implements OnInit {
   @Input() codableConcept: CodableConceptModel

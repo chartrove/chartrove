@@ -41,7 +41,7 @@ describe('Source-bound medical record editing', () => {
     const update=jasmine.createSpy('updateResourceText').and.returnValue(of({success:true}));
     const component=new MedicalRecordWizardComponent({} as any,modal as any,{getResourceGraph:()=>of({results:{DiagnosticReport:[report(sourceA),selected]}}),updateResourceText:update} as any);
     component.openEditLabResultsModal({...selected} as any);await Promise.resolve();
-    expect(instance.observations.length).toBe(1);expect(instance.observations[0].source_id).toBe(sourceB);
+    expect(instance.observations).toHaveSize(1);expect(instance.observations[0].source_id).toBe(sourceB);
     expect(update).toHaveBeenCalledOnceWith('Observation','same-observation',sourceB,raw);
   });
 

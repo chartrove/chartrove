@@ -74,7 +74,6 @@ import { MedicationRequestModel } from 'src/lib/models/resources/medication-requ
     ],
     selector: 'app-medical-record-wizard',
     templateUrl: './medical-record-wizard.component.html',
-    styleUrls: ['./medical-record-wizard.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     host: {
         class: 'medical-record-wizard',
@@ -92,8 +91,8 @@ export class MedicalRecordWizardComponent implements OnInit {
 
   constructor(
     public activeModal: NgbActiveModal,
-    private modalService: NgbModal,
-    private fastenApi: FastenApiService,
+    private readonly modalService: NgbModal,
+    private readonly fastenApi: FastenApiService,
   ) {
 
 

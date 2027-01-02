@@ -9,7 +9,7 @@ const DEFAULT_IMAGE_FALLBACK_PATH: string = 'assets/images/no-image.svg';
 export class ImageFallbackDirective {
 
   @Input() imageFallback?: string;
-  constructor(private elementRef: ElementRef) {}
+  constructor(private readonly elementRef: ElementRef) {}
 
   @HostListener('error')
   loadFallbackOnError() {

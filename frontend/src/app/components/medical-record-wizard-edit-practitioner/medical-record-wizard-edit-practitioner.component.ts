@@ -25,7 +25,6 @@ import { AddressModel } from 'src/lib/models/datatypes/address-model';
     selector: 'app-medical-record-wizard-edit-practitioner',
     templateUrl: './medical-record-wizard-edit-practitioner.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-practitioner.component.scss']
 })
 export class MedicalRecordWizardEditPractitionerComponent implements OnInit {
   @Input() debugMode: boolean = false;

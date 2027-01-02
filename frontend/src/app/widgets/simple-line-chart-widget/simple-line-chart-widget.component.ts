@@ -14,7 +14,6 @@ import {PipesModule} from '../../pipes/pipes.module';
     selector: 'simple-line-chart-widget',
     templateUrl: './simple-line-chart-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./simple-line-chart-widget.component.scss']
 })
 export class SimpleLineChartWidgetComponent extends DashboardWidgetComponent<'line'> implements OnInit {
 

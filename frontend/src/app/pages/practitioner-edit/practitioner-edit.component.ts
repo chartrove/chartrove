@@ -37,9 +37,9 @@ export class PractitionerEditPageComponent implements OnInit {
   newPractitionerForm: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private fastenApi: FastenApiService
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+    private readonly fastenApi: FastenApiService
   ) {
     this.initializeForms();
   }

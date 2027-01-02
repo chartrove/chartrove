@@ -25,10 +25,10 @@ export const sourceConnectDesktopTimeout = 24*5000 //wait 2 minutes (5 * 24 = 12
 export class LighthouseService {
 
   constructor(
-    @Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient,
-    private router: Router,
-    private urlSerializer: UrlSerializer,
-    private location: Location,
+    @Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient,
+    private readonly router: Router,
+    private readonly urlSerializer: UrlSerializer,
+    private readonly location: Location,
   ) {}
 
   public storeSourceState(state: string, sourceStateInfo: SourceState) {

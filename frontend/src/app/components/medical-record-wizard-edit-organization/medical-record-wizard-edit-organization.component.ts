@@ -23,7 +23,6 @@ import { AddressModel } from 'src/lib/models/datatypes/address-model';
     selector: 'app-medical-record-wizard-edit-organization',
     templateUrl: './medical-record-wizard-edit-organization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-organization.component.scss']
 })
 export class MedicalRecordWizardEditOrganizationComponent implements OnInit {
   @Input() debugMode: boolean = false;

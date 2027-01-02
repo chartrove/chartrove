@@ -18,7 +18,7 @@ export class DocumentImportComponent implements OnInit, OnDestroy {
   page = 0; pages = 0; error = ''; notice = ''; originalURL = ''; receipt: DocumentReceipt | null = null;
   private controller: AbortController | undefined;
   private subject = ''; private destroyed = false;
-  constructor(private ocr: LocalDocumentOCRService, private api: DocumentImportService, private auth: AuthService) {}
+  constructor(private readonly ocr: LocalDocumentOCRService, private readonly api: DocumentImportService, private readonly auth: AuthService) {}
   async ngOnInit(): Promise<void> {
     if (!this.supported) return;
     try {

@@ -6,7 +6,6 @@ import {loadLocalPDF, OCR_MAX_PIXELS} from '../../../../services/local-document-
 @Component({
   selector: 'fhir-pdf',
   templateUrl: './pdf.component.html',
-  styleUrls: ['./pdf.component.scss']
 })
 export class PdfComponent implements OnChanges, OnDestroy {
   @Input() displayModel: BinaryModel;

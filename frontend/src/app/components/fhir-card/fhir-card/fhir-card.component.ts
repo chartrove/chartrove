@@ -37,7 +37,6 @@ import {PatientComponent} from '../resources/patient/patient.component';
     selector: 'fhir-card',
     changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './fhir-card.component.html',
-    styleUrls: ['./fhir-card.component.scss'],
     standalone: false
 })
 export class FhirCardComponent implements OnInit, OnChanges {

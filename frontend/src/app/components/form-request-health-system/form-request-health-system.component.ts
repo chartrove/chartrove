@@ -6,7 +6,6 @@ import { FastenApiService } from '../../services/fasten-api.service';
 @Component({
     selector: 'app-form-request-health-system',
     templateUrl: './form-request-health-system.component.html',
-    styleUrls: ['./form-request-health-system.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -18,7 +17,7 @@ export class FormRequestHealthSystemComponent implements OnInit {
   errorMsg: string = ""
 
   constructor(
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
     public activeModal: NgbActiveModal,
   ) { }
 
