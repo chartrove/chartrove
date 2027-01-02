@@ -1,6 +1,6 @@
 import {Inject, Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
+import { firstValueFrom, Observable, of, throwError } from 'rxjs';
 import {environment} from '../../environments/environment';
 import { timeout, map, filter, catchError } from 'rxjs/operators';
 import {ResponseWrapper} from '../models/response-wrapper';
@@ -40,85 +40,41 @@ export class LighthouseService {
   }
 
   public searchLighthouseSources(filter: MedicalSourcesFilter): Observable<LighthouseSourceSearch> {
-    if((typeof filter.searchAfter === 'string' || filter.searchAfter instanceof String) && (filter.searchAfter as string).length > 0){
-      filter.searchAfter = (filter.searchAfter as string).split(',')
-    } else {
-      filter.searchAfter = []
-    }
-    if(environment.environment_desktop){
-      filter.app = "fastenhealth.desktop"
-    }
-
-    const endpointUrl = new URL(`${environment.lighthouse_api_endpoint_base}/search`);
-    return this._httpClient.post<ResponseWrapper>(endpointUrl.toString(), filter)
-      .pipe(
-        map((response: ResponseWrapper) => {
-          console.log("Metadata RESPONSE", response)
-          return response.data as LighthouseSourceSearch
-        })
-      );
+    const cursor = filter.searchAfter;
+    const searchAfter = Array.isArray(cursor) ? cursor : cursor ? cursor.split(',') : [];
+    const body = {...filter, searchAfter};
+    if (environment.environment_desktop) body.app = 'fastenhealth.desktop';
+    return this._httpClient.post<ResponseWrapper>(`${environment.lighthouse_api_endpoint_base}/search`, body)
+      .pipe(map(response => response.data as LighthouseSourceSearch));
   }
 
   async getLighthouseSource(endpointId: string): Promise<LighthouseSourceMetadata> {
-    return this._httpClient.get<any>(`${environment.lighthouse_api_endpoint_base}/connect/${endpointId}`)
-      .pipe(
-        map((response: ResponseWrapper) => {
-          return response.data as LighthouseSourceMetadata
-        })
-      ).toPromise();
+    const url = `${environment.lighthouse_api_endpoint_base}/connect/${endpointId}`;
+    const response = await firstValueFrom(this._httpClient.get<ResponseWrapper>(url));
+    return response.data;
   }
 
-  async getLighthouseCatalogBrand(brandIdOrPlatformType: string): Promise<PatientAccessBrand> {
-    if(brandIdOrPlatformType === 'fasten'){
-      return of({
-        id: 'fasten',
-        last_updated: '',
-        portal_ids: [],
-        name: '',
-        platform_type: 'fasten'
-      }).toPromise()
-    } else if (brandIdOrPlatformType === 'manual'){
-      return of({
-        id: 'manual',
-        last_updated: '',
-        portal_ids: [],
-        name: '',
-        platform_type: 'manual'
-      }).toPromise()
+  private async catalog<T>(key: string, id: string): Promise<T> {
+    const url = new URL(`${environment.lighthouse_api_endpoint_base}/catalog`);
+    url.searchParams.set(key, id);
+    const response = await firstValueFrom(this._httpClient.get<ResponseWrapper>(url.toString()));
+    return response.data;
+  }
+
+  async getLighthouseCatalogBrand(id: string): Promise<PatientAccessBrand & {platform_type?: string}> {
+    if (id === 'fasten' || id === 'manual') {
+      return {id, last_updated: '', portal_ids: [], name: '', platform_type: id};
     }
-
-    const catalogUrl = new URL(`${environment.lighthouse_api_endpoint_base}/catalog`);
-    catalogUrl.searchParams.set('brand_id', brandIdOrPlatformType);
-    return this._httpClient.get<any>(catalogUrl.toString())
-      .pipe(
-        map((response: ResponseWrapper) => {
-          return response.data as PatientAccessBrand
-        })
-      ).toPromise();
+    return this.catalog<PatientAccessBrand>('brand_id', id);
   }
 
-  async getLighthouseCatalogPortal(portalId: string): Promise<PatientAccessPortal> {
-    const catalogUrl = new URL(`${environment.lighthouse_api_endpoint_base}/catalog`);
-    catalogUrl.searchParams.set('portal_id', portalId);
-    return this._httpClient.get<any>(catalogUrl.toString())
-      .pipe(
-        map((response: ResponseWrapper) => {
-          return response.data as PatientAccessPortal
-        })
-      ).toPromise();
+  getLighthouseCatalogPortal(id: string): Promise<PatientAccessPortal> {
+    return this.catalog<PatientAccessPortal>('portal_id', id);
   }
 
-  async getLighthouseCatalogEndpoint(endpointId: string): Promise<PatientAccessEndpoint> {
-    const catalogUrl = new URL(`${environment.lighthouse_api_endpoint_base}/catalog`);
-    catalogUrl.searchParams.set('endpoint_id', endpointId);
-    return this._httpClient.get<any>(catalogUrl.toString())
-      .pipe(
-        map((response: ResponseWrapper) => {
-          return response.data as PatientAccessEndpoint
-        })
-      ).toPromise();
+  getLighthouseCatalogEndpoint(id: string): Promise<PatientAccessEndpoint> {
+    return this.catalog<PatientAccessEndpoint>('endpoint_id', id);
   }
-
 
   //DEPRECATED
   // TODO: use the fasten-sources js library

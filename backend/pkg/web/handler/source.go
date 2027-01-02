@@ -311,19 +311,19 @@ func CreateManualSource(c *gin.Context) {
 		databaseRepo,
 		&manualSourceCredential,
 		func(
-			_backgroundJobContext context.Context,
-			_logger *logrus.Entry,
-			_databaseRepo database.DatabaseRepository,
-			_sourceCred *models.SourceCredential,
+			syncContext context.Context,
+			syncLogger *logrus.Entry,
+			syncRepo database.DatabaseRepository,
+			syncSource *models.SourceCredential,
 		) (sourceModels.SourceClient, sourceModels.UpsertSummary, error) {
-			manualSourceClient, err := models.NewProviderSourceClient("", _backgroundJobContext, _logger, _sourceCred)
+			manualSourceClient, err := models.NewProviderSourceClient("", syncContext, syncLogger, syncSource)
 			if err != nil {
 				resultErr := fmt.Errorf("an error occurred while initializing hub client using manual source with credential: %w", err)
 				logger.Errorln(resultErr)
 				return manualSourceClient, sourceModels.UpsertSummary{}, resultErr
 			}
 
-			summary, err := manualSourceClient.SyncAllBundle(_databaseRepo, bundleFile, bundleType)
+			summary, err := manualSourceClient.SyncAllBundle(syncRepo, bundleFile, bundleType)
 			if err != nil {
 				resultErr := fmt.Errorf("an error occurred while processing bundle: %w", err)
 				logger.Errorln(resultErr)
@@ -332,7 +332,7 @@ func CreateManualSource(c *gin.Context) {
 			if origin != nil {
 				// SyncAllBundle may collect resource-write failures without returning
 				// an error. A direct Patient-only snapshot must actually be present.
-				persisted, err := directSMARTPatientExists(_backgroundJobContext, _databaseRepo, _sourceCred.ID.String(), directPatientID)
+				persisted, err := directSMARTPatientExists(syncContext, syncRepo, syncSource.ID.String(), directPatientID)
 				if err != nil {
 					return manualSourceClient, sourceModels.UpsertSummary{}, fmt.Errorf("unable to verify direct SMART snapshot: %w", err)
 				}
