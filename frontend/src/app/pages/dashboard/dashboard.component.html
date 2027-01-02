@@ -146,7 +146,8 @@
       <div class="col-12">
         <h6>Editor Mode</h6>
         <p>Editor mode allows you to reorganize widgets on your dashboard</p>
-        <div (click)="toggleEditableGrid()" [class.on]="!this.gridEditDisabled" class="az-toggle"><span></span></div>
+        <button type="button" aria-label="Editor mode" [attr.aria-pressed]="!gridEditDisabled"
+          (click)="toggleEditableGrid()" [class.on]="!gridEditDisabled" class="az-toggle border-0"><span></span></button>
       </div><!-- col -->
     </div>
     @if (dashboardConfigs?.[selectedDashboardConfigNdx]?.source) {
