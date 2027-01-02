@@ -3,6 +3,7 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 
 	"github.com/fastenhealth/fasten-onprem/backend/pkg"
 	"github.com/fastenhealth/fasten-onprem/backend/pkg/database"
@@ -40,6 +41,18 @@ func CreatePractitioner(c *gin.Context) {
 		return
 	}
 
+	resourceId, ok := request.Resource["id"].(string)
+	if !ok || strings.TrimSpace(resourceId) == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "practitioner must have an id field"})
+		return
+	}
+
+	resourceRaw, err := json.Marshal(request.Resource)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "failed to serialize resource"})
+		return
+	}
+
 	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
@@ -56,18 +69,6 @@ func CreatePractitioner(c *gin.Context) {
 	if err != nil {
 		logger.Errorln("Error creating practitioner source:", err)
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "failed to create source"})
-		return
-	}
-
-	resourceRaw, err := json.Marshal(request.Resource)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": "failed to serialize resource"})
-		return
-	}
-
-	resourceId, ok := request.Resource["id"].(string)
-	if !ok {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": "practitioner must have an id field"})
 		return
 	}
 
@@ -163,64 +164,50 @@ func UpdatePractitioner(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"success": true, "message": "practitioner updated successfully", "resource": true})
 }
 
-func extractPractitionerSortTitle(resource map[string]interface{}) string {
-
-	if names, ok := resource["name"].([]interface{}); ok && len(names) > 0 {
-		if nameObj, ok := names[0].(map[string]interface{}); ok {
-
-			if text, ok := nameObj["text"].(string); ok && text != "" {
-				return text
-			}
-
-			var family, given string
-			if familyName, ok := nameObj["family"].(string); ok {
-				family = familyName
-			}
-			if givenNames, ok := nameObj["given"].([]interface{}); ok && len(givenNames) > 0 {
-				if givenName, ok := givenNames[0].(string); ok {
-					given = givenName
-				}
-			}
-
-			if family != "" && given != "" {
-				return family + ", " + given
-			} else if family != "" {
-				return family
-			}
+func extractPractitionerSortTitle(resource map[string]any) string {
+	if text, _ := resource["name"].(string); text != "" {
+		return text
+	}
+	fallback, _ := resource["full_name"].(string)
+	names, _ := resource["name"].([]any)
+	if len(names) == 0 {
+		return fallback
+	}
+	name, _ := names[0].(map[string]any)
+	if text, _ := name["text"].(string); text != "" {
+		return text
+	}
+	family, _ := name["family"].(string)
+	if family == "" {
+		return fallback
+	}
+	given, _ := name["given"].([]any)
+	if len(given) > 0 {
+		if first, _ := given[0].(string); first != "" {
+			return family + ", " + first
 		}
 	}
-
-	if name, ok := resource["name"].(string); ok && name != "" {
-		return name
-	}
-	if fullName, ok := resource["full_name"].(string); ok && fullName != "" {
-		return fullName
-	}
-
-	return ""
+	return family
 }
 
-func AddPractitionerToFavorites(c *gin.Context) {
-	logger := c.MustGet(pkg.ContextKeyTypeLogger).(*logrus.Entry)
-	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
+type favoriteRequest struct {
+	SourceID     string `json:"source_id" binding:"required"`
+	ResourceType string `json:"resource_type" binding:"required"`
+	ResourceID   string `json:"resource_id" binding:"required"`
+}
 
-	type AddFavoriteRequest struct {
-		SourceID     string `json:"source_id" binding:"required"`
-		ResourceType string `json:"resource_type" binding:"required"`
-		ResourceID   string `json:"resource_id" binding:"required"`
-	}
-
-	var request AddFavoriteRequest
+func bindFavorite(c *gin.Context, databaseRepo database.DatabaseRepository, logger *logrus.Entry) (favoriteRequest, *models.User) {
+	var request favoriteRequest
 	if err := c.ShouldBindJSON(&request); err != nil {
 		logger.Errorln("Error binding request:", err)
 		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": invalidPayloadMessage})
-		return
+		return request, nil
 	}
 
 	// Validate resource type
 	if request.ResourceType != "Practitioner" {
 		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": practitionerOnlyMessage})
-		return
+		return request, nil
 	}
 
 	// Get current user
@@ -228,6 +215,18 @@ func AddPractitionerToFavorites(c *gin.Context) {
 	if err != nil {
 		logger.Errorln(currentUserLogPrefix, err)
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
+		return request, nil
+	}
+
+	return request, currentUser
+}
+
+func AddPractitionerToFavorites(c *gin.Context) {
+	logger := c.MustGet(pkg.ContextKeyTypeLogger).(*logrus.Entry)
+	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
+
+	request, currentUser := bindFavorite(c, databaseRepo, logger)
+	if currentUser == nil {
 		return
 	}
 
@@ -273,35 +272,13 @@ func RemovePractitionerFromFavorites(c *gin.Context) {
 	logger := c.MustGet(pkg.ContextKeyTypeLogger).(*logrus.Entry)
 	databaseRepo := c.MustGet(pkg.ContextKeyTypeDatabase).(database.DatabaseRepository)
 
-	type RemoveFavoriteRequest struct {
-		SourceID     string `json:"source_id" binding:"required"`
-		ResourceType string `json:"resource_type" binding:"required"`
-		ResourceID   string `json:"resource_id" binding:"required"`
-	}
-
-	var request RemoveFavoriteRequest
-	if err := c.ShouldBindJSON(&request); err != nil {
-		logger.Errorln("Error binding request:", err)
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": invalidPayloadMessage})
-		return
-	}
-
-	// Validate resource type
-	if request.ResourceType != "Practitioner" {
-		c.JSON(http.StatusBadRequest, gin.H{"success": false, "error": practitionerOnlyMessage})
-		return
-	}
-
-	// Get current user
-	currentUser, err := databaseRepo.GetCurrentUser(middleware.AuthenticatedRequestContext(c))
-	if err != nil {
-		logger.Errorln(currentUserLogPrefix, err)
-		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "error": currentUserMessage})
+	request, currentUser := bindFavorite(c, databaseRepo, logger)
+	if currentUser == nil {
 		return
 	}
 
 	// Remove from favorites
-	err = databaseRepo.RemoveFavorite(
+	err := databaseRepo.RemoveFavorite(
 		middleware.AuthenticatedRequestContext(c),
 		currentUser.ID.String(),
 		request.SourceID,
