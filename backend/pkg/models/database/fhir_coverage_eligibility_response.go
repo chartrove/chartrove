@@ -87,109 +87,27 @@ func (s *FhirCoverageEligibilityResponse) GetSearchParameters() map[string]strin
 }
 func (s *FhirCoverageEligibilityResponse) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Created
-	createdResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'CoverageEligibilityResponse.created')")
-	if err == nil && createdResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01-02", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006", createdResult.String()); err == nil {
-			s.Created = &t
-		}
-	}
-	// extracting Disposition
-	dispositionResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'CoverageEligibilityResponse.disposition')")
-	if err == nil && dispositionResult.String() != "undefined" {
-		s.Disposition = []byte(dispositionResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Insurer
-	insurerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.insurer')")
-	if err == nil && insurerResult.String() != "undefined" {
-		s.Insurer = []byte(insurerResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Outcome
-	outcomeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.outcome')")
-	if err == nil && outcomeResult.String() != "undefined" {
-		s.Outcome = []byte(outcomeResult.String())
-	}
-	// extracting Request
-	requestResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.request')")
-	if err == nil && requestResult.String() != "undefined" {
-		s.Request = []byte(requestResult.String())
-	}
-	// extracting Requestor
-	requestorResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.requestor')")
-	if err == nil && requestorResult.String() != "undefined" {
-		s.Requestor = []byte(requestorResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
+	extractSearchParameter(vm, &s.Created, "extractDateSearchParameters(fhirResource, 'CoverageEligibilityResponse.created')")
+	extractSearchParameter(vm, &s.Disposition, "extractStringSearchParameters(fhirResource, 'CoverageEligibilityResponse.disposition')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.identifier')")
+	extractSearchParameter(vm, &s.Insurer, "extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.insurer')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Outcome, "extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.outcome')")
+	extractSearchParameter(vm, &s.Request, "extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.request')")
+	extractSearchParameter(vm, &s.Requestor, "extractReferenceSearchParameters(fhirResource, 'CoverageEligibilityResponse.requestor')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'CoverageEligibilityResponse.status')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
 	return nil
 }
 

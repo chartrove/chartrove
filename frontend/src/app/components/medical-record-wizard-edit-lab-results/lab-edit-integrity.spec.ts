@@ -54,7 +54,7 @@ describe('Lab editor record identity and field integrity', () => {
     const c=await editor([observation(A,'same-id','synthetic-code-2',1),observation(B,'same-id','synthetic-code-2',2)]);
     c.onFormReady(); util.getFormFHIRData.and.returnValue(bundle('synthetic-code-2',3)); c.submit();
     expect(modal.close).toHaveBeenCalledTimes(1);
-    const plan=modal.close.calls.mostRecent().args[0]; expect(plan.length).toBe(1);
+    const plan=modal.close.calls.mostRecent().args[0]; expect(plan).toHaveSize(1);
     expect(plan[0].observation.source_id).toBe(B);
   });
   it('preserves original identity, date, references, notes and exact unrelated decimals',async()=>{

@@ -31,8 +31,8 @@
       @if (!showExternalIdP) {
         <form  (ngSubmit)="signinSubmit()" #userForm="ngForm">
           <div class="mb-3">
-            <label>Username</label>
-            <input [(ngModel)]="existingUser.username" name="username" #username="ngModel" required autocapitalize="none" minlength="2" type="text" class="form-control" placeholder="Enter your username">
+            <label for="auth-signin-username">Username</label>
+            <input id="auth-signin-username" [(ngModel)]="existingUser.username" name="username" #username="ngModel" required autocapitalize="none" minlength="2" type="text" class="form-control" placeholder="Enter your username">
             @if (username.invalid && (username.dirty || username.touched)) {
               <div class="alert alert-danger">
                 @if (username.errors?.['required']) {
@@ -49,8 +49,8 @@
             }
           </div><!-- form-group -->
           <div class="mb-3">
-            <label>Password</label>
-            <input [(ngModel)]="existingUser.password" name="password" #password="ngModel" required minlength="8" type="password" class="form-control" placeholder="Enter your password">
+            <label for="auth-signin-password">Password</label>
+            <input id="auth-signin-password" [(ngModel)]="existingUser.password" name="password" #password="ngModel" required minlength="8" type="password" class="form-control" placeholder="Enter your password">
             @if (password.invalid && (password.dirty || password.touched)) {
               <div class="alert alert-danger">
                 @if (password.errors?.['required']) {

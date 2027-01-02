@@ -40,7 +40,7 @@ export class DicomComponent implements AfterViewInit, OnDestroy {
   tagsPage = 1;
   tagsPageSize = 10;
 
-  constructor(private modalService: NgbModal) {}
+  constructor(private readonly modalService: NgbModal) {}
 
   ngAfterViewInit(): void {
     // The layer container must exist before the library creates its views.

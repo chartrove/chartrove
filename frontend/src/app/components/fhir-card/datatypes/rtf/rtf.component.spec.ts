@@ -103,7 +103,7 @@ describe('RtfComponent', () => {
     const detachedRoot = pair.nativeElement.querySelector('fhir-rtf') as HTMLElement;
     pair.componentInstance.showFirst = false;
     pair.detectChanges();
-    expect(pair.nativeElement.querySelectorAll('fhir-rtf').length).toBe(1);
+    expect(pair.nativeElement.querySelectorAll('fhir-rtf')).toHaveSize(1);
     expect(detachedRoot.isConnected).toBeFalse();
     const active = pair.nativeElement.querySelector('fhir-rtf') as HTMLElement;
     try {

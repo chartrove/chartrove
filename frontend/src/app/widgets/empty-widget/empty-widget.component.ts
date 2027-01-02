@@ -7,7 +7,6 @@ import {RouterModule} from '@angular/router';
     selector: 'empty-widget',
     templateUrl: './empty-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./empty-widget.component.scss']
 })
 export class EmptyWidgetComponent implements OnInit {
 

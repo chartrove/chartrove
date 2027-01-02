@@ -1,3 +1,4 @@
+import codingSystems from '../../lib/models/coding-systems.json';
 import options from './clinical-search-options.json';
 import {Inject, Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -135,7 +136,7 @@ export class NlmClinicalTableSearchService {
               id: response[1][ndx],
               text: panelName,
               identifier: [{
-                system: 'http://loinc.org',
+                system: codingSystems.loinc,
                 code: response[1][ndx],
                 display: panelName
               }]
@@ -187,7 +188,7 @@ export class NlmClinicalTableSearchService {
                 type: {
                   coding: [
                     {
-                      system: "http://terminology.hl7.org/CodeSystem/v2-0203",
+                      system: codingSystems.identifierType,
                       code: "NPI"
                     }
                   ]
@@ -199,7 +200,7 @@ export class NlmClinicalTableSearchService {
                 id: item[4],
                 text: item[2],
                 identifier: [{
-                  system: 'http://nucc.org/provider-taxonomy',
+                  system: codingSystems.nucc,
                   code: item[4],
                   display: item[2],
                 }]

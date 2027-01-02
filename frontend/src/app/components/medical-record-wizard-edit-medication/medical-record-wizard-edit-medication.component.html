@@ -20,25 +20,25 @@
           <app-nlm-typeahead formControlName="data" searchType="Medication" [debugMode]="debugMode"></app-nlm-typeahead>
         </div><!-- col -->
         <div class="col-lg-4 mg-t-10 mg-lg-t-0">
-          <p class="mg-b-10">Status<span ngbTooltip="required" class="text-danger">*</span></p>
-          <select formControlName="status" class="form-control">
+          <label for="edit-medication-status" class="mg-b-10">Status<span ngbTooltip="required" class="text-danger">*</span></label>
+          <select id="edit-medication-status" formControlName="status" class="form-control">
             <option value="" hidden selected>Select Status</option>
             <option value="active">Active</option>
             <option value="stopped">Stopped</option>
           </select>
         </div><!-- col -->
         <div class="col-lg-4 mg-t-10 mg-lg-t-0">
-          <p class="mg-b-10">Dosage</p>
-          <input formControlName="dosage" class="form-control" placeholder="Input box" type="text">
+          <label for="edit-medication-dosage" class="mg-b-10">Dosage</label>
+          <input id="edit-medication-dosage" formControlName="dosage" class="form-control" placeholder="Input box" type="text">
         </div><!-- col -->
         <div class="col-lg-4 mg-t-10 mg-lg-t-0">
-          <p class="mg-b-10">Started<span ngbTooltip="required" class="text-danger">*</span></p>
-          <input formControlName="started" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker
+          <label for="edit-medication-started" class="mg-b-10">Started<span ngbTooltip="required" class="text-danger">*</span></label>
+          <input id="edit-medication-started" formControlName="started" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker
             #ds="ngbDatepicker" (click)="ds.toggle()">
         </div><!-- col -->
         <div class="col-lg-4 mg-t-10 mg-lg-t-0">
-          <p class="mg-b-10">Prescribing Practitioner<span ngbTooltip="required" class="text-danger">*</span></p>
-          <select class="form-control" formControlName="requester">
+          <label for="edit-medication-requester" class="mg-b-10">Prescribing Practitioner<span ngbTooltip="required" class="text-danger">*</span></label>
+          <select id="edit-medication-requester" class="form-control" formControlName="requester">
             <option value="" hidden selected>Select Practitioner</option>
 
             @for (practitioner of practitioners; track practitioner; let i = $index) {
@@ -51,8 +51,8 @@
       </div><!-- row -->
       <div class="row row-sm mg-t-20">
         <div class="col-lg">
-          <p class="mg-b-10">Instructions</p>
-          <textarea formControlName="instructions" rows="3" class="form-control" placeholder="Textarea"></textarea>
+          <label for="edit-medication-instructions" class="mg-b-10">Instructions</label>
+          <textarea id="edit-medication-instructions" formControlName="instructions" rows="3" class="form-control" placeholder="Textarea"></textarea>
         </div><!-- col -->
       </div><!-- row -->
     </div>

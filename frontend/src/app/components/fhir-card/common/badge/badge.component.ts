@@ -4,7 +4,6 @@ import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
   selector: 'fhir-ui-badge',
   templateUrl: './badge.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./badge.component.scss']
 })
 export class BadgeComponent implements OnInit {
   @Input() status: string = ""

@@ -5,8 +5,6 @@ import { NlmTypeaheadComponent } from '../nlm-typeahead/nlm-typeahead.component'
 import { HighlightModule } from 'ngx-highlightjs';
 import { NgbActiveModal, NgbDatepickerModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { FhirDatatableModule } from '../fhir-datatable/fhir-datatable.module';
-import { FastenApiService } from '../../services/fasten-api.service';
-import { EncounterModel } from '../../../lib/models/resources/encounter-model';
 import { OrganizationModel, PractitionerModel, ProcedureModel } from 'src/lib/public-api';
 import { NlmSearchResults } from 'src/app/services/nlm-clinical-table-search.service';
 import { generateReferenceUriFromResourceOrReference } from 'src/lib/utils/bundle_references';
@@ -26,7 +24,6 @@ import { generateReferenceUriFromResourceOrReference } from 'src/lib/utils/bundl
     selector: 'app-medical-record-wizard-edit-procedure',
     templateUrl: './medical-record-wizard-edit-procedure.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-procedure.component.scss']
 })
 export class MedicalRecordWizardEditProcedureComponent implements OnInit {
   @Input() debugMode: boolean = false

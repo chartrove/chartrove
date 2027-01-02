@@ -10,7 +10,6 @@ import {
   Type,
   ViewChild
 } from '@angular/core';
-import {BinaryModel} from '../../../../lib/models/resources/binary-model';
 import {FhirCardOutletDirective} from './fhir-card-outlet.directive';
 
 import {ResourceType} from '../../../../lib/models/constants';
@@ -38,7 +37,6 @@ import {PatientComponent} from '../resources/patient/patient.component';
     selector: 'fhir-card',
     changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './fhir-card.component.html',
-    styleUrls: ['./fhir-card.component.scss'],
     standalone: false
 })
 export class FhirCardComponent implements OnInit, OnChanges {

@@ -22,7 +22,7 @@
               <canvas baseChart [type]="'doughnut'" [datasets]="[chartDataset]" [labels]="chartLabels" [options]="chartOptions" height="45"></canvas>
             </div>
             <div>
-              <label>{{chartDataset.label}}</label>
+              <span>{{chartDataset.label}}</span>
               <h4>{{chartDataset | datasetLatestEntry: 0:'value'  }}</h4>
             </div>
           </div>

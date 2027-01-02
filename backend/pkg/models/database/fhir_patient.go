@@ -239,187 +239,41 @@ func (s *FhirPatient) GetSearchParameters() map[string]string {
 }
 func (s *FhirPatient) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Active
-	activeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.active')")
-	if err == nil && activeResult.String() != "undefined" {
-		s.Active = []byte(activeResult.String())
-	}
-	// extracting Address
-	addressResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.address | Person.address | Practitioner.address | RelatedPerson.address')")
-	if err == nil && addressResult.String() != "undefined" {
-		s.Address = []byte(addressResult.String())
-	}
-	// extracting AddressCity
-	addressCityResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.address.city | Person.address.city | Practitioner.address.city | RelatedPerson.address.city')")
-	if err == nil && addressCityResult.String() != "undefined" {
-		s.AddressCity = []byte(addressCityResult.String())
-	}
-	// extracting AddressCountry
-	addressCountryResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.address.country | Person.address.country | Practitioner.address.country | RelatedPerson.address.country')")
-	if err == nil && addressCountryResult.String() != "undefined" {
-		s.AddressCountry = []byte(addressCountryResult.String())
-	}
-	// extracting AddressPostalcode
-	addressPostalcodeResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.address.postalCode | Person.address.postalCode | Practitioner.address.postalCode | RelatedPerson.address.postalCode')")
-	if err == nil && addressPostalcodeResult.String() != "undefined" {
-		s.AddressPostalcode = []byte(addressPostalcodeResult.String())
-	}
-	// extracting AddressState
-	addressStateResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.address.state | Person.address.state | Practitioner.address.state | RelatedPerson.address.state')")
-	if err == nil && addressStateResult.String() != "undefined" {
-		s.AddressState = []byte(addressStateResult.String())
-	}
-	// extracting AddressUse
-	addressUseResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.address.use | Person.address.use | Practitioner.address.use | RelatedPerson.address.use')")
-	if err == nil && addressUseResult.String() != "undefined" {
-		s.AddressUse = []byte(addressUseResult.String())
-	}
-	// extracting Birthdate
-	birthdateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Patient.birthDate | Person.birthDate | RelatedPerson.birthDate')")
-	if err == nil && birthdateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, birthdateResult.String()); err == nil {
-			s.Birthdate = &t
-		} else if t, err = time.Parse("2006-01-02", birthdateResult.String()); err == nil {
-			s.Birthdate = &t
-		} else if t, err = time.Parse("2006-01", birthdateResult.String()); err == nil {
-			s.Birthdate = &t
-		} else if t, err = time.Parse("2006", birthdateResult.String()); err == nil {
-			s.Birthdate = &t
-		}
-	}
-	// extracting DeathDate
-	deathDateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, '(Patient.deceasedDateTime)')")
-	if err == nil && deathDateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, deathDateResult.String()); err == nil {
-			s.DeathDate = &t
-		} else if t, err = time.Parse("2006-01-02", deathDateResult.String()); err == nil {
-			s.DeathDate = &t
-		} else if t, err = time.Parse("2006-01", deathDateResult.String()); err == nil {
-			s.DeathDate = &t
-		} else if t, err = time.Parse("2006", deathDateResult.String()); err == nil {
-			s.DeathDate = &t
-		}
-	}
-	// extracting Deceased
-	deceasedResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.deceased.exists() and Patient.deceased != false')")
-	if err == nil && deceasedResult.String() != "undefined" {
-		s.Deceased = []byte(deceasedResult.String())
-	}
-	// extracting Email
-	emailResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.telecom.where(system='email') | Person.telecom.where(system='email') | Practitioner.telecom.where(system='email') | PractitionerRole.telecom.where(system='email') | RelatedPerson.telecom.where(system='email')')")
-	if err == nil && emailResult.String() != "undefined" {
-		s.Email = []byte(emailResult.String())
-	}
-	// extracting Family
-	familyResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.name.family | Practitioner.name.family')")
-	if err == nil && familyResult.String() != "undefined" {
-		s.Family = []byte(familyResult.String())
-	}
-	// extracting Gender
-	genderResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.gender | Person.gender | Practitioner.gender | RelatedPerson.gender')")
-	if err == nil && genderResult.String() != "undefined" {
-		s.Gender = []byte(genderResult.String())
-	}
-	// extracting GeneralPractitioner
-	generalPractitionerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Patient.generalPractitioner')")
-	if err == nil && generalPractitionerResult.String() != "undefined" {
-		s.GeneralPractitioner = []byte(generalPractitionerResult.String())
-	}
-	// extracting Given
-	givenResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.name.given | Practitioner.name.given')")
-	if err == nil && givenResult.String() != "undefined" {
-		s.Given = []byte(givenResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting Link
-	linkResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Patient.link.other')")
-	if err == nil && linkResult.String() != "undefined" {
-		s.Link = []byte(linkResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Name
-	nameResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.name')")
-	if err == nil && nameResult.String() != "undefined" {
-		s.Name = []byte(nameResult.String())
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Organization
-	organizationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Patient.managingOrganization')")
-	if err == nil && organizationResult.String() != "undefined" {
-		s.Organization = []byte(organizationResult.String())
-	}
-	// extracting Phone
-	phoneResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.telecom.where(system='phone') | Person.telecom.where(system='phone') | Practitioner.telecom.where(system='phone') | PractitionerRole.telecom.where(system='phone') | RelatedPerson.telecom.where(system='phone')')")
-	if err == nil && phoneResult.String() != "undefined" {
-		s.Phone = []byte(phoneResult.String())
-	}
-	// extracting Phonetic
-	phoneticResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Patient.name | Person.name | Practitioner.name | RelatedPerson.name')")
-	if err == nil && phoneticResult.String() != "undefined" {
-		s.Phonetic = []byte(phoneticResult.String())
-	}
-	// extracting Telecom
-	telecomResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Patient.telecom | Person.telecom | Practitioner.telecom | PractitionerRole.telecom | RelatedPerson.telecom')")
-	if err == nil && telecomResult.String() != "undefined" {
-		s.Telecom = []byte(telecomResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
+	extractSearchParameter(vm, &s.Active, "extractTokenSearchParameters(fhirResource, 'Patient.active')")
+	extractSearchParameter(vm, &s.Address, "extractStringSearchParameters(fhirResource, 'Patient.address | Person.address | Practitioner.address | RelatedPerson.address')")
+	extractSearchParameter(vm, &s.AddressCity, "extractStringSearchParameters(fhirResource, 'Patient.address.city | Person.address.city | Practitioner.address.city | RelatedPerson.address.city')")
+	extractSearchParameter(vm, &s.AddressCountry, "extractStringSearchParameters(fhirResource, 'Patient.address.country | Person.address.country | Practitioner.address.country | RelatedPerson.address.country')")
+	extractSearchParameter(vm, &s.AddressPostalcode, "extractStringSearchParameters(fhirResource, 'Patient.address.postalCode | Person.address.postalCode | Practitioner.address.postalCode | RelatedPerson.address.postalCode')")
+	extractSearchParameter(vm, &s.AddressState, "extractStringSearchParameters(fhirResource, 'Patient.address.state | Person.address.state | Practitioner.address.state | RelatedPerson.address.state')")
+	extractSearchParameter(vm, &s.AddressUse, "extractTokenSearchParameters(fhirResource, 'Patient.address.use | Person.address.use | Practitioner.address.use | RelatedPerson.address.use')")
+	extractSearchParameter(vm, &s.Birthdate, "extractDateSearchParameters(fhirResource, 'Patient.birthDate | Person.birthDate | RelatedPerson.birthDate')")
+	extractSearchParameter(vm, &s.DeathDate, "extractDateSearchParameters(fhirResource, '(Patient.deceasedDateTime)')")
+	extractSearchParameter(vm, &s.Deceased, "extractTokenSearchParameters(fhirResource, 'Patient.deceased.exists() and Patient.deceased != false')")
+	extractSearchParameter(vm, &s.Email, "extractTokenSearchParameters(fhirResource, 'Patient.telecom.where(system='email') | Person.telecom.where(system='email') | Practitioner.telecom.where(system='email') | PractitionerRole.telecom.where(system='email') | RelatedPerson.telecom.where(system='email')')")
+	extractSearchParameter(vm, &s.Family, "extractStringSearchParameters(fhirResource, 'Patient.name.family | Practitioner.name.family')")
+	extractSearchParameter(vm, &s.Gender, "extractTokenSearchParameters(fhirResource, 'Patient.gender | Person.gender | Practitioner.gender | RelatedPerson.gender')")
+	extractSearchParameter(vm, &s.GeneralPractitioner, "extractReferenceSearchParameters(fhirResource, 'Patient.generalPractitioner')")
+	extractSearchParameter(vm, &s.Given, "extractStringSearchParameters(fhirResource, 'Patient.name.given | Practitioner.name.given')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'Patient.identifier')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.Link, "extractReferenceSearchParameters(fhirResource, 'Patient.link.other')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Name, "extractStringSearchParameters(fhirResource, 'Patient.name')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Organization, "extractReferenceSearchParameters(fhirResource, 'Patient.managingOrganization')")
+	extractSearchParameter(vm, &s.Phone, "extractTokenSearchParameters(fhirResource, 'Patient.telecom.where(system='phone') | Person.telecom.where(system='phone') | Practitioner.telecom.where(system='phone') | PractitionerRole.telecom.where(system='phone') | RelatedPerson.telecom.where(system='phone')')")
+	extractSearchParameter(vm, &s.Phonetic, "extractStringSearchParameters(fhirResource, 'Patient.name | Person.name | Practitioner.name | RelatedPerson.name')")
+	extractSearchParameter(vm, &s.Telecom, "extractTokenSearchParameters(fhirResource, 'Patient.telecom | Person.telecom | Practitioner.telecom | PractitionerRole.telecom | RelatedPerson.telecom')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
 	return nil
 }
 

@@ -142,7 +142,7 @@
           </h6>
           <div id="rawQrCodeDataCollapse" [ngbCollapse]="isRawQrCodeCollapsed">
             <div class="input-group mt-3">
-              <textarea class="form-control font-monospace" rows="5" readonly [value]="qrCodeData"></textarea>
+              <textarea aria-label="Device pairing data" class="form-control font-monospace" rows="5" readonly [value]="qrCodeData"></textarea>
               <button class="btn btn-outline-secondary" type="button" (click)="copyRawQR()">
                 <i class="fas fa-copy"></i> Copy
               </button>

@@ -3,7 +3,7 @@ import {TableRowItem} from './table-row-item';
 import {FastenDisplayModel} from '../../../../../lib/models/fasten/fasten-display-model';
 import {CommonModule} from "@angular/common";
 import {CodingComponent} from "../../datatypes/coding/coding.component";
-import {Router, RouterModule} from "@angular/router";
+import { RouterModule } from "@angular/router";
 import {CodableConceptComponent} from '../../datatypes/codable-concept/codable-concept.component';
 
 @Component({
@@ -12,7 +12,6 @@ import {CodableConceptComponent} from '../../datatypes/codable-concept/codable-c
     selector: 'fhir-ui-table',
     templateUrl: './table.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./table.component.scss']
 })
 export class TableComponent implements OnInit {
   @Input() tableData: TableRowItem[] = []

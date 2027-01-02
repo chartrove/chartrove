@@ -1,3 +1,4 @@
+import codingSystems from '../../../../../lib/models/coding-systems.json';
 import {ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {FhirCardEditableComponentInterface} from '../../fhir-card/fhir-card-component-interface';
 import {TableRowItem, TableRowItemDataType} from '../../common/table/table-row-item';
@@ -15,7 +16,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-procedure',
     templateUrl: './procedure.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./procedure.component.scss']
 })
 export class ProcedureComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: ProcedureModel | null
@@ -36,9 +36,9 @@ export class ProcedureComponent implements OnInit, FhirCardEditableComponentInte
 
   ngOnInit(): void {
 
-    //medline only supports CPT procedure codes - "http://www.ama-assn.org/go/cpt", "2.16.840.1.113883.6.12"
+    //medline only supports CPT procedure codes - codingSystems.cpt, "2.16.840.1.113883.6.12"
     for(let coding of this.displayModel?.coding ?? []){
-      if(coding.system == "http://www.ama-assn.org/go/cpt" ||  coding.system == "2.16.840.1.113883.6.12"){
+      if(coding.system == codingSystems.cpt ||  coding.system == "2.16.840.1.113883.6.12"){
         this.resourceCode = coding.code
         this.resourceCodeSystem = coding.system
         break

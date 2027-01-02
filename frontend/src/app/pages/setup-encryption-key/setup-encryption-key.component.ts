@@ -25,10 +25,10 @@ export class SetupEncryptionKeyComponent implements OnInit, OnDestroy {
   private operationEpoch = 0;
 
   constructor(
-    private fb: FormBuilder,
-    private fastenService: FastenApiService,
-    private router: Router,
-    private cdRef: ChangeDetectorRef,
+    private readonly fb: FormBuilder,
+    private readonly fastenService: FastenApiService,
+    private readonly router: Router,
+    private readonly cdRef: ChangeDetectorRef,
   ) {}
 
   private async sleep(ms: number): Promise<void> {

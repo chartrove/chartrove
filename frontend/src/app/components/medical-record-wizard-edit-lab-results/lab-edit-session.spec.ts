@@ -14,7 +14,7 @@ describe('Lab value-only editing session',()=>{
   for(const [field,type,oldValue,newValue] of [['valueInteger','INT',0,3],['valueBoolean','BL',false,true],['valueString','ST','before','after']] as const) {
     it(`preserves ${field} zero/false values and unrelated precision`,()=>{
       const session=ready(record(`"${field}":${JSON.stringify(oldValue)}`),{[field]:oldValue},type);
-      const edits=session.plan(bundle({[field]:newValue}));expect(edits.length).toBe(1);
+      const edits=session.plan(bundle({[field]:newValue}));expect(edits).toHaveSize(1);
       expect(edits[0].resourceRawText).toContain('1.000000000000000001');
       expect(JSON.parse(edits[0].resourceRawText)[field]).toBe(newValue);
       expect(JSON.parse(edits[0].resourceRawText).note[0].text).toBe('Do not change');

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Optional, Output, Self, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import { Component, Input, Optional, Self, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import {merge, Observable, ObservableInput, of, Subject} from 'rxjs';
 import {catchError, debounceTime, distinctUntilChanged, filter, switchMap, tap} from 'rxjs/operators';
 import {NlmClinicalTableSearchService, NlmSearchResults} from '../../services/nlm-clinical-table-search.service';
@@ -43,7 +43,6 @@ export enum NlmSearchType {
     ],
     selector: 'app-nlm-typeahead',
     templateUrl: './nlm-typeahead.component.html',
-    styleUrls: ['./nlm-typeahead.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
     // {
@@ -59,6 +58,7 @@ export enum NlmSearchType {
     ]
 })
 export class NlmTypeaheadComponent implements ControlValueAccessor {
+  @Input() inputId?: string;
   @Input() searchType: NlmSearchType = NlmSearchType.Condition;
   @Input() debugMode: Boolean = false; //if true, will show the debug panel
   @Input() openOnFocus: Boolean = false; //if true, will display results on focus
@@ -78,7 +78,7 @@ export class NlmTypeaheadComponent implements ControlValueAccessor {
   touched = false;
   disabled = false;
 
-  constructor(@Self() @Optional() public control: NgControl, private nlmClinicalTableSearchService: NlmClinicalTableSearchService) {
+  constructor(@Self() @Optional() public control: NgControl, private readonly nlmClinicalTableSearchService: NlmClinicalTableSearchService) {
     this.control && (this.control.valueAccessor = this);
   }
 

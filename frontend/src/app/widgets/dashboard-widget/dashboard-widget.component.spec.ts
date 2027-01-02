@@ -93,9 +93,9 @@ describe('DashboardWidgetComponent', () => {
           ['2017-05-22T12:22:44-04:00'],
           ['2018-05-28T12:22:44-04:00'],
         ])
-        expect(component.chartDatasets.length).toBe(1)
+        expect(component.chartDatasets).toHaveSize(1)
         // @ts-ignore
-        expect(component.chartDatasets[0].data.length).toBe(10)
+        expect(component.chartDatasets[0].data).toHaveSize(10)
         expect(component.chartDatasets[0].data.length).toBe(component.chartLabels.length)
       });
 
@@ -173,10 +173,10 @@ describe('DashboardWidgetComponent', () => {
           'd591e8f1-744b-464a-99ab-9131b970863c',
           'd660e444-49a6-4633-a761-e95b12a5a8eb',
         ])
-        expect(component.chartDatasets.length).toBe(2)
+        expect(component.chartDatasets).toHaveSize(2)
         // // @ts-ignore
-        expect(component.chartDatasets[0].data.length).toBe(22)
-        expect(component.chartDatasets[1].data.length).toBe(16)
+        expect(component.chartDatasets[0].data).toHaveSize(22)
+        expect(component.chartDatasets[1].data).toHaveSize(16)
         // expect(component.chartDatasets.length).toBe(component.chartLabels.length)
       });
 
@@ -241,9 +241,9 @@ describe('DashboardWidgetComponent', () => {
           '92b439da-6fdd-48e5-aa8d-b0543f840a1b',
           'd9a7c76f-dfe4-41c6-9924-82a405613f44',
         ])
-        expect(component.chartDatasets.length).toBe(1)
+        expect(component.chartDatasets).toHaveSize(1)
         // // @ts-ignore
-        expect(component.chartDatasets[0].data.length).toBe(18)
+        expect(component.chartDatasets[0].data).toHaveSize(18)
         // expect(component.chartDatasets.length).toBe(component.chartLabels.length)
       });
 

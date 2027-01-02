@@ -5,7 +5,6 @@ import {attributeXTime} from './utils';
 @Component({
     selector: 'fhir-datatable-medication-administration',
     templateUrl: './datatable-generic-resource.component.html',
-    styleUrls: ['./datatable-generic-resource.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

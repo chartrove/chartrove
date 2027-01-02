@@ -84,7 +84,7 @@ describe('Published LForms lab export contract', () => {
     expect(result.text).toContain('Synthetic value');expect(result.validity).toBeNull();
     session.capture(result.before);
     expect(session.plan(result.before)).toEqual([]);
-    const edits=session.plan(result.after);expect(edits.length).toBe(1);
+    const edits=session.plan(result.after);expect(edits).toHaveSize(1);
     expect(edits[0].resourceRawText).toContain('0.1234567890123456789');
     const json=JSON.parse(edits[0].resourceRawText);
     expect(json.id).toBe('synthetic-original');expect(json.valueQuantity.value).toBe(3.5);
@@ -124,7 +124,7 @@ describe('Published LForms lab export contract', () => {
         const bundle = bundles[i];
         expect(bundle.resourceType).toBe('Bundle');
         expect(bundle.type).toBe('transaction');
-        expect(bundle.entry.length).toBe(3);
+        expect(bundle.entry).toHaveSize(3);
         const resources = bundle.entry.map(entry => entry.resource);
         const report = resources.find(resource => resource.resourceType === 'DiagnosticReport');
         const observations = resources.filter(resource => resource.resourceType === 'Observation');

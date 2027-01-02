@@ -98,32 +98,32 @@
                       <app-nlm-typeahead formControlName="data" searchType="Medication" [debugMode]="debugMode"></app-nlm-typeahead>
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
-                      <p class="mg-b-10">Status<span ngbTooltip="required" class="text-danger">*</span></p>
-                      <select formControlName="status" class="form-control">
+                      <label for="medication-status-{{i}}" class="mg-b-10">Status<span ngbTooltip="required" class="text-danger">*</span></label>
+                      <select id="medication-status-{{i}}" formControlName="status" class="form-control">
                         <option value="" hidden selected>Select Status</option>
                         <option value="active">Active</option>
                         <option value="stopped">Stopped</option>
                       </select>
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
-                      <p class="mg-b-10">Dosage</p>
-                      <input formControlName="dosage" class="form-control" placeholder="Input box" type="text">
+                      <label for="medication-dosage-{{i}}" class="mg-b-10">Dosage</label>
+                      <input id="medication-dosage-{{i}}" formControlName="dosage" class="form-control" placeholder="Input box" type="text">
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
-                      <p class="mg-b-10">Started<span ngbTooltip="required" class="text-danger">*</span></p>
-                      <input formControlName="started" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #ds="ngbDatepicker" (click)="ds.toggle()">
+                      <label for="medication-started-{{i}}" class="mg-b-10">Started<span ngbTooltip="required" class="text-danger">*</span></label>
+                      <input id="medication-started-{{i}}" formControlName="started" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #ds="ngbDatepicker" (click)="ds.toggle()">
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
-                      <p class="mg-b-10">Stopped</p>
-                      <input [minDate]="medicationGroup.get('started').value" formControlName="stopped" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #dstop="ngbDatepicker" (click)="dstop.toggle()">
+                      <label for="medication-stopped-{{i}}" class="mg-b-10">Stopped</label>
+                      <input id="medication-stopped-{{i}}" [minDate]="medicationGroup.get('started').value" formControlName="stopped" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #dstop="ngbDatepicker" (click)="dstop.toggle()">
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
                       <p class="mg-b-10">Why Stopped</p>
                       <app-nlm-typeahead formControlName="whystopped" searchType="MedicationWhyStopped" [debugMode]="debugMode"></app-nlm-typeahead>
                     </div><!-- col -->
                     <div class="col-lg-3 mg-t-10 mg-lg-t-0">
-                      <p class="mg-b-10">Prescribing Practitioner<span ngbTooltip="required" class="text-danger">*</span></p>
-                      <select class="form-control" formControlName="requester">
+                      <label for="medication-requester-{{i}}" class="mg-b-10">Prescribing Practitioner<span ngbTooltip="required" class="text-danger">*</span></label>
+                      <select id="medication-requester-{{i}}" class="form-control" formControlName="requester">
                         <option value="" hidden selected>Select Practitioner</option>
                         <option value="" (click)="openPractitionerModal(medicationGroup, 'requester')">New Practitioner</option>
                         @if (existingEncounter?.related_resources?.['Practitioner']?.length) {
@@ -147,8 +147,8 @@
                   </div><!-- row -->
                   <div class="row row-sm mg-t-20">
                     <div class="col-lg">
-                      <p class="mg-b-10">Instructions</p>
-                      <textarea formControlName="instructions" rows="3" class="form-control" placeholder="Textarea"></textarea>
+                      <label for="medication-instructions-{{i}}" class="mg-b-10">Instructions</label>
+                      <textarea id="medication-instructions-{{i}}" formControlName="instructions" rows="3" class="form-control" placeholder="Textarea"></textarea>
                     </div><!-- col -->
                   </div><!-- row -->
                   <div class="row row-sm mg-t-20">
@@ -224,12 +224,12 @@
                     <app-nlm-typeahead formControlName="data" searchType="Procedure" [debugMode]="debugMode"></app-nlm-typeahead>
                   </div><!-- col -->
                   <div class="col-lg-4 mg-t-10 mg-lg-t-0">
-                    <p class="mg-b-10">When done<span ngbTooltip="required" class="text-danger">*</span></p>
-                    <input formControlName="whendone" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #dwd="ngbDatepicker" (click)="dwd.toggle()">
+                    <label for="procedure-whendone-{{i}}" class="mg-b-10">When done<span ngbTooltip="required" class="text-danger">*</span></label>
+                    <input id="procedure-whendone-{{i}}" formControlName="whendone" class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker #dwd="ngbDatepicker" (click)="dwd.toggle()">
                   </div><!-- col -->
                   <div class="col-lg-6 mg-t-10 mg-lg-t-0">
-                    <p class="mg-b-10">Performed By</p>
-                    <select class="form-control" formControlName="performer">
+                    <label for="procedure-performer-{{i}}" class="mg-b-10">Performed By</label>
+                    <select id="procedure-performer-{{i}}" class="form-control" formControlName="performer">
                       <option value="" hidden selected>Select Practitioner</option>
                       <option value="" (click)="openPractitionerModal(procedureGroup, 'performer')">New Practitioner</option>
                       @if (existingEncounter?.related_resources?.['Practitioner']?.length) {
@@ -251,8 +251,8 @@
                     </select>
                   </div><!-- col -->
                   <div class="col-lg-6 mg-t-10 mg-lg-t-0">
-                    <p class="mg-b-10">Location</p>
-                    <select class="form-control" formControlName="location">
+                    <label for="procedure-location-{{i}}" class="mg-b-10">Location</label>
+                    <select id="procedure-location-{{i}}" class="form-control" formControlName="location">
                       <option value="" hidden selected>Select Location</option>
                       <option value="" (click)="openOrganizationModal( procedureGroup, 'location')">New Organization</option>
                       @if (existingEncounter?.related_resources?.['Organization']?.length) {
@@ -274,8 +274,8 @@
                     </select>
                   </div><!-- col -->
                   <div class="col-lg-12 mg-t-10 mg-lg-t-0">
-                    <p class="mg-b-10">Comments</p>
-                    <textarea formControlName="comment" class="form-control" placeholder="Input box" rows="3"></textarea>
+                    <label for="procedure-comment-{{i}}" class="mg-b-10">Comments</label>
+                    <textarea id="procedure-comment-{{i}}" formControlName="comment" class="form-control" placeholder="Input box" rows="3"></textarea>
                   </div><!-- col -->
                 </div><!-- row -->
                 <div class="row row-sm mg-t-20">
@@ -492,16 +492,16 @@
           <div class="row row-sm">
             <input formControlName="id" class="form-control" type="hidden">
             <div class="col-lg mg-t-10 mg-lg-t-0">
-              <p class="mg-b-10">Name<span ngbTooltip="required" class="text-danger">*</span></p>
-              <input formControlName="name" readonly class="form-control" placeholder="Input box" type="text">
+              <label for="attachment-name-{{i}}" class="mg-b-10">Name<span ngbTooltip="required" class="text-danger">*</span></label>
+              <input id="attachment-name-{{i}}" formControlName="name" readonly class="form-control" placeholder="Input box" type="text">
             </div><!-- col -->
             <div class="col-lg mg-t-10 mg-lg-t-0">
               <p class="mg-b-10">Category</p>
               <app-nlm-typeahead formControlName="category" searchType="AttachmentCategory" [debugMode]="debugMode"></app-nlm-typeahead>
             </div><!-- col -->
             <div class="col-lg mg-t-10 mg-lg-t-0">
-              <p class="mg-b-10">File Type</p>
-              <input readonly class="form-control" formControlName="file_type"/>
+              <label for="attachment-file_type-{{i}}" class="mg-b-10">File Type</label>
+              <input id="attachment-file_type-{{i}}" readonly class="form-control" formControlName="file_type"/>
             </div><!-- col -->
           </div><!-- row -->
         </div>
@@ -521,24 +521,8 @@
 </div>
 </div>
 
-<!--  <div class="row">-->
-<!--    <div class="col-2">-->
-<!--      <div class="pd-20 bg-gray-200">-->
-<!--        <nav class="nav nav-pills flex-column">-->
-<!--          <a class="nav-link active" data-bs-toggle="tab" href="#">Visit</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Medications</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Procedures</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Practitioners</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Organizations</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Lab Results</a>-->
-<!--          <a class="nav-link" data-bs-toggle="tab" href="#">Attachments</a>-->
-<!--        </nav>-->
-<!--      </div>-->
 <!--    </div>-->
-<!--    <div class="col-10">-->
-<!--      <span>BODY CONTENT</span>-->
 <!--    </div>-->
-<!--  </div>-->
 
 </div>
 <div class="modal-footer">

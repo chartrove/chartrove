@@ -5,6 +5,8 @@
 </ng-template>
 
 <input
+  [attr.id]="inputId"
+  [attr.aria-label]="inputId ? null : 'Search ' + searchType"
   type="text"
   class="form-control"
   [class.is-invalid]="showError"

@@ -15,7 +15,6 @@ import { FastenDisplayModel } from 'src/lib/models/fasten/fasten-display-model';
     selector: 'fhir-encounter',
     templateUrl: './encounter.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./encounter.component.scss']
 })
 export class EncounterComponent implements OnInit, FhirCardEditableComponentInterface {
   @Input() displayModel: EncounterModel | null

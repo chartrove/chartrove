@@ -1,5 +1,4 @@
 import {DashboardWidgetQuery} from './dashboard-widget-query';
-import * as _ from 'lodash';
 
 export class DashboardWidgetConfig {
   id?: string

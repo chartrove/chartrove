@@ -1,6 +1,4 @@
 import {FastenDisplayModel} from '../fasten/fasten-display-model';
-import {ReferenceModel} from '../datatypes/reference-model';
-import {CodableConceptModel} from '../datatypes/codable-concept-model';
 import {fhirVersions, ResourceType} from '../constants';
 import {FastenOptions} from '../fasten/fasten-options';
 import * as _ from "lodash";

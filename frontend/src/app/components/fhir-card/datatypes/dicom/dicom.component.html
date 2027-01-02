@@ -21,17 +21,10 @@
   <div class="alert alert-danger" role="alert">{{loadError}}</div>
 }
 <div class="dicom-viewer">
-  <!--  <mat-progress-bar mode="determinate" value="{{ loadProgress }}"></mat-progress-bar>-->
-  <!--  <div class="button-row">-->
-  <!--    <mat-button-toggle-group name="tool" [disabled]="!dataLoaded">-->
-  <!--      <mat-button-toggle value="{{ tool }}" color="primary"-->
   <!--                         *ngFor="let tool of toolNames"-->
   <!--                         title="{{ tool }}"-->
   <!--                         (click)="onChangeTool(tool)"-->
   <!--                         [disabled]="!dataLoaded || !canRunTool(tool)">-->
-  <!--        <mat-icon>{{ getToolIcon(tool) }}</mat-icon>-->
-<!--      </mat-button-toggle>-->
-<!--    </mat-button-toggle-group>-->
 <div [id]="layerGroupId" class="layerGroup pd-t-10">
 
 </div>

@@ -15,7 +15,6 @@ import { ObservationVisualizationComponent } from '../../common/observation-visu
     selector: 'fhir-observation',
     templateUrl: './observation.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./observation.component.scss']
 })
 export class ObservationComponent implements OnInit {
   @Input() displayModel: ObservationModel

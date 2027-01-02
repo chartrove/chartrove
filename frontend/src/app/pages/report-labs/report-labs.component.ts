@@ -1,15 +1,17 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {evaluateFhirPath} from '../../../lib/fhirpath';
 import {forkJoin, Observable} from 'rxjs';
-import {flatMap, map, mergeMap} from 'rxjs/operators';
+import { map, mergeMap } from 'rxjs/operators';
 import {ResponseWrapper} from '../../models/response-wrapper';
 import {ActivatedRoute, Params} from '@angular/router';
 import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-model';
 import {fhirModelFactory} from '../../../lib/models/factory';
 import {ResourceType} from '../../../lib/models/constants';
+
+const loincCoding = `Observation.code.coding.where(system='${codingSystems.loinc}').first()`
 
 class ObservationGroup {[key: string]: ResourceFhir[]}
 class ObservationGroupInfo {
@@ -25,7 +27,6 @@ class LabResultCodeByDate {
 @Component({
     selector: 'app-report-labs',
     templateUrl: './report-labs.component.html',
-    styleUrls: ['./report-labs.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -52,8 +53,8 @@ export class ReportLabsComponent implements OnInit {
   diagnosticReports: ResourceFhir[] = []
 
   constructor(
-    private fastenApi: FastenApiService,
-    private activatedRoute: ActivatedRoute,
+    private readonly fastenApi: FastenApiService,
+    private readonly activatedRoute: ActivatedRoute,
   ) { }
 
   ngOnInit(): void {
@@ -142,8 +143,8 @@ export class ReportLabsComponent implements OnInit {
           //for each result, loop through the observations and find the loinc code
           for(let result of results){
             for(let observation of result){
-              let observationGroup = evaluateFhirPath(observation.resource_raw, "Observation.code.coding.where(system='http://loinc.org').first().code")[0]
-              allObservationGroups.push('http://loinc.org|' + observationGroup)
+              let observationGroup = evaluateFhirPath(observation.resource_raw, `${loincCoding}.code`)[0]
+              allObservationGroups.push(`${codingSystems.loinc}|${observationGroup}`)
             }
           }
           return allObservationGroups
@@ -157,7 +158,7 @@ export class ReportLabsComponent implements OnInit {
       select: [],
       from: "Observation",
       where: {
-        "code": "http://loinc.org|,urn:oid:2.16.840.1.113883.6.1|",
+        "code": `${codingSystems.loinc}|,urn:oid:2.16.840.1.113883.6.1|`,
       },
       aggregations: {
         order_by: {
@@ -183,7 +184,7 @@ export class ReportLabsComponent implements OnInit {
       select: ["*"],
       from: "DiagnosticReport",
       where: {
-        "category": "http://terminology.hl7.org/CodeSystem/v2-0074|LAB",
+        "category": `${codingSystems.diagnosticService}|LAB`,
       },
       limit: 10,
     }).subscribe(results => {
@@ -211,14 +212,14 @@ export class ReportLabsComponent implements OnInit {
         let observationGroups: ObservationGroup = {}
         let observationGroupTitles: {[key: string]: string} = {}
 
-        //loop though all observations, group by "code.system": "http://loinc.org"
+        //loop though all observations, group by "code.system": codingSystems.loinc
         for(let observation of response.data){
-          let observationGroup = evaluateFhirPath(observation.resource_raw, "Observation.code.coding.where(system='http://loinc.org').first().code")[0]
+          let observationGroup = evaluateFhirPath(observation.resource_raw, `${loincCoding}.code`)[0]
           observationGroups[observationGroup] = observationGroups[observationGroup] ? observationGroups[observationGroup] : []
           observationGroups[observationGroup].push(observation)
 
           if(!observationGroupTitles[observationGroup]){
-            observationGroupTitles[observationGroup] = evaluateFhirPath(observation.resource_raw, "Observation.code.coding.where(system='http://loinc.org').first().display")[0]
+            observationGroupTitles[observationGroup] = evaluateFhirPath(observation.resource_raw, `${loincCoding}.display`)[0]
           }
         }
 

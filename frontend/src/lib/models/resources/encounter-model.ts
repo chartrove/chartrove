@@ -1,8 +1,7 @@
 import {fhirVersions, ResourceType} from '../constants';
 import * as _ from "lodash";
-import {CodableConceptModel, hasValue} from '../datatypes/codable-concept-model';
+import { CodableConceptModel } from '../datatypes/codable-concept-model';
 import {ReferenceModel} from '../datatypes/reference-model';
-import {CodingModel} from '../datatypes/coding-model';
 import {FastenDisplayModel} from '../fasten/fasten-display-model';
 import {FastenOptions} from '../fasten/fasten-options';
 
@@ -115,7 +114,7 @@ export class EncounterModel extends FastenDisplayModel {
       }
 
       default:
-        throw Error('Unrecognized the fhir version property type.');
+        throw new Error('Unrecognized the fhir version property type.');
     }
   };
 }

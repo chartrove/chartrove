@@ -1,5 +1,4 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import {evaluate} from 'fhirpath';
 import {HumanNameModel} from '../../lib/models/datatypes/human-name-model';
 
 @Pipe({

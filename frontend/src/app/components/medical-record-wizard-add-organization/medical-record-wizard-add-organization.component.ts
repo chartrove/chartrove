@@ -3,13 +3,11 @@ import {CommonModule} from '@angular/common';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NlmTypeaheadComponent} from '../nlm-typeahead/nlm-typeahead.component';
 import {HighlightModule} from 'ngx-highlightjs';
-import {NgbActiveModal, NgbNavLink, NgbNavModule, NgbTooltipModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import {FhirDatatableModule} from '../fhir-datatable/fhir-datatable.module';
-import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-model';
 import {FastenApiService} from '../../services/fasten-api.service';
 import {ResponseWrapper} from '../../models/response-wrapper';
 import {OrganizationModel} from '../../../lib/models/resources/organization-model';
-import {CodingModel} from '../../../lib/models/datatypes/coding-model';
 import {AddressModel} from '../../../lib/models/datatypes/address-model';
 import {CodableConceptModel} from '../../../lib/models/datatypes/codable-concept-model';
 import {uuidV4} from '../../../lib/utils/uuid';
@@ -31,7 +29,6 @@ import {ResourceType} from '../../../lib/models/constants';
     selector: 'app-medical-record-wizard-add-organization',
     templateUrl: './medical-record-wizard-add-organization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-add-organization.component.scss']
 })
 export class MedicalRecordWizardAddOrganizationComponent implements OnInit {
   @Input() debugMode: boolean = false;
@@ -48,7 +45,7 @@ export class MedicalRecordWizardAddOrganizationComponent implements OnInit {
   totalOrganizations: number = 0
   constructor(
     public activeModal: NgbActiveModal,
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

@@ -38,7 +38,7 @@ export class DirectSmartSourcesComponent implements OnInit, OnDestroy {
   private snapshotJSON?: string;
   private destroyed = false;
 
-  constructor(private direct: DirectSmartService, private api: FastenApiService) {}
+  constructor(private readonly direct: DirectSmartService, private readonly api: FastenApiService) {}
 
   ngOnInit(): void { void this.loadProviders(); }
 

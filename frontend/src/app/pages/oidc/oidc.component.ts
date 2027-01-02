@@ -41,7 +41,7 @@ import { AuthService } from '../../services/auth.service';
 export class OIDCComponent implements OnInit {
   enabled = false; authenticated = false; busy = false; password = ''; message = '';
   identities: OIDCIdentity[] = []; audit: OIDCAudit[] = [];
-  constructor(private oidc: OIDCService, private auth: AuthService, private router: Router, private route: ActivatedRoute, private location: Location) {}
+  constructor(private readonly oidc: OIDCService, private readonly auth: AuthService, private readonly router: Router, private readonly route: ActivatedRoute, private readonly location: Location) {}
   async ngOnInit() {
     if (this.route.snapshot.routeConfig?.path === 'auth/oidc/callback') {
       const params = new URLSearchParams(globalThis.location.search);

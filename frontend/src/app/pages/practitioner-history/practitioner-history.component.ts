@@ -25,8 +25,8 @@ export class PractitionerHistoryComponent implements OnInit {
 
   constructor(
     public fastenApi: FastenApiService,
-    private route: ActivatedRoute,
-    private router: Router
+    private readonly route: ActivatedRoute,
+    private readonly router: Router
   ) {
     // Initialize the practitioner from the route state if available
     const navigation = this.router.getCurrentNavigation();

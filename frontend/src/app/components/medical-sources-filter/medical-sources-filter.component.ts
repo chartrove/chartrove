@@ -7,7 +7,6 @@ import {MedicalSourcesFilterService} from '../../services/medical-sources-filter
 @Component({
     selector: 'app-medical-sources-filter',
     templateUrl: './medical-sources-filter.component.html',
-    styleUrls: ['./medical-sources-filter.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

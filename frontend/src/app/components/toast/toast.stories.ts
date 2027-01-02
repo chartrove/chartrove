@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import {ToastComponent} from './toast.component';
-import {ToastService} from '../../services/toast.service';
 import {moduleMetadata} from '@storybook/angular';
 import {ToastNotification, ToastType} from '../../models/fasten/toast';
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';

@@ -1,19 +1,15 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 import {Source} from '../../models/fasten/source';
 import {forkJoin, of} from 'rxjs';
 import {LighthouseService} from '../../services/lighthouse.service';
 import {Router} from '@angular/router';
-import {LighthouseBrandListDisplayItem} from '../../models/lighthouse/lighthouse-source-search';
-import {LighthouseSourceMetadata} from '../../models/lighthouse/lighthouse-source-metadata';
 import {SourceListItem} from '../medical-sources/medical-sources.component';
 
 
 @Component({
     selector: 'app-explore',
     templateUrl: './explore.component.html',
-    styleUrls: ['./explore.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -21,9 +17,9 @@ export class ExploreComponent implements OnInit {
   loading: boolean = false
   connectedSources: SourceListItem[] = []
   constructor(
-    private fastenApi: FastenApiService,
-    private lighthouseApi: LighthouseService,
-    private router: Router
+    private readonly fastenApi: FastenApiService,
+    private readonly lighthouseApi: LighthouseService,
+    private readonly router: Router
   ) { }
 
   ngOnInit(): void {

@@ -1,14 +1,10 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {CareTeamModel} from '../../../lib/models/resources/care-team-model';
 import {PractitionerModel} from '../../../lib/models/resources/practitioner-model';
 import {EncounterModel} from '../../../lib/models/resources/encounter-model';
-import {fhirModelFactory} from '../../../lib/models/factory';
-import {fhirVersions, ResourceType} from '../../../lib/models/constants';
-import {MedicationModel} from '../../../lib/models/resources/medication-model';
-import {ProcedureModel} from '../../../lib/models/resources/procedure-model';
-import {DeviceModel} from '../../../lib/models/resources/device-model';
-import {DiagnosticReportModel} from '../../../lib/models/resources/diagnostic-report-model';
+import { ResourceType } from '../../../lib/models/constants';
 import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-model';
 import * as _ from "lodash";
 import {ConditionModel} from '../../../lib/models/resources/condition-model';
@@ -21,7 +17,6 @@ import {CodingModel} from '../../../lib/models/datatypes/coding-model';
 @Component({
     selector: 'app-report-medical-history-condition',
     templateUrl: './report-medical-history-condition.component.html',
-    styleUrls: ['./report-medical-history-condition.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -107,7 +102,7 @@ export class ReportMedicalHistoryConditionComponent implements OnInit {
 
           let telecomEmails =_.find(practitionerModel.telecom, {"system": "email"})
           let email = _.get(telecomEmails, '[0].value')
-          let qualification = _.find(practitionerModel.qualification, {"system": "http://nucc.org/provider-taxonomy"}) as CodingModel
+          let qualification = _.find(practitionerModel.qualification, {"system": codingSystems.nucc}) as CodingModel
 
           involvedInCareMap[id] = _.mergeWith(
             {},

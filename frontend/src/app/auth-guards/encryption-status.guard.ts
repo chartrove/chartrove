@@ -12,8 +12,8 @@ interface Health {
 })
 export class EncryptionStatusGuard  {
   constructor(
-    private fastenService: FastenApiService,
-    private router: Router
+    private readonly fastenService: FastenApiService,
+    private readonly router: Router
   ) {}
 
   async canActivate(

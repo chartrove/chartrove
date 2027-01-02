@@ -11,7 +11,6 @@ import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
     selector: 'donut-chart-widget',
     templateUrl: './donut-chart-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./donut-chart-widget.component.scss']
 })
 export class DonutChartWidgetComponent extends DashboardWidgetComponent<'doughnut'> implements OnInit {
 

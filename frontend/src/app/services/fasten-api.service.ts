@@ -18,12 +18,9 @@ import {Patient, ValueSet} from 'fhir/r4';
 import {AttachmentModel} from '../../lib/models/datatypes/attachment-model';
 import {BinaryModel} from '../../lib/models/resources/binary-model';
 import {HTTP_CLIENT_TOKEN} from "../dependency-injection";
-import * as fhirpath from 'fhirpath';
-import _ from 'lodash';
 import {DashboardConfig} from '../models/widget/dashboard-config';
 import {DashboardWidgetQuery} from '../models/widget/dashboard-widget-query';
 import {ResourceGraphResponse} from '../models/fasten/resource-graph-response';
-import { fetchEventSource } from '@microsoft/fetch-event-source';
 import {BackgroundJob, BackgroundJobSyncData} from '../models/fasten/background-job';
 import {SupportRequest} from '../models/fasten/support-request';
 import {
@@ -57,7 +54,7 @@ export class FastenApiService {
   private _eventBus: Observable<Event>
   private _eventBusAbortController: AbortController
 
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient,  private router: Router, private authService: AuthService) {
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient,  private readonly router: Router, private readonly authService: AuthService) {
   }
 
   /*

@@ -29,7 +29,6 @@ import {uuidV4} from '../../../lib/utils/uuid';
     selector: 'app-medical-record-wizard-add-encounter',
     templateUrl: './medical-record-wizard-add-encounter.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-add-encounter.component.scss']
 })
 export class MedicalRecordWizardAddEncounterComponent implements OnInit {
 
@@ -45,7 +44,7 @@ export class MedicalRecordWizardAddEncounterComponent implements OnInit {
   totalEncounters: number = 0
   constructor(
     public activeModal: NgbActiveModal,
-    private fastenApi: FastenApiService,
+    private readonly fastenApi: FastenApiService,
   ) { }
 
   ngOnInit(): void {

@@ -1,3 +1,4 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {ResourceFhir} from '../../models/fasten/resource_fhir';
 import {FastenDisplayModel} from '../../../lib/models/fasten/fasten-display-model';
@@ -22,7 +23,6 @@ import {LocationModel} from '../../../lib/models/resources/location-model';
 @Component({
     selector: 'app-report-medical-history-explanation-of-benefit',
     templateUrl: './report-medical-history-explanation-of-benefit.component.html',
-    styleUrls: ['./report-medical-history-explanation-of-benefit.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -115,7 +115,7 @@ export class ReportMedicalHistoryExplanationOfBenefitComponent implements OnInit
 
           let telecomEmails = _.find(practitionerModel.telecom, {"system": "email"})
           let email = _.get(telecomEmails, '[0].value')
-          let qualification = _.find(practitionerModel.qualification, {"system": "http://nucc.org/provider-taxonomy"}) as CodingModel
+          let qualification = _.find(practitionerModel.qualification, {"system": codingSystems.nucc}) as CodingModel
 
           involvedInCareMap[id] = _.mergeWith(
             {},

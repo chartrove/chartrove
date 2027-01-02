@@ -65,7 +65,7 @@ describe('Confirmed encounter unlink display', () => {
     h.response.complete();
     expect(h.record.related_resources.Procedure).toEqual([unrelated]);
     expect(JSON.stringify(selected.resource_raw)).toBe(raw);
-    expect(h.record.related_resources.Practitioner.length).toBe(1);
+    expect(h.record.related_resources.Practitioner).toHaveSize(1);
     expect(h.component.submitWizardLoading).toBeFalse();
   });
 

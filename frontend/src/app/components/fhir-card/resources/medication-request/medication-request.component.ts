@@ -14,7 +14,6 @@ import {GlossaryLookupComponent} from '../../../glossary-lookup/glossary-lookup.
     selector: 'fhir-medication-request',
     templateUrl: './medication-request.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medication-request.component.scss']
 })
 export class MedicationRequestComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: MedicationRequestModel | null

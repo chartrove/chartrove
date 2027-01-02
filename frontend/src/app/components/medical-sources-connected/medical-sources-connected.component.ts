@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {Source} from '../../models/fasten/source';
 import {SourceListItem} from '../../pages/medical-sources/medical-sources.component';
 import {ModalDismissReasons, NgbModal} from '@ng-bootstrap/ng-bootstrap';
@@ -12,7 +12,6 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {Location} from '@angular/common';
 import {EventBusService} from '../../services/event-bus.service';
 import {SourceState} from '../../models/fasten/source-state';
-import {PatientAccessBrand} from '../../models/patient-access-brands';
 import {environment} from '../../../environments/environment';
 import {BackgroundJobSyncData} from '../../models/fasten/background-job';
 import {extractErrorFromResponse, replaceErrors} from '../../../lib/utils/error_extract';
@@ -20,7 +19,6 @@ import {extractErrorFromResponse, replaceErrors} from '../../../lib/utils/error_
 @Component({
     selector: 'app-medical-sources-connected',
     templateUrl: './medical-sources-connected.component.html',
-    styleUrls: ['./medical-sources-connected.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -34,14 +32,14 @@ export class MedicalSourcesConnectedComponent implements OnInit {
   connectedSourceList: SourceListItem[] = [] //source's are populated for this list
 
   constructor(
-    private lighthouseApi: LighthouseService,
-    private fastenApi: FastenApiService,
-    private modalService: NgbModal,
-    private toastService: ToastService,
-    private activatedRoute: ActivatedRoute,
-    private router: Router,
-    private location: Location,
-    private eventBusService: EventBusService,
+    private readonly lighthouseApi: LighthouseService,
+    private readonly fastenApi: FastenApiService,
+    private readonly modalService: NgbModal,
+    private readonly toastService: ToastService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly router: Router,
+    private readonly location: Location,
+    private readonly eventBusService: EventBusService,
   ) { }
 
   public refreshSources(): void {
@@ -197,7 +195,7 @@ export class MedicalSourcesConnectedComponent implements OnInit {
           id_token:              payload.id_token,
 
           // @ts-ignore - in some cases the getAccessTokenExpiration is a string, which cases failures to store Source in db.
-          expires_at:            parseInt(this.getAccessTokenExpiration(payload)),
+          expires_at:            Number.parseInt(this.getAccessTokenExpiration(payload)),
         })
 
         this.fastenApi.createSource(dbSourceCredential)
@@ -333,7 +331,7 @@ export class MedicalSourcesConnectedComponent implements OnInit {
 
     // Option 1 - using the expires_in property of the token response
     if (tokenResponse.expires_in) {
-      return now + parseInt(tokenResponse.expires_in);
+      return now + Number.parseInt(tokenResponse.expires_in);
     }
 
     // Option 2 - using the exp property of JWT tokens (must not assume JWT!)
@@ -341,7 +339,7 @@ export class MedicalSourcesConnectedComponent implements OnInit {
 
       let tokenBody = this.jwtDecode(tokenResponse.access_token);
       if (tokenBody && tokenBody['exp']) {
-        return parseInt(tokenBody['exp']);
+        return Number.parseInt(tokenBody['exp']);
       }
     }
 

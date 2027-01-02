@@ -59,7 +59,7 @@ describe('SourceAccessComponent authorization UI', () => {
   it('applies a source-scoped search and rechecks access when opening metadata hits', () => {
     component.searchText = 'Synthetic'; component.searchResources(); fixture.detectChanges();
     expect(api.search).toHaveBeenCalledWith('synthetic-shared', 'Observation', 'Synthetic', 0);
-    expect(component.resources.length).toBe(1);
+    expect(component.resources).toHaveSize(1);
     component.open(component.resources[0]);
     expect(api.detail).toHaveBeenCalledWith('synthetic-shared', 'Observation', 'synthetic-hit');
     component.searchText = 'unapplied'; component.loadResources(1);

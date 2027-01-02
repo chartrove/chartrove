@@ -16,7 +16,7 @@ import {DatatableDiagnosticReportComponent} from '../datatable-generic-resource/
 import {DatatableDocumentReferenceComponent} from '../datatable-generic-resource/datatable-document-reference.component';
 import {DatatableEncounterComponent} from '../datatable-generic-resource/datatable-encounter.component';
 import {DatatableFallbackComponent} from '../datatable-generic-resource/datatable-fallback.component';
-import {DatatableGenericResourceComponent, ResourceListComponentInterface} from '../datatable-generic-resource/datatable-generic-resource.component';
+import { ResourceListComponentInterface } from '../datatable-generic-resource/datatable-generic-resource.component';
 import {DatatableGoalComponent} from '../datatable-generic-resource/datatable-goal.component';
 import {DatatableImmunizationComponent} from '../datatable-generic-resource/datatable-immunization.component';
 import {DatatableLocationComponent} from '../datatable-generic-resource/datatable-location.component';
@@ -39,7 +39,6 @@ import {FastenDisplayModel} from '../../../../lib/models/fasten/fasten-display-m
     selector: 'fhir-datatable',
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './fhir-datatable.component.html',
-    styleUrls: ['./fhir-datatable.component.scss'],
     standalone: false
 })
 export class FhirDatatableComponent implements OnInit, OnChanges {
@@ -54,7 +53,7 @@ export class FhirDatatableComponent implements OnInit, OnChanges {
 
   knownResourceType: boolean = true;
 
-  constructor(public router: Router, private fastenApi: FastenApiService) { }
+  constructor(public router: Router, private readonly fastenApi: FastenApiService) { }
 
   ngOnInit(): void {
     this.loadComponent()

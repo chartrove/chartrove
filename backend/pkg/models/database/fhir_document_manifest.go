@@ -145,129 +145,31 @@ func (s *FhirDocumentManifest) GetSearchParameters() map[string]string {
 }
 func (s *FhirDocumentManifest) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Author
-	authorResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'DocumentManifest.author')")
-	if err == nil && authorResult.String() != "undefined" {
-		s.Author = []byte(authorResult.String())
-	}
-	// extracting Created
-	createdResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'DocumentManifest.created')")
-	if err == nil && createdResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01-02", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006", createdResult.String()); err == nil {
-			s.Created = &t
-		}
-	}
-	// extracting Description
-	descriptionResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'DocumentManifest.description')")
-	if err == nil && descriptionResult.String() != "undefined" {
-		s.Description = []byte(descriptionResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.identifier | CarePlan.identifier | CareTeam.identifier | Composition.identifier | Condition.identifier | Consent.identifier | DetectedIssue.identifier | DeviceRequest.identifier | DiagnosticReport.identifier | DocumentManifest.masterIdentifier | DocumentManifest.identifier | DocumentReference.masterIdentifier | DocumentReference.identifier | Encounter.identifier | EpisodeOfCare.identifier | FamilyMemberHistory.identifier | Goal.identifier | ImagingStudy.identifier | Immunization.identifier | List.identifier | MedicationAdministration.identifier | MedicationDispense.identifier | MedicationRequest.identifier | MedicationStatement.identifier | NutritionOrder.identifier | Observation.identifier | Procedure.identifier | RiskAssessment.identifier | ServiceRequest.identifier | SupplyDelivery.identifier | SupplyRequest.identifier | VisionPrescription.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Item
-	itemResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'DocumentManifest.content')")
-	if err == nil && itemResult.String() != "undefined" {
-		s.Item = []byte(itemResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Recipient
-	recipientResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'DocumentManifest.recipient')")
-	if err == nil && recipientResult.String() != "undefined" {
-		s.Recipient = []byte(recipientResult.String())
-	}
-	// extracting RelatedId
-	relatedIdResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'DocumentManifest.related.identifier')")
-	if err == nil && relatedIdResult.String() != "undefined" {
-		s.RelatedId = []byte(relatedIdResult.String())
-	}
-	// extracting RelatedRef
-	relatedRefResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'DocumentManifest.related.ref')")
-	if err == nil && relatedRefResult.String() != "undefined" {
-		s.RelatedRef = []byte(relatedRefResult.String())
-	}
-	// extracting Source
-	sourceResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'DocumentManifest.source')")
-	if err == nil && sourceResult.String() != "undefined" {
-		s.Source = sourceResult.String()
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'DocumentManifest.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting Subject
-	subjectResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'DocumentManifest.subject')")
-	if err == nil && subjectResult.String() != "undefined" {
-		s.Subject = []byte(subjectResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting Type
-	typeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.type | Composition.type | DocumentManifest.type | DocumentReference.type | Encounter.type | EpisodeOfCare.type')")
-	if err == nil && typeResult.String() != "undefined" {
-		s.Type = []byte(typeResult.String())
-	}
+	extractSearchParameter(vm, &s.Author, "extractReferenceSearchParameters(fhirResource, 'DocumentManifest.author')")
+	extractSearchParameter(vm, &s.Created, "extractDateSearchParameters(fhirResource, 'DocumentManifest.created')")
+	extractSearchParameter(vm, &s.Description, "extractStringSearchParameters(fhirResource, 'DocumentManifest.description')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.identifier | CarePlan.identifier | CareTeam.identifier | Composition.identifier | Condition.identifier | Consent.identifier | DetectedIssue.identifier | DeviceRequest.identifier | DiagnosticReport.identifier | DocumentManifest.masterIdentifier | DocumentManifest.identifier | DocumentReference.masterIdentifier | DocumentReference.identifier | Encounter.identifier | EpisodeOfCare.identifier | FamilyMemberHistory.identifier | Goal.identifier | ImagingStudy.identifier | Immunization.identifier | List.identifier | MedicationAdministration.identifier | MedicationDispense.identifier | MedicationRequest.identifier | MedicationStatement.identifier | NutritionOrder.identifier | Observation.identifier | Procedure.identifier | RiskAssessment.identifier | ServiceRequest.identifier | SupplyDelivery.identifier | SupplyRequest.identifier | VisionPrescription.identifier')")
+	extractSearchParameter(vm, &s.Item, "extractReferenceSearchParameters(fhirResource, 'DocumentManifest.content')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Recipient, "extractReferenceSearchParameters(fhirResource, 'DocumentManifest.recipient')")
+	extractSearchParameter(vm, &s.RelatedId, "extractTokenSearchParameters(fhirResource, 'DocumentManifest.related.identifier')")
+	extractSearchParameter(vm, &s.RelatedRef, "extractReferenceSearchParameters(fhirResource, 'DocumentManifest.related.ref')")
+	extractSearchParameter(vm, &s.Source, "extractSimpleSearchParameters(fhirResource, 'DocumentManifest.source')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'DocumentManifest.status')")
+	extractSearchParameter(vm, &s.Subject, "extractReferenceSearchParameters(fhirResource, 'DocumentManifest.subject')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.Type, "extractTokenSearchParameters(fhirResource, 'AllergyIntolerance.type | Composition.type | DocumentManifest.type | DocumentReference.type | Encounter.type | EpisodeOfCare.type')")
 	return nil
 }
 

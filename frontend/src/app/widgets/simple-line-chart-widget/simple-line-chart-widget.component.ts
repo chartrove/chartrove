@@ -1,9 +1,9 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ChartroveChartsModule } from '../../components/chartrove-charts.module';
 import {DashboardWidgetConfig} from '../../models/widget/dashboard-widget-config';
 import {FastenApiService} from '../../services/fasten-api.service';
 import {DashboardWidgetComponent} from '../dashboard-widget/dashboard-widget.component';
-import {ChartConfiguration, ChartDataset, ChartOptions} from 'chart.js';
+import { ChartConfiguration } from 'chart.js';
 import {CommonModule} from '@angular/common';
 import {LoadingWidgetComponent} from '../loading-widget/loading-widget.component';
 import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
@@ -14,7 +14,6 @@ import {PipesModule} from '../../pipes/pipes.module';
     selector: 'simple-line-chart-widget',
     templateUrl: './simple-line-chart-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./simple-line-chart-widget.component.scss']
 })
 export class SimpleLineChartWidgetComponent extends DashboardWidgetComponent<'line'> implements OnInit {
 

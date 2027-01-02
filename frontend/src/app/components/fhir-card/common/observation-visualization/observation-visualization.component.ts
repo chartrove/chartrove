@@ -10,7 +10,6 @@ import { ObservationTableComponent } from '../observation-table/observation-tabl
     imports: [ObservationBarChartComponent, ObservationTableComponent],
     templateUrl: './observation-visualization.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./observation-visualization.component.scss']
 })
 export class ObservationVisualizationComponent implements OnInit {
   @Input() observations: ObservationModel[]

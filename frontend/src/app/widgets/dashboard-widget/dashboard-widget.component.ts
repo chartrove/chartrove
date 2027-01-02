@@ -1,5 +1,5 @@
 import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {ChartConfiguration, ChartDataset, ChartOptions, ChartType} from 'chart.js';
+import { ChartConfiguration, ChartOptions, ChartType } from 'chart.js';
 import {DashboardWidgetConfig} from '../../models/widget/dashboard-widget-config';
 import { ChartroveChartsModule } from '../../components/chartrove-charts.module';
 
@@ -21,7 +21,6 @@ import {map} from 'rxjs/operators';
     selector: 'app-dashboard-widget',
     templateUrl: './dashboard-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./dashboard-widget.component.scss']
 })
 export class DashboardWidgetComponent<TType extends ChartType = ChartType> implements OnInit, DashboardWidgetComponentInterface {
 

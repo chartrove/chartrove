@@ -7,7 +7,6 @@ import {CodingModel} from '../../../../../lib/models/datatypes/coding-model';
     selector: 'fhir-coding',
     templateUrl: './coding.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./coding.component.scss']
 })
 export class CodingComponent implements OnInit {
   @Input() coding: CodingModel

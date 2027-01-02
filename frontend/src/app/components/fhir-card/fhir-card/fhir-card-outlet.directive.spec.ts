@@ -27,10 +27,10 @@ describe('FhirCardOutletDirective', () => {
     card.setInput('label', 'Synthetic FHIR card');
     card.changeDetectorRef.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Synthetic FHIR card');
-    expect(container.length).toBe(1);
+    expect(container).toHaveSize(1);
 
     container.clear();
-    expect(container.length).toBe(0);
+    expect(container).toHaveSize(0);
     expect(fixture.nativeElement.textContent).not.toContain('Synthetic FHIR card');
     expect(destroyed).toHaveBeenCalledTimes(1);
   });

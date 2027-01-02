@@ -103,6 +103,7 @@ describe('Settings companion credential privacy', () => {
     expect(component.step).toBe('showQR');
     expect(component.qrCodeData).toContain(credential);
     expect(qr).toHaveBeenCalled();
+    expect(component.qrCodeUrl).toBe('data:image/png;base64,synthetic');
     expect(JSON.stringify(consoleSpies.flatMap(spy => spy.calls.allArgs()))).not.toContain(credential);
   }));
 
@@ -258,7 +259,7 @@ describe('Settings companion credential privacy', () => {
     spyOn(window, 'confirm').and.returnValue(true);
     component.deleteToken('synthetic-device');
     http.expectOne(request => request.method === 'DELETE').flush({success: false}, {status: 500, statusText: 'Synthetic storage unavailable'});
-    expect(component.tokens.length).toBe(1);
+    expect(component.tokens).toHaveSize(1);
     expect(component.errorMessage).toContain('removal was not confirmed');
     http.expectNone(request => request.method === 'GET');
   });

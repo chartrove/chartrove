@@ -11,7 +11,6 @@ import {OIDCService} from '../../services/oidc.service';
 @Component({
     selector: 'app-auth-signin',
     templateUrl: './auth-signin.component.html',
-    styleUrls: ['./auth-signin.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -25,12 +24,12 @@ export class AuthSigninComponent implements OnInit {
   oidcEnabled = false
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private route: ActivatedRoute,
-    private location: Location,
-    private toastService: ToastService,
-    private oidc: OIDCService,
+    private readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly location: Location,
+    private readonly toastService: ToastService,
+    private readonly oidc: OIDCService,
   ) { }
 
   ngOnInit(): void {

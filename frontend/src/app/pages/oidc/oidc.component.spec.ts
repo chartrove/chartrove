@@ -27,6 +27,6 @@ describe('OIDC settings and recovery', () => {
     await fixture.componentInstance.revoke('synthetic-identity'); fixture.detectChanges();
     expect(api.revoke).toHaveBeenCalledWith('synthetic-identity', 'synthetic-password');
     expect(fixture.nativeElement.textContent).toContain('Revocation was not confirmed');
-    expect(fixture.componentInstance.identities.length).toBe(1);
+    expect(fixture.componentInstance.identities).toHaveSize(1);
   });
 });

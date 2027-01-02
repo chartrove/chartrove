@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Optional, Output, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import {Patient} from 'fhir/r4';
 import {EpicSandboxService} from '../../services/epic-sandbox.service';
 import {MedicalSourcesConnectedComponent} from '../../components/medical-sources-connected/medical-sources-connected.component';
@@ -9,19 +9,12 @@ import {Source} from '../../models/fasten/source';
 import {NgbModal, type NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
 import {ActivatedRoute} from '@angular/router';
 import {environment} from '../../../environments/environment';
-import {BehaviorSubject, firstValueFrom, forkJoin, Observable, of, Subject} from 'rxjs';
-import {
-  LighthouseSourceSearch,
-  LighthouseSourceSearchAggregation,
-  LighthouseBrandListDisplayItem
-} from '../../models/lighthouse/lighthouse-source-search';
-import {debounceTime, distinctUntilChanged, pairwise, startWith, takeUntil} from 'rxjs/operators';
-import {MedicalSourcesFilter, MedicalSourcesFilterService} from '../../services/medical-sources-filter.service';
-import {FormControl, FormGroup} from '@angular/forms';
-import * as _ from 'lodash';
+import { BehaviorSubject, firstValueFrom, Subject } from 'rxjs';
+import { LighthouseBrandListDisplayItem } from '../../models/lighthouse/lighthouse-source-search';
+import { takeUntil } from 'rxjs/operators';
+import { MedicalSourcesFilterService } from '../../services/medical-sources-filter.service';
 import {PatientAccessBrand} from '../../models/patient-access-brands';
 import {PlatformService} from '../../services/platform.service';
-import {FormRequestHealthSystemComponent} from '../../components/form-request-health-system/form-request-health-system.component';
 import {extractErrorFromResponse} from '../../../lib/utils/error_extract';
 import {AuthService} from '../../services/auth.service';
 
@@ -41,7 +34,6 @@ export class SourceListItem {
 @Component({
     selector: 'app-medical-sources',
     templateUrl: './medical-sources.component.html',
-    styleUrls: ['./medical-sources.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -92,14 +84,14 @@ export class MedicalSourcesComponent implements OnInit, OnDestroy {
   private readonly uploadDestroyed = new Subject<void>();
 
   constructor(
-    private lighthouseApi: LighthouseService,
-    private fastenApi: FastenApiService,
-    private platformApi: PlatformService,
-    private activatedRoute: ActivatedRoute,
-    private filterService: MedicalSourcesFilterService,
-    private modalService: NgbModal,
-    private epicSandbox: EpicSandboxService,
-    private auth: AuthService,
+    private readonly lighthouseApi: LighthouseService,
+    private readonly fastenApi: FastenApiService,
+    private readonly platformApi: PlatformService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly filterService: MedicalSourcesFilterService,
+    private readonly modalService: NgbModal,
+    private readonly epicSandbox: EpicSandboxService,
+    private readonly auth: AuthService,
 
   ) {
   }

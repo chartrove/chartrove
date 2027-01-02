@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import {DonutChartWidgetComponent} from './donut-chart-widget.component';
 import {HTTP_CLIENT_TOKEN} from '../../dependency-injection';
-import {HttpClient, HttpClientModule} from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import {CommonModule} from "@angular/common";
 import {importProvidersFrom} from "@angular/core";
 import {moduleMetadata, applicationConfig} from "@storybook/angular";

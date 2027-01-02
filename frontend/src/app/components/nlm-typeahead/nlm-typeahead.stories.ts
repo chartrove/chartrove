@@ -3,7 +3,6 @@ import {applicationConfig} from '@storybook/angular';
 import {NlmSearchType, NlmTypeaheadComponent} from './nlm-typeahead.component';
 import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {HTTP_CLIENT_TOKEN} from '../../dependency-injection';
-import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {importProvidersFrom} from '@angular/core';
 
 // More on how to set up stories at: https://storybook.js.org/docs/angular/writing-stories/introduction

@@ -5,9 +5,7 @@ import {BadgeComponent} from '../../common/badge/badge.component';
 import {TableComponent} from '../../common/table/table.component';
 import {Router, RouterModule} from '@angular/router';
 import {FhirCardComponentInterface} from '../../fhir-card/fhir-card-component-interface';
-import {ImmunizationModel} from '../../../../../lib/models/resources/immunization-model';
 import {TableRowItem, TableRowItemDataType} from '../../common/table/table-row-item';
-import * as _ from 'lodash';
 import {LocationModel} from '../../../../../lib/models/resources/location-model';
 
 @Component({
@@ -15,7 +13,6 @@ import {LocationModel} from '../../../../../lib/models/resources/location-model'
     selector: 'fhir-location',
     templateUrl: './location.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./location.component.scss']
 })
 export class LocationComponent implements OnInit, FhirCardComponentInterface {
   @Input() displayModel: LocationModel

@@ -74,12 +74,12 @@
                       <hr class="form-section-divider">
                     </div>
                     <div class="col-12">
-                      <label class="form-label">
+                      <label for="practitioner-edit-data" class="form-label">
                         Name
                         <span class="text-danger" ngbTooltip="required">*</span>
                       </label>
                       <div [formGroup]="newPractitionerTypeaheadForm">
-                        <app-nlm-typeahead
+                        <app-nlm-typeahead inputId="practitioner-edit-data"
                           formControlName="data"
                           searchType="MedicalContactIndividual"
                           [debugMode]="debugMode"
@@ -98,11 +98,11 @@
                       <hr class="form-section-divider">
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">
+                      <label for="practitioner-edit-profession" class="form-label">
                         Profession/Specialty
                         <span class="text-danger" ngbTooltip="required">*</span>
                       </label>
-                      <app-nlm-typeahead
+                      <app-nlm-typeahead inputId="practitioner-edit-profession"
                         formControlName="profession"
                         searchType="MedicalContactIndividualProfession"
                         [debugMode]="debugMode"
@@ -110,8 +110,8 @@
                       ></app-nlm-typeahead>
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">NPI/License ID</label>
-                      <input
+                      <label for="practitioner-edit-id" class="form-label">NPI/License ID</label>
+                      <input id="practitioner-edit-id"
                         formControlName="id"
                         class="form-control"
                         placeholder="Enter NPI or License ID"
@@ -133,8 +133,8 @@
                       <hr class="form-section-divider">
                     </div>
                     <div class="col-md-4 mb-3">
-                      <label class="form-label">Telephone</label>
-                      <input
+                      <label for="practitioner-edit-phone" class="form-label">Telephone</label>
+                      <input id="practitioner-edit-phone"
                         formControlName="phone"
                         class="form-control"
                         placeholder="(123) 456-7890"
@@ -146,8 +146,8 @@
                       </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                      <label class="form-label">Fax</label>
-                      <input
+                      <label for="practitioner-edit-fax" class="form-label">Fax</label>
+                      <input id="practitioner-edit-fax"
                         formControlName="fax"
                         class="form-control"
                         placeholder="(123) 456-7890"
@@ -159,8 +159,8 @@
                       </div>
                     </div>
                     <div class="col-md-4 mb-3">
-                      <label class="form-label">Email</label>
-                      <input
+                      <label for="practitioner-edit-email" class="form-label">Email</label>
+                      <input id="practitioner-edit-email"
                         formControlName="email"
                         class="form-control"
                         placeholder="email@example.com"
@@ -182,8 +182,8 @@
                       <hr class="form-section-divider">
                     </div>
                     <div class="col-12 mb-3">
-                      <label class="form-label">Address Line 1</label>
-                      <input
+                      <label for="practitioner-edit-line1" class="form-label">Address Line 1</label>
+                      <input id="practitioner-edit-line1"
                         formControlName="line1"
                         class="form-control"
                         placeholder="Street address, P.O. box, company name, c/o"
@@ -191,8 +191,8 @@
                         >
                     </div>
                     <div class="col-12 mb-3">
-                      <label class="form-label">Address Line 2</label>
-                      <input
+                      <label for="practitioner-edit-line2" class="form-label">Address Line 2</label>
+                      <input id="practitioner-edit-line2"
                         formControlName="line2"
                         class="form-control"
                         placeholder="Apartment, suite, unit, building, floor, etc."
@@ -200,8 +200,8 @@
                         >
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">City</label>
-                      <input
+                      <label for="practitioner-edit-city" class="form-label">City</label>
+                      <input id="practitioner-edit-city"
                         formControlName="city"
                         class="form-control"
                         placeholder="City"
@@ -209,8 +209,8 @@
                         >
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">State/Province</label>
-                      <input
+                      <label for="practitioner-edit-state" class="form-label">State/Province</label>
+                      <input id="practitioner-edit-state"
                         formControlName="state"
                         class="form-control"
                         placeholder="State or Province"
@@ -218,8 +218,8 @@
                         >
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">Zip/Postal Code</label>
-                      <input
+                      <label for="practitioner-edit-zip" class="form-label">Zip/Postal Code</label>
+                      <input id="practitioner-edit-zip"
                         formControlName="zip"
                         class="form-control"
                         placeholder="Zip or postal code"
@@ -227,8 +227,8 @@
                         >
                     </div>
                     <div class="col-md-6 mb-3">
-                      <label class="form-label">Country</label>
-                      <app-nlm-typeahead
+                      <label for="practitioner-edit-country" class="form-label">Country</label>
+                      <app-nlm-typeahead inputId="practitioner-edit-country"
                         formControlName="country"
                         searchType="Countries"
                         [debugMode]="debugMode"

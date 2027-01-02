@@ -2,23 +2,15 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Input, OnInit, OnDestroy
 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NlmTypeaheadComponent } from '../nlm-typeahead/nlm-typeahead.component';
-import { HighlightModule } from 'ngx-highlightjs';
-import { NgbActiveModal, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NlmClinicalTableSearchService } from '../../services/nlm-clinical-table-search.service';
 import { LabresultsQuestionnaire } from '../../models/fasten/labresults-questionnaire';
-import { fhirModelFactory } from '../../../lib/models/factory';
 import { LoadingSpinnerComponent } from '../loading-spinner/loading-spinner.component';
-import { DiagnosticReportModel, ObservationModel, ObservationValue } from 'src/lib/public-api';
+import { DiagnosticReportModel, ObservationModel } from 'src/lib/public-api';
 import {SourceAccessService} from '../../services/source-access.service';
 import {forkJoin, Subscription, take} from 'rxjs';
 import {LabEditSession} from './lab-edit-session';
-import { RecResourceRelatedDisplayModel } from 'src/lib/utils/resource_related_display_model';
 import { Bundle, FhirResource } from 'fhir/r4';
-import { QuantityModel } from 'src/lib/models/datatypes/quantity-model';
-import { StringModel } from 'src/lib/models/datatypes/string-model';
-import { BooleanModel } from 'src/lib/models/datatypes/boolean-model';
-import { IntegerModel } from 'src/lib/models/datatypes/integer-model';
-import { DataAbsentReasonModel } from 'src/lib/models/datatypes/data-absent-reason-model';
 
 @Component({
     imports: [
@@ -29,7 +21,6 @@ import { DataAbsentReasonModel } from 'src/lib/models/datatypes/data-absent-reas
 ],
     selector: 'app-medical-record-wizard-edit-lab-results',
     templateUrl: './medical-record-wizard-edit-lab-results.component.html',
-    styleUrls: ['./medical-record-wizard-edit-lab-results.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
@@ -55,7 +46,7 @@ export class MedicalRecordWizardEditLabResultsComponent implements OnInit, OnDes
   constructor(
     public activeModal: NgbActiveModal,
     public nlmClinicalTableSearchService: NlmClinicalTableSearchService,
-    private sourceAccess: SourceAccessService,
+    private readonly sourceAccess: SourceAccessService,
   ) { }
 
   private session: LabEditSession | null = null;

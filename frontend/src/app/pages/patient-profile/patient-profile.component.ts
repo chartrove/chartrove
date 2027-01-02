@@ -11,7 +11,6 @@ import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 @Component({
     selector: 'app-patient-profile',
     templateUrl: './patient-profile.component.html',
-    styleUrls: ['./patient-profile.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -24,8 +23,8 @@ export class PatientProfileComponent implements OnInit {
   immunizations: ImmunizationModel[] = []
   allergyIntolerances: AllergyIntoleranceModel[] = []
   constructor(
-    private fastenApi: FastenApiService,
-    private modalService: NgbModal,
+    private readonly fastenApi: FastenApiService,
+    private readonly modalService: NgbModal,
   ) { }
 
   ngOnInit(): void {

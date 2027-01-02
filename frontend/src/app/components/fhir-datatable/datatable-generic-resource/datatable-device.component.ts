@@ -1,11 +1,9 @@
 import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {GenericColumnDefn, DatatableGenericResourceComponent} from './datatable-generic-resource.component';
-import {attributeXTime} from './utils';
 
 @Component({
     selector: 'fhir-datatable-device',
     templateUrl: './datatable-generic-resource.component.html',
-    styleUrls: ['./datatable-generic-resource.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

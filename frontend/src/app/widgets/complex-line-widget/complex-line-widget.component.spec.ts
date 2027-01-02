@@ -182,7 +182,7 @@ describe('ComplexLineWidgetComponent', () => {
     fixture.componentRef.setInput('widgetConfig', configuration);
     fixture.detectChanges();
     const requests = http.match(req => req.url.endsWith('/secure/query'));
-    expect(requests.length).toBe(2);
+    expect(requests).toHaveSize(2);
     requests[0].flush(response([0]));
     const second = response([2.5]);
     second.data[0].resource_raw.issued = '2000-01-02T01:30:00-05:00';

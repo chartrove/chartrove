@@ -6,14 +6,13 @@ import {Router} from '@angular/router';
 @Component({
     selector: 'app-resource-creator',
     templateUrl: './resource-creator.component.html',
-    styleUrls: ['./resource-creator.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ResourceCreatorComponent implements OnInit, OnDestroy {
   private destroyed = false;
 
-  constructor( private modalService: NgbModal, private router: Router) { }
+  constructor( private readonly modalService: NgbModal, private readonly router: Router) { }
 
   async ngOnInit(): Promise<void> {
     const {MedicalRecordWizardComponent} = await import('../../components/medical-record-wizard/medical-record-wizard.component');

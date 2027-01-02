@@ -7,7 +7,6 @@ import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
     selector: 'fhir-img',
     templateUrl: './img.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./img.component.scss']
 })
 export class ImgComponent implements OnInit {
   @Input() displayModel: BinaryModel

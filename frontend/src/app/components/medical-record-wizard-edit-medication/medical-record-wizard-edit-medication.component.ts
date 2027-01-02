@@ -1,12 +1,11 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NlmTypeaheadComponent } from '../nlm-typeahead/nlm-typeahead.component';
 import { HighlightModule } from 'ngx-highlightjs';
 import { NgbActiveModal, NgbDatepickerModule, NgbNavModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { FhirDatatableModule } from '../fhir-datatable/fhir-datatable.module';
-import { FastenApiService } from '../../services/fasten-api.service';
-import { EncounterModel, MedicationModel, PractitionerModel } from 'src/lib/public-api';
+import { MedicationModel, PractitionerModel } from 'src/lib/public-api';
 import { NlmSearchResults } from 'src/app/services/nlm-clinical-table-search.service';
 import { MedicationRequestModel } from 'src/lib/models/resources/medication-request-model';
 
@@ -25,7 +24,6 @@ import { MedicationRequestModel } from 'src/lib/models/resources/medication-requ
     selector: 'app-medical-record-wizard-edit-medication',
     templateUrl: './medical-record-wizard-edit-medication.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./medical-record-wizard-edit-medication.component.scss']
 })
 export class MedicalRecordWizardEditMedicationComponent implements OnInit {
   @Input() debugMode: boolean = false;

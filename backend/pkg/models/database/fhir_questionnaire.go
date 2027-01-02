@@ -123,162 +123,36 @@ func (s *FhirQuestionnaire) GetSearchParameters() map[string]string {
 }
 func (s *FhirQuestionnaire) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Code
-	codeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.item.code')")
-	if err == nil && codeResult.String() != "undefined" {
-		s.Code = []byte(codeResult.String())
-	}
-	// extracting Context
-	contextResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, '(Questionnaire.useContext.valueCodeableConcept)')")
-	if err == nil && contextResult.String() != "undefined" {
-		s.Context = []byte(contextResult.String())
-	}
-	// extracting ContextQuantity
-	contextQuantityResult, err := vm.RunString("extractCatchallSearchParameters(fhirResource, '(Questionnaire.useContext.valueQuantity) | (Questionnaire.useContext.valueRange)')")
-	if err == nil && contextQuantityResult.String() != "undefined" {
-		s.ContextQuantity = []byte(contextQuantityResult.String())
-	}
-	// extracting ContextType
-	contextTypeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.useContext.code')")
-	if err == nil && contextTypeResult.String() != "undefined" {
-		s.ContextType = []byte(contextTypeResult.String())
-	}
-	// extracting Date
-	dateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Questionnaire.date')")
-	if err == nil && dateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01-02", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006", dateResult.String()); err == nil {
-			s.Date = &t
-		}
-	}
-	// extracting Definition
-	definitionResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'Questionnaire.item.definition')")
-	if err == nil && definitionResult.String() != "undefined" {
-		s.Definition = definitionResult.String()
-	}
-	// extracting Description
-	descriptionResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Questionnaire.description')")
-	if err == nil && descriptionResult.String() != "undefined" {
-		s.Description = []byte(descriptionResult.String())
-	}
-	// extracting Effective
-	effectiveResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Questionnaire.effectivePeriod')")
-	if err == nil && effectiveResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, effectiveResult.String()); err == nil {
-			s.Effective = &t
-		} else if t, err = time.Parse("2006-01-02", effectiveResult.String()); err == nil {
-			s.Effective = &t
-		} else if t, err = time.Parse("2006-01", effectiveResult.String()); err == nil {
-			s.Effective = &t
-		} else if t, err = time.Parse("2006", effectiveResult.String()); err == nil {
-			s.Effective = &t
-		}
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Jurisdiction
-	jurisdictionResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.jurisdiction')")
-	if err == nil && jurisdictionResult.String() != "undefined" {
-		s.Jurisdiction = []byte(jurisdictionResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Name
-	nameResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Questionnaire.name')")
-	if err == nil && nameResult.String() != "undefined" {
-		s.Name = []byte(nameResult.String())
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Publisher
-	publisherResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Questionnaire.publisher')")
-	if err == nil && publisherResult.String() != "undefined" {
-		s.Publisher = []byte(publisherResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting SubjectType
-	subjectTypeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.subjectType')")
-	if err == nil && subjectTypeResult.String() != "undefined" {
-		s.SubjectType = []byte(subjectTypeResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting Title
-	titleResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'Questionnaire.title')")
-	if err == nil && titleResult.String() != "undefined" {
-		s.Title = []byte(titleResult.String())
-	}
-	// extracting Url
-	urlResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'Questionnaire.url')")
-	if err == nil && urlResult.String() != "undefined" {
-		s.Url = urlResult.String()
-	}
-	// extracting Version
-	versionResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Questionnaire.version')")
-	if err == nil && versionResult.String() != "undefined" {
-		s.Version = []byte(versionResult.String())
-	}
+	extractSearchParameter(vm, &s.Code, "extractTokenSearchParameters(fhirResource, 'Questionnaire.item.code')")
+	extractSearchParameter(vm, &s.Context, "extractTokenSearchParameters(fhirResource, '(Questionnaire.useContext.valueCodeableConcept)')")
+	extractSearchParameter(vm, &s.ContextQuantity, "extractCatchallSearchParameters(fhirResource, '(Questionnaire.useContext.valueQuantity) | (Questionnaire.useContext.valueRange)')")
+	extractSearchParameter(vm, &s.ContextType, "extractTokenSearchParameters(fhirResource, 'Questionnaire.useContext.code')")
+	extractSearchParameter(vm, &s.Date, "extractDateSearchParameters(fhirResource, 'Questionnaire.date')")
+	extractSearchParameter(vm, &s.Definition, "extractSimpleSearchParameters(fhirResource, 'Questionnaire.item.definition')")
+	extractSearchParameter(vm, &s.Description, "extractStringSearchParameters(fhirResource, 'Questionnaire.description')")
+	extractSearchParameter(vm, &s.Effective, "extractDateSearchParameters(fhirResource, 'Questionnaire.effectivePeriod')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'Questionnaire.identifier')")
+	extractSearchParameter(vm, &s.Jurisdiction, "extractTokenSearchParameters(fhirResource, 'Questionnaire.jurisdiction')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Name, "extractStringSearchParameters(fhirResource, 'Questionnaire.name')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Publisher, "extractStringSearchParameters(fhirResource, 'Questionnaire.publisher')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'Questionnaire.status')")
+	extractSearchParameter(vm, &s.SubjectType, "extractTokenSearchParameters(fhirResource, 'Questionnaire.subjectType')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.Title, "extractStringSearchParameters(fhirResource, 'Questionnaire.title')")
+	extractSearchParameter(vm, &s.Url, "extractSimpleSearchParameters(fhirResource, 'Questionnaire.url')")
+	extractSearchParameter(vm, &s.Version, "extractTokenSearchParameters(fhirResource, 'Questionnaire.version')")
 	return nil
 }
 

@@ -44,12 +44,12 @@
               <app-nlm-typeahead formControlName="code" searchType="EncounterServiceType" [debugMode]="debugMode"></app-nlm-typeahead>
             </div><!-- col -->
             <div class="col-6 mg-t-10 mg-lg-t-0">
-              <p class="mg-b-10">Start<span ngbTooltip="required" class="text-danger">*</span></p>
-              <input formControlName="period_start" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #cds="ngbDatepicker" (click)="cds.toggle()">
+              <label for="add-encounter-period_start" class="mg-b-10">Start<span ngbTooltip="required" class="text-danger">*</span></label>
+              <input id="add-encounter-period_start" formControlName="period_start" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #cds="ngbDatepicker" (click)="cds.toggle()">
             </div><!-- col -->
             <div class="col-6 mg-t-10 mg-lg-t-0">
-              <p class="mg-b-10">End</p>
-              <input formControlName="period_end" [minDate]="newEncounterForm.get('period_start').value" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #cde="ngbDatepicker" (click)="cde.toggle()">
+              <label for="add-encounter-period_end" class="mg-b-10">End</label>
+              <input id="add-encounter-period_end" formControlName="period_end" [minDate]="newEncounterForm.get('period_start').value" class="form-control" placeholder="yyyy-mm-dd" name="dp" ngbDatepicker #cde="ngbDatepicker" (click)="cde.toggle()">
             </div><!-- col -->
           </ng-container>
         </div>

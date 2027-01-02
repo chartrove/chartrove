@@ -130,7 +130,7 @@ describe('Medical record wizard attachment selections', () => {
       expect(options().some(element => element.textContent.includes('Synthetic one'))).toBeFalse();
       await choose(select, 'Synthetic two');
       expect(control.value).toEqual([firstID, secondID]);
-      expect(select.querySelectorAll('.ng-value-label').length).toBe(2);
+      expect(select.querySelectorAll('.ng-value-label')).toHaveSize(2);
 
       const selected = [...select.querySelectorAll<HTMLElement>('.ng-value')]
         .find(element => element.textContent.includes('Synthetic one'));

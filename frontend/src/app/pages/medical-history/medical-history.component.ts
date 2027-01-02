@@ -1,8 +1,7 @@
-import {Component, Input, OnInit, ChangeDetectionStrategy} from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {FastenApiService} from '../../services/fasten-api.service';
 import {ResourceFhir} from '../../models/fasten/resource_fhir';
-import { ModalDismissReasons, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import {forkJoin} from 'rxjs';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import {ResourceGraphResponse} from '../../models/fasten/resource-graph-response';
 // import {ReportEditorRelatedComponent} from '../../components/report-editor-related/report-editor-related.component';
 
@@ -32,7 +31,7 @@ export class MedicalHistoryComponent implements OnInit {
 
   constructor(
     public fastenApi: FastenApiService,
-    private modalService: NgbModal
+    private readonly modalService: NgbModal
   ) { }
 
 

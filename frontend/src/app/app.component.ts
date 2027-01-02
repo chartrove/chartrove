@@ -1,13 +1,11 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {NavigationEnd, Router} from '@angular/router';
-import {Observable, of} from 'rxjs';
 import {ToastService} from './services/toast.service';
 import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -19,9 +17,9 @@ export class AppComponent implements OnInit {
   showFooter:boolean = true;
 
   constructor(
-    private router: Router,
-    private toastService: ToastService,
-    private modalService: NgbModal
+    private readonly router: Router,
+    private readonly toastService: ToastService,
+    private readonly modalService: NgbModal
   ) {}
 
   ngOnInit() {

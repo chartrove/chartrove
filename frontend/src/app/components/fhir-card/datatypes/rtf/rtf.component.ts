@@ -7,7 +7,6 @@ import {BinaryModel} from '../../../../../lib/models/resources/binary-model';
     selector: 'fhir-rtf',
     templateUrl: './rtf.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./rtf.component.scss']
 })
 export class RtfComponent implements OnInit, OnDestroy {
   @Input() displayModel: BinaryModel

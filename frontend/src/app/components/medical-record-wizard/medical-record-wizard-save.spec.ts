@@ -60,7 +60,7 @@ describe('Medical record save lifecycle', () => {
     submit();
     submit();
     const requests = http.match(request => request.url.endsWith('/secure/resource/related'));
-    expect(requests.length).toBe(1);
+    expect(requests).toHaveSize(1);
     const root: HTMLElement = fixture.nativeElement;
     expect(root.querySelector<HTMLButtonElement>('button[type="submit"]').disabled).toBeTrue();
     expect(root.querySelector('[role="status"]')?.textContent).toContain('Saving');

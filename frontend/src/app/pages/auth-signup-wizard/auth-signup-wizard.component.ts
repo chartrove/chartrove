@@ -1,5 +1,4 @@
-import {Component, OnInit, ViewChild, ChangeDetectionStrategy} from '@angular/core';
-import {NgbModal} from '@ng-bootstrap/ng-bootstrap';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {User} from '../../models/fasten/user';
 import {AuthService,RegistrationPolicy} from '../../services/auth.service';
 import {Router} from '@angular/router';
@@ -120,9 +119,9 @@ export class AuthSignupWizardComponent implements OnInit {
   errorMsg: string = ""
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastService: ToastService
+    private readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly toastService: ToastService
   ) { }
 
   async ngOnInit(): Promise<void> {

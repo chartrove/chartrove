@@ -1,3 +1,4 @@
+import codingSystems from '../../../lib/models/coding-systems.json';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ChartroveChartsModule } from '../../components/chartrove-charts.module';
 import {DashboardWidgetComponent} from '../dashboard-widget/dashboard-widget.component';
@@ -5,7 +6,6 @@ import {DashboardWidgetConfig} from '../../models/widget/dashboard-widget-config
 import * as _ from 'lodash';
 import moment from "moment";
 import {CommonModule} from '@angular/common';
-import fhirpath from 'fhirpath';
 import {MomentModule} from 'ngx-moment';
 import {LoadingWidgetComponent} from '../loading-widget/loading-widget.component';
 import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
@@ -14,7 +14,6 @@ import {EmptyWidgetComponent} from '../empty-widget/empty-widget.component';
     selector: 'patient-vitals-widget',
     templateUrl: './patient-vitals-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./patient-vitals-widget.component.scss']
 })
 export class PatientVitalsWidgetComponent extends DashboardWidgetComponent implements OnInit {
 
@@ -52,7 +51,7 @@ export class PatientVitalsWidgetComponent extends DashboardWidgetComponent imple
             ],
             from: "Observation",
             where: {
-              "category": "http://terminology.hl7.org/CodeSystem/observation-category|vital-signs"
+              "category": `${codingSystems.observationCategory}|vital-signs`
             }
           }
         },
@@ -110,7 +109,7 @@ export class PatientVitalsWidgetComponent extends DashboardWidgetComponent imple
 
 
       if(observation.codes.length){
-        let foundCode = observation.codes.find((code) => code.system === 'http://loinc.org')
+        let foundCode = observation.codes.find((code) => code.system === codingSystems.loinc)
         if(foundCode && !(foundCode.code === '85354-9' || foundCode.code === '55284-4')){ //
           acc[foundCode.code] = acc[foundCode.code] || {
             code: foundCode.code,
@@ -133,7 +132,7 @@ export class PatientVitalsWidgetComponent extends DashboardWidgetComponent imple
         else if(foundCode && (foundCode.code === '85354-9' || foundCode.code === '55284-4')){
           let components = observation.components
           for(let component of components){
-            let foundComponentCode = component?.code?.coding?.find((code) => code.system === 'http://loinc.org')
+            let foundComponentCode = component?.code?.coding?.find((code) => code.system === codingSystems.loinc)
             if(foundComponentCode){
               acc[foundComponentCode.code] = acc[foundComponentCode.code] || {
                 code: foundComponentCode.code,

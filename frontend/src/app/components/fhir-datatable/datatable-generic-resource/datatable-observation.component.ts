@@ -5,7 +5,6 @@ import {GenericColumnDefn, DatatableGenericResourceComponent} from './datatable-
 @Component({
     selector: 'fhir-datatable-observation',
     templateUrl: './datatable-generic-resource.component.html',
-    styleUrls: ['./datatable-generic-resource.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })

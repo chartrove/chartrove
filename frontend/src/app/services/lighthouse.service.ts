@@ -1,8 +1,8 @@
 import {Inject, Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import {Observable, of, throwError, bindCallback} from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {environment} from '../../environments/environment';
-import {concatMap, delay, retryWhen, timeout, first, map, filter, catchError, tap} from 'rxjs/operators';
+import { timeout, map, filter, catchError } from 'rxjs/operators';
 import {ResponseWrapper} from '../models/response-wrapper';
 import {LighthouseSourceMetadata} from '../models/lighthouse/lighthouse-source-metadata';
 import * as Oauth from 'oauth4webapi';
@@ -11,7 +11,6 @@ import {uuidV4} from '../../lib/utils/uuid';
 import {LighthouseSourceSearch} from '../models/lighthouse/lighthouse-source-search';
 import {HTTP_CLIENT_TOKEN} from "../dependency-injection";
 import {MedicalSourcesFilter} from './medical-sources-filter.service';
-import {OpenExternalLink} from '../../lib/utils/external_link';
 import {Router, UrlSerializer} from '@angular/router';
 import {Location} from '@angular/common';
 import {PatientAccessBrand, PatientAccessEndpoint, PatientAccessPortal} from '../models/patient-access-brands';
@@ -26,10 +25,10 @@ export const sourceConnectDesktopTimeout = 24*5000 //wait 2 minutes (5 * 24 = 12
 export class LighthouseService {
 
   constructor(
-    @Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient,
-    private router: Router,
-    private urlSerializer: UrlSerializer,
-    private location: Location,
+    @Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient,
+    private readonly router: Router,
+    private readonly urlSerializer: UrlSerializer,
+    private readonly location: Location,
   ) {}
 
   public storeSourceState(state: string, sourceStateInfo: SourceState) {

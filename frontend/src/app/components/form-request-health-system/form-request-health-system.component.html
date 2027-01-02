@@ -9,8 +9,8 @@
     <div class="modal-body">
       Sharing your email and health system helps us prioritize our EHR integrations.
       <div class="col-12">
-        <p class="mg-t-10 mg-b-5">Your email address<span ngbTooltip="required" class="text-danger">*</span></p>
-        <input
+        <label for="form-request-health-system-email" class="mg-t-10 mg-b-5">Your email address<span ngbTooltip="required" class="text-danger">*</span></label>
+        <input id="form-request-health-system-email"
           class="form-control" placeholder="my@emailaddress.com"
           [(ngModel)]="formRequestHealthSystem.email" name="email" #email="ngModel" required email
           >
@@ -30,8 +30,8 @@
         }
       </div>
       <div class="col-12">
-        <p class="mg-t-10 mg-b-5">Health system name<span ngbTooltip="required" class="text-danger">*</span></p>
-        <input
+        <label for="form-request-health-system-name" class="mg-t-10 mg-b-5">Health system name<span ngbTooltip="required" class="text-danger">*</span></label>
+        <input id="form-request-health-system-name"
           class="form-control" placeholder="Ascension, Mayo Clinic"
           [(ngModel)]="formRequestHealthSystem.name" name="name" #name="ngModel" required minlength="4"
           >
@@ -51,8 +51,8 @@
         }
       </div>
       <div class="col-12">
-        <p class="mg-t-10 mg-b-5">Website<span ngbTooltip="required" class="text-danger">*</span></p>
-        <input
+        <label for="form-request-health-system-website" class="mg-t-10 mg-b-5">Website<span ngbTooltip="required" class="text-danger">*</span></label>
+        <input id="form-request-health-system-website"
           class="form-control"
           [(ngModel)]="formRequestHealthSystem.website" name="website" #website="ngModel" required minlength="4"
           >
@@ -72,8 +72,8 @@
         }
       </div>
       <div class="col-12">
-        <p class="mg-t-10 mg-b-5">Street Address</p>
-        <input
+        <label for="form-request-health-system-street_address" class="mg-t-10 mg-b-5">Street Address</label>
+        <input id="form-request-health-system-street_address"
           class="form-control"
           [(ngModel)]="formRequestHealthSystem.street_address" name="street_address" #street_address="ngModel"
           >

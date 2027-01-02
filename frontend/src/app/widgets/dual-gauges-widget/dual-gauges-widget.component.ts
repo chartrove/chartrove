@@ -12,7 +12,6 @@ import {PipesModule} from '../../pipes/pipes.module';
     selector: 'dual-gauges-widget',
     templateUrl: './dual-gauges-widget.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrls: ['./dual-gauges-widget.component.scss']
 })
 export class DualGaugesWidgetComponent extends DashboardWidgetComponent<'doughnut'> implements OnInit  {
 

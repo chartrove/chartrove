@@ -28,27 +28,27 @@ export class StringModel implements ObservationValue {
         return {
           range: {
             low: null,
-            high: parseFloat(matches.groups['value2'])
+            high: Number.parseFloat(matches.groups['value2'])
           }
         }
       case '>':
       case '>=':
         return {
           range: {
-            low: parseFloat(matches.groups['value2']),
+            low: Number.parseFloat(matches.groups['value2']),
             high: null
           }
         }
       case '-':
         return {
           range: {
-            low: parseFloat(matches.groups['value1']),
-            high: parseFloat(matches.groups['value2'])
+            low: Number.parseFloat(matches.groups['value1']),
+            high: Number.parseFloat(matches.groups['value2'])
           }
         }
     }
 
-    let float = parseFloat(matches.groups['value1']);
+    let float = Number.parseFloat(matches.groups['value1']);
 
     if (Number.isNaN(float)) {
       return { value: this.sourceString }

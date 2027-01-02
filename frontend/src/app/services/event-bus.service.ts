@@ -1,8 +1,7 @@
-import {AfterViewInit, Injectable, OnInit} from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
-import {BehaviorSubject, Observable, Subject, Subscription} from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable, Subject, Subscription } from 'rxjs';
 import {AuthService} from './auth.service';
-import {FastenApiService} from './fasten-api.service';
 import {ToastService} from './toast.service';
 import {Event} from '../models/events/event';
 import {EventSourceComplete} from '../models/events/event_source_complete';

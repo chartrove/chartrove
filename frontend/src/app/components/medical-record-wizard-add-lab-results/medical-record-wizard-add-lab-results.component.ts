@@ -2,11 +2,9 @@ import {Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Input, OnInit, ViewChild,
 
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {NlmTypeaheadComponent} from '../nlm-typeahead/nlm-typeahead.component';
-import {HighlightModule} from 'ngx-highlightjs';
-import {NgbActiveModal, NgbTooltipModule} from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import {NlmClinicalTableSearchService} from '../../services/nlm-clinical-table-search.service';
 import {LabresultsQuestionnaire} from '../../models/fasten/labresults-questionnaire';
-import {fhirModelFactory} from '../../../lib/models/factory';
 import {LoadingSpinnerComponent} from '../loading-spinner/loading-spinner.component';
 
 // A manually asserted calendar day, not a JS Date/instant. Never infer a
@@ -28,7 +26,6 @@ function validCollectionDate(value: unknown): boolean {
 ],
     selector: 'app-medical-record-wizard-add-lab-results',
     templateUrl: './medical-record-wizard-add-lab-results.component.html',
-    styleUrls: ['./medical-record-wizard-add-lab-results.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

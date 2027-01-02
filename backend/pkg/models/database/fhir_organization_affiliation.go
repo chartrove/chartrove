@@ -111,139 +111,33 @@ func (s *FhirOrganizationAffiliation) GetSearchParameters() map[string]string {
 }
 func (s *FhirOrganizationAffiliation) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting Active
-	activeResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.active')")
-	if err == nil && activeResult.String() != "undefined" {
-		s.Active = []byte(activeResult.String())
-	}
-	// extracting Date
-	dateResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'OrganizationAffiliation.period')")
-	if err == nil && dateResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01-02", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006-01", dateResult.String()); err == nil {
-			s.Date = &t
-		} else if t, err = time.Parse("2006", dateResult.String()); err == nil {
-			s.Date = &t
-		}
-	}
-	// extracting Email
-	emailResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom.where(system='email')')")
-	if err == nil && emailResult.String() != "undefined" {
-		s.Email = []byte(emailResult.String())
-	}
-	// extracting Endpoint
-	endpointResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.endpoint')")
-	if err == nil && endpointResult.String() != "undefined" {
-		s.Endpoint = []byte(endpointResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting Location
-	locationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.location')")
-	if err == nil && locationResult.String() != "undefined" {
-		s.Location = []byte(locationResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Network
-	networkResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.network')")
-	if err == nil && networkResult.String() != "undefined" {
-		s.Network = []byte(networkResult.String())
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting ParticipatingOrganization
-	participatingOrganizationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.participatingOrganization')")
-	if err == nil && participatingOrganizationResult.String() != "undefined" {
-		s.ParticipatingOrganization = []byte(participatingOrganizationResult.String())
-	}
-	// extracting Phone
-	phoneResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom.where(system='phone')')")
-	if err == nil && phoneResult.String() != "undefined" {
-		s.Phone = []byte(phoneResult.String())
-	}
-	// extracting PrimaryOrganization
-	primaryOrganizationResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.organization')")
-	if err == nil && primaryOrganizationResult.String() != "undefined" {
-		s.PrimaryOrganization = []byte(primaryOrganizationResult.String())
-	}
-	// extracting Role
-	roleResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.code')")
-	if err == nil && roleResult.String() != "undefined" {
-		s.Role = []byte(roleResult.String())
-	}
-	// extracting Service
-	serviceResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.healthcareService')")
-	if err == nil && serviceResult.String() != "undefined" {
-		s.Service = []byte(serviceResult.String())
-	}
-	// extracting Specialty
-	specialtyResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.specialty')")
-	if err == nil && specialtyResult.String() != "undefined" {
-		s.Specialty = []byte(specialtyResult.String())
-	}
-	// extracting Telecom
-	telecomResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom')")
-	if err == nil && telecomResult.String() != "undefined" {
-		s.Telecom = []byte(telecomResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
+	extractSearchParameter(vm, &s.Active, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.active')")
+	extractSearchParameter(vm, &s.Date, "extractDateSearchParameters(fhirResource, 'OrganizationAffiliation.period')")
+	extractSearchParameter(vm, &s.Email, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom.where(system='email')')")
+	extractSearchParameter(vm, &s.Endpoint, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.endpoint')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.identifier')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.Location, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.location')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Network, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.network')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.ParticipatingOrganization, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.participatingOrganization')")
+	extractSearchParameter(vm, &s.Phone, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom.where(system='phone')')")
+	extractSearchParameter(vm, &s.PrimaryOrganization, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.organization')")
+	extractSearchParameter(vm, &s.Role, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.code')")
+	extractSearchParameter(vm, &s.Service, "extractReferenceSearchParameters(fhirResource, 'OrganizationAffiliation.healthcareService')")
+	extractSearchParameter(vm, &s.Specialty, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.specialty')")
+	extractSearchParameter(vm, &s.Telecom, "extractTokenSearchParameters(fhirResource, 'OrganizationAffiliation.telecom')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
 	return nil
 }
 

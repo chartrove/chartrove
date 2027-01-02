@@ -20,14 +20,13 @@ export function readDesktopAuthCallback(state: string, href: string): Record<str
 @Component({
     selector: 'app-desktop-callback',
     templateUrl: './desktop-callback.component.html',
-    styleUrls: ['./desktop-callback.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DesktopCallbackComponent implements OnInit {
 
   //This component is used to redirect the user to the desktop app after they have authenticated with a source
-  constructor(private activatedRoute : ActivatedRoute) { }
+  constructor(private readonly activatedRoute : ActivatedRoute) { }
 
   ngOnInit(): void {
     const state = this.activatedRoute.snapshot.paramMap.get('state');

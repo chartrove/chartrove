@@ -14,7 +14,7 @@ interface Start { authorization_url: string; state: string }
 @Injectable({ providedIn: 'root' })
 export class OIDCService {
   private get base() { return GetEndpointAbsolutePath(globalThis.location, environment.fasten_api_endpoint_base) }
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private http: HttpClient, private auth: AuthService) {}
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly http: HttpClient, private readonly auth: AuthService) {}
 
   async enabled(): Promise<boolean> {
     if (environment.environment_desktop || environment.environment_cloud) return false;

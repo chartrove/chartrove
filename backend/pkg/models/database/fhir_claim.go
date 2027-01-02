@@ -119,149 +119,35 @@ func (s *FhirClaim) GetSearchParameters() map[string]string {
 }
 func (s *FhirClaim) PopulateAndExtractSearchParameters(resourceRaw json.RawMessage) error {
 	s.ResourceRaw = datatypes.JSON(resourceRaw)
-	// unmarshal the raw resource (bytes) into a map
-	var resourceRawMap map[string]interface{}
-	err := json.Unmarshal(resourceRaw, &resourceRawMap)
-	if err != nil {
-		return err
-	}
-	vm, release, err := acquireSearchRuntime(resourceRawMap)
+	vm, release, err := beginSearch(resourceRaw)
 	if err != nil {
 		return err
 	}
 	defer release()
 	// execute the fhirpath expression for each search parameter
-	// extracting CareTeam
-	careTeamResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.careTeam.provider')")
-	if err == nil && careTeamResult.String() != "undefined" {
-		s.CareTeam = []byte(careTeamResult.String())
-	}
-	// extracting Created
-	createdResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'Claim.created')")
-	if err == nil && createdResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01-02", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006-01", createdResult.String()); err == nil {
-			s.Created = &t
-		} else if t, err = time.Parse("2006", createdResult.String()); err == nil {
-			s.Created = &t
-		}
-	}
-	// extracting DetailUdi
-	detailUdiResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.item.detail.udi')")
-	if err == nil && detailUdiResult.String() != "undefined" {
-		s.DetailUdi = []byte(detailUdiResult.String())
-	}
-	// extracting Encounter
-	encounterResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.item.encounter')")
-	if err == nil && encounterResult.String() != "undefined" {
-		s.Encounter = []byte(encounterResult.String())
-	}
-	// extracting Enterer
-	entererResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.enterer')")
-	if err == nil && entererResult.String() != "undefined" {
-		s.Enterer = []byte(entererResult.String())
-	}
-	// extracting Facility
-	facilityResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.facility')")
-	if err == nil && facilityResult.String() != "undefined" {
-		s.Facility = []byte(facilityResult.String())
-	}
-	// extracting Identifier
-	identifierResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Claim.identifier')")
-	if err == nil && identifierResult.String() != "undefined" {
-		s.Identifier = []byte(identifierResult.String())
-	}
-	// extracting Insurer
-	insurerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.insurer')")
-	if err == nil && insurerResult.String() != "undefined" {
-		s.Insurer = []byte(insurerResult.String())
-	}
-	// extracting ItemUdi
-	itemUdiResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.item.udi')")
-	if err == nil && itemUdiResult.String() != "undefined" {
-		s.ItemUdi = []byte(itemUdiResult.String())
-	}
-	// extracting Language
-	languageResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'language')")
-	if err == nil && languageResult.String() != "undefined" {
-		s.Language = []byte(languageResult.String())
-	}
-	// extracting MetaLastUpdated
-	metaLastUpdatedResult, err := vm.RunString("extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
-	if err == nil && metaLastUpdatedResult.String() != "undefined" {
-		if t, err := time.Parse(time.RFC3339, metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01-02", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006-01", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		} else if t, err = time.Parse("2006", metaLastUpdatedResult.String()); err == nil {
-			s.MetaLastUpdated = &t
-		}
-	}
-	// extracting MetaProfile
-	metaProfileResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'meta.profile')")
-	if err == nil && metaProfileResult.String() != "undefined" {
-		s.MetaProfile = []byte(metaProfileResult.String())
-	}
-	// extracting MetaTag
-	metaTagResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'meta.tag')")
-	if err == nil && metaTagResult.String() != "undefined" {
-		s.MetaTag = []byte(metaTagResult.String())
-	}
-	// extracting MetaVersionId
-	metaVersionIdResult, err := vm.RunString("extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
-	if err == nil && metaVersionIdResult.String() != "undefined" {
-		s.MetaVersionId = metaVersionIdResult.String()
-	}
-	// extracting Note
-	noteResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'note')")
-	if err == nil && noteResult.String() != "undefined" {
-		s.Note = []byte(noteResult.String())
-	}
-	// extracting Payee
-	payeeResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.payee.party')")
-	if err == nil && payeeResult.String() != "undefined" {
-		s.Payee = []byte(payeeResult.String())
-	}
-	// extracting Priority
-	priorityResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Claim.priority')")
-	if err == nil && priorityResult.String() != "undefined" {
-		s.Priority = []byte(priorityResult.String())
-	}
-	// extracting ProcedureUdi
-	procedureUdiResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.procedure.udi')")
-	if err == nil && procedureUdiResult.String() != "undefined" {
-		s.ProcedureUdi = []byte(procedureUdiResult.String())
-	}
-	// extracting Provider
-	providerResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.provider')")
-	if err == nil && providerResult.String() != "undefined" {
-		s.Provider = []byte(providerResult.String())
-	}
-	// extracting Status
-	statusResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Claim.status')")
-	if err == nil && statusResult.String() != "undefined" {
-		s.Status = []byte(statusResult.String())
-	}
-	// extracting SubdetailUdi
-	subdetailUdiResult, err := vm.RunString("extractReferenceSearchParameters(fhirResource, 'Claim.item.detail.subDetail.udi')")
-	if err == nil && subdetailUdiResult.String() != "undefined" {
-		s.SubdetailUdi = []byte(subdetailUdiResult.String())
-	}
-	// extracting Text
-	textResult, err := vm.RunString("extractStringSearchParameters(fhirResource, 'text')")
-	if err == nil && textResult.String() != "undefined" {
-		s.Text = []byte(textResult.String())
-	}
-	// extracting Use
-	useResult, err := vm.RunString("extractTokenSearchParameters(fhirResource, 'Claim.use')")
-	if err == nil && useResult.String() != "undefined" {
-		s.Use = []byte(useResult.String())
-	}
+	extractSearchParameter(vm, &s.CareTeam, "extractReferenceSearchParameters(fhirResource, 'Claim.careTeam.provider')")
+	extractSearchParameter(vm, &s.Created, "extractDateSearchParameters(fhirResource, 'Claim.created')")
+	extractSearchParameter(vm, &s.DetailUdi, "extractReferenceSearchParameters(fhirResource, 'Claim.item.detail.udi')")
+	extractSearchParameter(vm, &s.Encounter, "extractReferenceSearchParameters(fhirResource, 'Claim.item.encounter')")
+	extractSearchParameter(vm, &s.Enterer, "extractReferenceSearchParameters(fhirResource, 'Claim.enterer')")
+	extractSearchParameter(vm, &s.Facility, "extractReferenceSearchParameters(fhirResource, 'Claim.facility')")
+	extractSearchParameter(vm, &s.Identifier, "extractTokenSearchParameters(fhirResource, 'Claim.identifier')")
+	extractSearchParameter(vm, &s.Insurer, "extractReferenceSearchParameters(fhirResource, 'Claim.insurer')")
+	extractSearchParameter(vm, &s.ItemUdi, "extractReferenceSearchParameters(fhirResource, 'Claim.item.udi')")
+	extractSearchParameter(vm, &s.Language, "extractTokenSearchParameters(fhirResource, 'language')")
+	extractSearchParameter(vm, &s.MetaLastUpdated, "extractDateSearchParameters(fhirResource, 'meta.lastUpdated')")
+	extractSearchParameter(vm, &s.MetaProfile, "extractReferenceSearchParameters(fhirResource, 'meta.profile')")
+	extractSearchParameter(vm, &s.MetaTag, "extractTokenSearchParameters(fhirResource, 'meta.tag')")
+	extractSearchParameter(vm, &s.MetaVersionId, "extractSimpleSearchParameters(fhirResource, 'meta.versionId')")
+	extractSearchParameter(vm, &s.Note, "extractStringSearchParameters(fhirResource, 'note')")
+	extractSearchParameter(vm, &s.Payee, "extractReferenceSearchParameters(fhirResource, 'Claim.payee.party')")
+	extractSearchParameter(vm, &s.Priority, "extractTokenSearchParameters(fhirResource, 'Claim.priority')")
+	extractSearchParameter(vm, &s.ProcedureUdi, "extractReferenceSearchParameters(fhirResource, 'Claim.procedure.udi')")
+	extractSearchParameter(vm, &s.Provider, "extractReferenceSearchParameters(fhirResource, 'Claim.provider')")
+	extractSearchParameter(vm, &s.Status, "extractTokenSearchParameters(fhirResource, 'Claim.status')")
+	extractSearchParameter(vm, &s.SubdetailUdi, "extractReferenceSearchParameters(fhirResource, 'Claim.item.detail.subDetail.udi')")
+	extractSearchParameter(vm, &s.Text, "extractStringSearchParameters(fhirResource, 'text')")
+	extractSearchParameter(vm, &s.Use, "extractTokenSearchParameters(fhirResource, 'Claim.use')")
 	return nil
 }
 

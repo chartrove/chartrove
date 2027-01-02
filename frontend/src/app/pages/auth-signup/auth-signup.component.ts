@@ -8,7 +8,6 @@ import {AuthService,RegistrationPolicy} from '../../services/auth.service';
 @Component({
     selector: 'app-auth-signup',
     templateUrl: './auth-signup.component.html',
-    styleUrls: ['./auth-signup.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
@@ -25,9 +24,9 @@ export class AuthSignupComponent implements OnInit {
   errorMsg: string = ""
 
   constructor(
-    private authService: AuthService,
-    private router: Router,
-    private toastService: ToastService
+    private readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly toastService: ToastService
   ) { }
 
   async ngOnInit(): Promise<void> {

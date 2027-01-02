@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@angular/core';
 import * as Oauth from 'oauth4webapi';
 import * as jose from 'jose';
 import { BehaviorSubject, Observable, throwError, firstValueFrom } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { GetEndpointAbsolutePath } from '../../lib/utils/endpoint_absolute_path';
 import { uuidV4 } from '../../lib/utils/uuid';
@@ -22,7 +22,7 @@ export class AuthService {
 
   FASTEN_JWT_LOCALSTORAGE_KEY = 'token';
   public IsAuthenticatedSubject = new BehaviorSubject<boolean>(false)
-  constructor(@Inject(HTTP_CLIENT_TOKEN) private _httpClient: HttpClient) {
+  constructor(@Inject(HTTP_CLIENT_TOKEN) private readonly _httpClient: HttpClient) {
   }
 
   //Third-party JWT auth, used by Fasten Cloud

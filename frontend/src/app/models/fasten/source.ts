@@ -1,4 +1,3 @@
-import {LighthouseSourceMetadata} from '../lighthouse/lighthouse-source-metadata';
 import {BackgroundJob} from './background-job';
 
 export class Source {
